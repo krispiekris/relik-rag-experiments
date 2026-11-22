@@ -1,0 +1,47 @@
+[
+  {
+    "id": "5a8b57f25542995d1e6f1371",
+    "question": "Were Scott Derrickson and Ed Wood of the same nationality?",
+    "gold_titles": [
+      "Ed Wood",
+      "Scott Derrickson"
+    ],
+    "error": "'\\n  \"answer_type\"'"
+  },
+  {
+    "id": "5a8c7595554299585d9e36b6",
+    "question": "What government position was held by the woman who portrayed Corliss Archer in the film Kiss and Tell?",
+    "gold_titles": [
+      "Kiss and Tell (1945 film)",
+      "Shirley Temple"
+    ],
+    "error": "'\\n  \"answer_type\"'"
+  },
+  {
+    "id": "5a85ea095542994775f606a8",
+    "question": "What science fantasy young adult series, told in first person, has a set of companion books narrating the stories of enslaved worlds and alien species?",
+    "gold_titles": [
+      "Animorphs",
+      "The Hork-Bajir Chronicles"
+    ],
+    "error": "'\\n  \"answer_type\"'"
+  },
+  {
+    "id": "5adbf0a255429947ff17385a",
+    "question": "Are the Laleli Mosque and Esma Sultan Mansion located in the same neighborhood?",
+    "gold_titles": [
+      "Esma Sultan Mansion",
+      "Laleli Mosque"
+    ],
+    "error": "'\\n  \"answer_type\"'"
+  },
+  {
+    "id": "5a8e3ea95542995a26add48d",
+    "question": "The director of the romantic comedy \"Big Stone Gap\" is based in what New York city?",
+    "gold_titles": [
+      "Adriana Trigiani",
+      "Big Stone Gap (film)"
+    ],
+    "error": "'\\n  \"answer_type\"'"
+  }
+]

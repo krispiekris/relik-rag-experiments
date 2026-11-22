@@ -1,0 +1,117 @@
+[
+  {
+    "id": "5a8b57f25542995d1e6f1371",
+    "question": "Were Scott Derrickson and Ed Wood of the same nationality?",
+    "gold_titles": [
+      "Ed Wood",
+      "Scott Derrickson"
+    ],
+    "decomposition": {
+      "subquestions": [
+        "What is your nationality?",
+        "What is your nationality?"
+      ]
+    }
+  },
+  {
+    "id": "5a8c7595554299585d9e36b6",
+    "question": "What government position was held by the woman who portrayed Corliss Archer in the film Kiss and Tell?",
+    "gold_titles": [
+      "Kiss and Tell (1945 film)",
+      "Shirley Temple"
+    ],
+    "decomposition": {
+      "raw_response": "{\n  \"subquestions\": [\n    \"What is the name of the film 'Kiss and Tell'?\"\n    \"Who is Corliss Archer?\"\n    \"What is the woman who portrayed Corliss Archer?\"\n    \"What government position was held by that woman?\"\n  ]\n}"
+    }
+  },
+  {
+    "id": "5a85ea095542994775f606a8",
+    "question": "What science fantasy young adult series, told in first person, has a set of companion books narrating the stories of enslaved worlds and alien species?",
+    "gold_titles": [
+      "Animorphs",
+      "The Hork-Bajir Chronicles"
+    ],
+    "decomposition": {
+      "subquestions": [
+        "What is the series called?",
+        "Is it science fantasy?",
+        "Is it young adult?",
+        "Is it told in first person?",
+        "Does it have companion books?"
+      ]
+    }
+  },
+  {
+    "id": "5adbf0a255429947ff17385a",
+    "question": "Are the Laleli Mosque and Esma Sultan Mansion located in the same neighborhood?",
+    "gold_titles": [
+      "Esma Sultan Mansion",
+      "Laleli Mosque"
+    ],
+    "decomposition": {
+      "subquestions": [
+        "1. What is the location of the Laleli Mosque?",
+        "2. What is the location of the Esma Sultan Mansion?"
+      ]
+    }
+  },
+  {
+    "id": "5a8e3ea95542995a26add48d",
+    "question": "The director of the romantic comedy \"Big Stone Gap\" is based in what New York city?",
+    "gold_titles": [
+      "Adriana Trigiani",
+      "Big Stone Gap (film)"
+    ],
+    "decomposition": {
+      "subquestions": [
+        "What is the director's name?",
+        "What is the director's location?"
+      ]
+    }
+  },
+  {
+    "id": "5abd94525542992ac4f382d2",
+    "question": "2014 S/S is the debut album of a South Korean boy group that was formed by who?",
+    "gold_titles": [
+      "2014 S/S",
+      "Winner (band)"
+    ],
+    "decomposition": {
+      "subquestions": [
+        "What is the name of the boy group?",
+        "Who formed the boy group?",
+        "What year did the debut album appear?",
+        "What is the album name?"
+      ]
+    }
+  },
+  {
+    "id": "5a85b2d95542997b5ce40028",
+    "question": "Who was known by his stage name Aladin and helped organizations improve their performance as a consultant?",
+    "gold_titles": [
+      "Eenasul Fateh",
+      "Management consulting"
+    ],
+    "decomposition": {
+      "subquestions": [
+        "Who is the person known by stage name Aladin?",
+        "Who is the person who helped organizations improve performance as a consultant?"
+      ]
+    }
+  },
+  {
+    "id": "5a87ab905542996e4f3088c1",
+    "question": "The arena where the Lewiston Maineiacs played their home games can seat how many people?",
+    "gold_titles": [
+      "Androscoggin Bank Colisée",
+      "Lewiston Maineiacs"
+    ],
+    "decomposition": {
+      "subquestions": [
+        "What is the size of the arena in square feet?",
+        "What is the seating capacity of the arena?",
+        "How many people are in the Lewiston Maineiacs?"
+      ]
+    }
+  }
+]
