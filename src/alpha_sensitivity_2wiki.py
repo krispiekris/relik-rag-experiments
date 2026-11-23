@@ -1,402 +1,343 @@
 import json
 from pathlib import Path
 
+import numpy as np
 
-# =========================================================
-# Configuration
-# =========================================================
 
-RESULTS_PATH = Path("results/2wiki_retrieval_20.json")
-OUTPUT_PATH = Path("results/2wiki_alpha_sensitivity_20.json")
+ANNOTATIONS_PATH = Path("data/2wiki_relik_annotations_1000.json")
+EMBEDDINGS_PATH = Path("data/2wiki_embeddings_1000.json")
+OUTPUT_PATH = Path("results/2wiki_alpha_sensitivity_1000.json")
 
-ALPHAS = [0.0, 0.05, 0.10, 0.20, 0.30, 0.50, 1.0]
+ALPHAS = [
+    0.0,
+    0.01,
+    0.025,
+    0.05,
+    0.075,
+    0.10,
+    0.125,
+    0.15,
+    0.20,
+    0.25,
+    0.50,
+    1.00,
+]
 
 TOP_K_VALUES = [2, 5]
 
 
-# =========================================================
-# Helper function
-# =========================================================
-
-def recall_at_k(
-    ranking: list[str],
-    gold_titles: set[str],
-    k: int,
-) -> float:
-    """Calculate Recall@K for a single question."""
-
-    if not gold_titles:
-        return 0.0
-
-    retrieved_titles = set(ranking[:k])
-    retrieved_gold = retrieved_titles & gold_titles
-
-    return len(retrieved_gold) / len(gold_titles)
+def load_json(path):
+    with path.open(encoding="utf-8") as f:
+        return json.load(f)
 
 
-# =========================================================
-# 1. Load previous experiment results
-# =========================================================
+def first_present(record, names, description):
+    for name in names:
+        if name in record:
+            return record[name]
 
-if not RESULTS_PATH.exists():
-    raise FileNotFoundError(
-        f"Could not find {RESULTS_PATH}. "
-        "Run evaluate_retrieval.py first."
-    )
-
-with RESULTS_PATH.open(
-    "r",
-    encoding="utf-8",
-) as file:
-    experiment = json.load(file)
-
-examples = experiment["results"]
-
-print(
-    f"Loaded {len(examples)} examples "
-    f"from {RESULTS_PATH}"
-)
-
-
-# =========================================================
-# 2. Calculate BGE baseline
-# =========================================================
-
-baseline = {}
-
-for k in TOP_K_VALUES:
-
-    recalls = []
-
-    for example in examples:
-
-        gold_titles = set(
-            example["gold_titles"]
-        )
-
-        semantic_ranking = (
-            example["semantic_ranking"]
-        )
-
-        recall = recall_at_k(
-            semantic_ranking,
-            gold_titles,
-            k,
-        )
-
-        recalls.append(recall)
-
-    baseline[k] = (
-        sum(recalls) / len(recalls)
+    raise KeyError(
+        f"Could not find {description}. "
+        f"Tried {names}. Available keys: {list(record)}"
     )
 
 
-print("\nBGE BASELINE")
+def entity_ids(entities):
+    """Convert ReLiK entities into a set of comparable identifiers."""
+    output = set()
 
-for k in TOP_K_VALUES:
-    print(
-        f"Recall@{k}: "
-        f"{baseline[k]:.4f}"
-    )
+    if entities is None:
+        return output
 
+    if isinstance(entities, dict):
+        entities = list(entities.values())
 
-# =========================================================
-# 3. Sensitivity analysis
-# =========================================================
+    if not isinstance(entities, list):
+        entities = [entities]
 
-sensitivity_results = []
+    for entity in entities:
+        if isinstance(entity, str):
+            output.add(entity.strip().lower())
 
-for alpha in ALPHAS:
+        elif isinstance(entity, dict):
+            value = (
+                entity.get("id")
+                or entity.get("uri")
+                or entity.get("label")
+                or entity.get("title")
+                or entity.get("text")
+                or entity.get("mention")
+            )
 
-    recall_values = {
-        k: []
-        for k in TOP_K_VALUES
-    }
+            if value:
+                output.add(str(value).strip().lower())
 
-    wins = {
-        k: 0
-        for k in TOP_K_VALUES
-    }
-
-    losses = {
-        k: 0
-        for k in TOP_K_VALUES
-    }
-
-    ties = {
-        k: 0
-        for k in TOP_K_VALUES
-    }
+    return output
 
 
-    # -----------------------------------------------------
-    # Evaluate each question
-    # -----------------------------------------------------
+def cosine_scores(query_embedding, document_embeddings):
+    query = np.asarray(query_embedding, dtype=np.float32)
+    documents = np.asarray(document_embeddings, dtype=np.float32)
 
-    for example in examples:
+    query_norm = np.linalg.norm(query)
+    document_norms = np.linalg.norm(documents, axis=1)
 
-        gold_titles = set(
-            example["gold_titles"]
-        )
+    denominator = document_norms * query_norm
+    denominator[denominator == 0] = 1.0
 
-        semantic_ranking = (
-            example["semantic_ranking"]
-        )
-
-        semantic_scores = (
-            example["semantic_scores"]
-        )
-
-        hybrid_details = (
-            example["hybrid_details"]
-        )
+    return (documents @ query) / denominator
 
 
-        # -------------------------------------------------
-        # Recover Relik entity-match signal
-        # -------------------------------------------------
+def normalize_titles(titles):
+    normalized = []
 
-        entity_matches = {
-            item["title"]:
-                int(item["entity_match"])
-            for item in hybrid_details
-        }
-
-
-        # -------------------------------------------------
-        # Calculate scores using the current alpha
-        #
-        # score =
-        # semantic_score
-        # + alpha * entity_match
-        # -------------------------------------------------
-
-        reranked_documents = []
-
-        for title, semantic_score in (
-            semantic_scores.items()
-        ):
-
-            entity_match = (
-                entity_matches.get(
-                    title,
-                    0,
+    for title in titles:
+        if isinstance(title, str):
+            normalized.append(title)
+        elif isinstance(title, list) and title:
+            normalized.append(str(title[0]))
+        elif isinstance(title, dict):
+            normalized.append(
+                str(
+                    title.get("title")
+                    or title.get("name")
+                    or title.get("document_title")
                 )
             )
+        else:
+            normalized.append(str(title))
 
-            hybrid_score = (
-                float(semantic_score)
-                + alpha * entity_match
-            )
-
-            reranked_documents.append(
-                {
-                    "title": title,
-                    "semantic_score":
-                        float(semantic_score),
-                    "entity_match":
-                        entity_match,
-                    "hybrid_score":
-                        hybrid_score,
-                }
-            )
+    return normalized
 
 
-        # -------------------------------------------------
-        # Sort by hybrid score
-        # -------------------------------------------------
+def recall_at_k(ranking, gold_titles, k):
+    retrieved = set(ranking[:k])
+    gold = set(gold_titles)
 
-        reranked_documents.sort(
-            key=lambda item:
-                item["hybrid_score"],
-            reverse=True,
-        )
+    if not gold:
+        return 0.0
 
-        hybrid_ranking = [
-            item["title"]
-            for item in reranked_documents
+    return len(retrieved & gold) / len(gold)
+
+
+annotations_by_id = load_json(ANNOTATIONS_PATH)
+embeddings_file = load_json(EMBEDDINGS_PATH)
+embeddings_by_id = embeddings_file["results"]
+
+common_ids = [
+    question_id
+    for question_id in embeddings_by_id
+    if question_id in annotations_by_id
+]
+
+print(f"Annotations: {len(annotations_by_id)}")
+print(f"Embeddings:  {len(embeddings_by_id)}")
+print(f"Matched:     {len(common_ids)}")
+
+if not common_ids:
+    raise RuntimeError("No matching question IDs were found.")
+
+metrics = {
+    alpha: {
+        k: {
+            "recall_sum": 0.0,
+            "wins": 0,
+            "losses": 0,
+            "ties": 0,
+        }
+        for k in TOP_K_VALUES
+    }
+    for alpha in ALPHAS
+}
+
+processed = 0
+
+for question_id in common_ids:
+    embedding_record = embeddings_by_id[question_id]
+    annotation_record = annotations_by_id[question_id]
+
+    query_embedding = first_present(
+        embedding_record,
+        [
+            "question_embedding",
+            "query_embedding",
+            "question_embeddings",
+            "query_embeddings",
+        ],
+        "question embedding",
+    )
+
+    document_embeddings = first_present(
+        embedding_record,
+        [
+            "document_embeddings",
+            "doc_embeddings",
+            "context_embeddings",
+            "paragraph_embeddings",
+        ],
+        "document embeddings",
+    )
+
+    document_titles = first_present(
+        embedding_record,
+        [
+            "document_titles",
+            "doc_titles",
+            "titles",
+            "context_titles",
+        ],
+        "document titles",
+    )
+
+    gold_titles = first_present(
+        embedding_record,
+        [
+            "gold_titles",
+            "supporting_titles",
+            "supporting_document_titles",
+        ],
+        "gold titles",
+    )
+
+    question_entities = first_present(
+        annotation_record,
+        [
+            "question_entities",
+            "query_entities",
+            "entities",
+        ],
+        "question entities",
+    )
+
+    document_entities = first_present(
+        annotation_record,
+        [
+            "document_entities",
+            "doc_entities",
+            "context_entities",
+            "paragraph_entities",
+        ],
+        "document entities",
+    )
+
+    document_titles = normalize_titles(document_titles)
+    gold_titles = normalize_titles(gold_titles)
+
+    if isinstance(document_entities, dict):
+        document_entities = [
+            document_entities.get(title, [])
+            for title in document_titles
         ]
 
+    if not (
+        len(document_titles)
+        == len(document_embeddings)
+        == len(document_entities)
+    ):
+        raise ValueError(
+            f"{question_id}: inconsistent document counts: "
+            f"titles={len(document_titles)}, "
+            f"embeddings={len(document_embeddings)}, "
+            f"entities={len(document_entities)}"
+        )
 
-        # -------------------------------------------------
-        # Evaluate Recall@K
-        # -------------------------------------------------
+    semantic_scores = cosine_scores(
+        query_embedding,
+        document_embeddings,
+    )
+
+    query_entity_set = entity_ids(question_entities)
+
+    entity_scores = np.asarray(
+        [
+            len(query_entity_set & entity_ids(entities))
+            for entities in document_entities
+        ],
+        dtype=np.float32,
+    )
+
+    baseline_order = np.argsort(-semantic_scores, kind="stable")
+    baseline_ranking = [
+        document_titles[index]
+        for index in baseline_order
+    ]
+
+    baseline_recalls = {
+        k: recall_at_k(baseline_ranking, gold_titles, k)
+        for k in TOP_K_VALUES
+    }
+
+    for alpha in ALPHAS:
+        hybrid_scores = semantic_scores + alpha * entity_scores
+        hybrid_order = np.argsort(-hybrid_scores, kind="stable")
+
+        hybrid_ranking = [
+            document_titles[index]
+            for index in hybrid_order
+        ]
 
         for k in TOP_K_VALUES:
-
-            bge_recall = recall_at_k(
-                semantic_ranking,
-                gold_titles,
-                k,
-            )
-
             hybrid_recall = recall_at_k(
                 hybrid_ranking,
                 gold_titles,
                 k,
             )
 
-            recall_values[k].append(
-                hybrid_recall
-            )
+            baseline_recall = baseline_recalls[k]
+            entry = metrics[alpha][k]
 
+            entry["recall_sum"] += hybrid_recall
 
-            # ---------------------------------------------
-            # Per-question comparison
-            # ---------------------------------------------
-
-            if hybrid_recall > bge_recall:
-                wins[k] += 1
-
-            elif hybrid_recall < bge_recall:
-                losses[k] += 1
-
+            if hybrid_recall > baseline_recall:
+                entry["wins"] += 1
+            elif hybrid_recall < baseline_recall:
+                entry["losses"] += 1
             else:
-                ties[k] += 1
+                entry["ties"] += 1
+
+    processed += 1
 
 
-    # -----------------------------------------------------
-    # Aggregate results for current alpha
-    # -----------------------------------------------------
+results = []
 
-    alpha_result = {
-        "alpha": alpha,
-    }
+print("\nAlpha sensitivity")
+print("=" * 72)
+
+for alpha in ALPHAS:
+    alpha_result = {"alpha": alpha}
+
+    print(f"\nAlpha = {alpha}")
 
     for k in TOP_K_VALUES:
-        mean_recall = (
-            sum(recall_values[k])
-            / len(recall_values[k])
+        entry = metrics[alpha][k]
+        recall = entry["recall_sum"] / processed
+
+        alpha_result[f"recall@{k}"] = recall
+        alpha_result[f"wins@{k}"] = entry["wins"]
+        alpha_result[f"losses@{k}"] = entry["losses"]
+        alpha_result[f"ties@{k}"] = entry["ties"]
+
+        print(
+            f"  Recall@{k}: {recall:.4f} | "
+            f"W/L/T: {entry['wins']}/"
+            f"{entry['losses']}/"
+            f"{entry['ties']}"
         )
 
-        delta = (
-            mean_recall
-            - baseline[k]
-        )
+    results.append(alpha_result)
 
-        alpha_result[f"recall@{k}"] = mean_recall
-        alpha_result[f"delta@{k}"] = delta
-        alpha_result[f"wins@{k}"] = wins[k]
-        alpha_result[f"losses@{k}"] = losses[k]
-        alpha_result[f"ties@{k}"] = ties[k]
-
-    sensitivity_results.append(alpha_result)
-
-
-# =========================================================
-# 4. Print sensitivity table
-# =========================================================
-
-print("\n" + "=" * 90)
-print("ALPHA SENSITIVITY ANALYSIS")
-print("=" * 90)
-
-print(
-    f"{'Alpha':>8}"
-    f"{'R@2':>10}"
-    f"{'Delta@2':>12}"
-    f"{'W/L/T @2':>15}"
-    f"{'R@5':>10}"
-    f"{'Delta@5':>12}"
-    f"{'W/L/T @5':>15}"
-)
-
-print("-" * 90)
-
-for result in sensitivity_results:
-    comparison_2 = (
-        f"{result['wins@2']}/"
-        f"{result['losses@2']}/"
-        f"{result['ties@2']}"
-    )
-
-    comparison_5 = (
-        f"{result['wins@5']}/"
-        f"{result['losses@5']}/"
-        f"{result['ties@5']}"
-    )
-
-    print(
-        f"{result['alpha']:>8.3f}"
-        f"{result['recall@2']:>10.4f}"
-        f"{result['delta@2']:>+12.4f}"
-        f"{comparison_2:>15}"
-        f"{result['recall@5']:>10.4f}"
-        f"{result['delta@5']:>+12.4f}"
-        f"{comparison_5:>15}"
-    )
-
-
-# =========================================================
-# 5. Save results
-# =========================================================
 
 output = {
-    "configuration": {
-        "num_examples": len(examples),
-        "alphas": ALPHAS,
-        "top_k_values": TOP_K_VALUES,
-        "source_results": str(RESULTS_PATH),
-    },
-    "baseline": {
-        f"recall@{k}": baseline[k]
-        for k in TOP_K_VALUES
-    },
-    "sensitivity_results": sensitivity_results,
+    "dataset": embeddings_file.get("dataset", "2WikiMultihopQA"),
+    "embedding_model": embeddings_file.get("embedding_model"),
+    "num_examples": processed,
+    "alphas": ALPHAS,
+    "results": results,
 }
 
-OUTPUT_PATH.parent.mkdir(
-    parents=True,
-    exist_ok=True,
-)
+OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
 
-with OUTPUT_PATH.open(
-    "w",
-    encoding="utf-8",
-) as file:
-    json.dump(
-        output,
-        file,
-        indent=2,
-        ensure_ascii=False,
-    )
+with OUTPUT_PATH.open("w", encoding="utf-8") as f:
+    json.dump(output, f, indent=2, ensure_ascii=False)
 
-
-# =========================================================
-# 6. Sanity check
-# =========================================================
-
-alpha_zero = next(
-    result
-    for result in sensitivity_results
-    if result["alpha"] == 0.0
-)
-
-sanity_check_passed = True
-
-for k in TOP_K_VALUES:
-    if abs(
-        alpha_zero[f"recall@{k}"]
-        - baseline[k]
-    ) > 1e-12:
-        sanity_check_passed = False
-
-
-print("\n" + "=" * 90)
-print("SANITY CHECK")
-print("=" * 90)
-
-if sanity_check_passed:
-    print(
-        "PASS: alpha=0 reproduces "
-        "the BGE baseline exactly."
-    )
-else:
-    print(
-        "FAIL: alpha=0 does not reproduce "
-        "the BGE baseline."
-    )
-
-
-print("\nResults saved to:")
-print(OUTPUT_PATH)
+print(f"\nSaved results to: {OUTPUT_PATH}")
