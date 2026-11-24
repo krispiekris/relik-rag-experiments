@@ -30,6 +30,18 @@ def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Offline 2-hop bridge reranking sweep.")
     parser.add_argument("--dataset-name", choices=["hotpotqa", "2wiki"], default="2wiki")
     parser.add_argument("--cache-size", type=int, default=1000)
+    parser.add_argument(
+        "--retrieval-json",
+        type=Path,
+        default=None,
+        help="Legacy evaluate_retrieval.py output JSON (e.g., results/retrieval_1000.json).",
+    )
+    parser.add_argument(
+        "--relik-cache",
+        type=Path,
+        default=None,
+        help="Legacy Relik annotations JSON (e.g., data/relik_annotations_1000.json).",
+    )
     parser.add_argument("--manifest", type=Path, default=None)
     parser.add_argument("--num-examples", type=int, default=500)
     parser.add_argument(
@@ -47,21 +59,40 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--betas", type=float, nargs="+", default=DEFAULT_BETAS)
     parser.add_argument("--top-k", type=int, nargs="+", default=[2, 5])
     parser.add_argument("--output", type=Path, default=None)
-    return parser.parse_args()
+    args = parser.parse_args()
+
+    if args.retrieval_json is not None and args.relik_cache is None:
+        parser.error("--relik-cache is required when --retrieval-json is provided.")
+    return args
 
 
 def main() -> None:
     args = parse_args()
     split = "validation" if args.dataset_name == "hotpotqa" else "dev"
 
-    with Path(f"data/{args.dataset_name}_{split}_{args.cache_size}.json").open(encoding="utf-8") as f:
-        dataset_raw = json.load(f)
-    with Path(f"data/{args.dataset_name}_embeddings_{args.cache_size}.json").open(encoding="utf-8") as f:
-        emb_results = json.load(f)["results"]
-    with Path(f"data/{args.dataset_name}_relik_annotations_{args.cache_size}.json").open(encoding="utf-8") as f:
-        annotations = json.load(f)
-
-    examples_by_id = {ex["id"]: ex for ex in dataset_raw["examples"]}
+    if args.retrieval_json is not None:
+        with args.retrieval_json.open(encoding="utf-8") as f:
+            legacy_results = json.load(f)["results"]
+        with args.relik_cache.open(encoding="utf-8") as f:
+            annotations = json.load(f)
+        examples_by_id = {r["id"]: r for r in legacy_results}
+        emb_results = {r["id"]: r for r in legacy_results}
+        all_ids = [r["id"] for r in legacy_results]
+    else:
+        with Path(f"data/{args.dataset_name}_{split}_{args.cache_size}.json").open(
+            encoding="utf-8"
+        ) as f:
+            dataset_raw = json.load(f)
+        with Path(f"data/{args.dataset_name}_embeddings_{args.cache_size}.json").open(
+            encoding="utf-8"
+        ) as f:
+            emb_results = json.load(f)["results"]
+        with Path(f"data/{args.dataset_name}_relik_annotations_{args.cache_size}.json").open(
+            encoding="utf-8"
+        ) as f:
+            annotations = json.load(f)
+        examples_by_id = {ex["id"]: ex for ex in dataset_raw["examples"]}
+        all_ids = [ex["id"] for ex in dataset_raw["examples"]]
 
     if args.manifest is not None:
         with args.manifest.open(encoding="utf-8") as f:
@@ -69,7 +100,7 @@ def main() -> None:
         target_ids = manifest["ids"]
         subset_label = manifest.get("manifest_name", args.manifest.stem)
     else:
-        target_ids = [ex["id"] for ex in dataset_raw["examples"][: args.num_examples]]
+        target_ids = all_ids[: args.num_examples]
         subset_label = f"{split}{len(target_ids)}"
 
     if args.output is None:
