@@ -1,0 +1,1088 @@
+====================================================================================================
+WIN | 5ae7ba7a5542993210983f12
+====================================================================================================
+
+QUESTION
+What is the name of the singer who's song was released as the lead single from the album "Confessions", and that had popular song stuck behind for eight consecutive weeks?
+
+QUERY ENTITIES
+Confessions (Usher album)
+
+GOLD TITLES
+I Don't Wanna Know, Yeah! (Usher song)
+
+RECALL@5
+0.5 -> 1.0
+
+----------------------------------------------------------------------------------------------------
+HYBRID RANK 1 | SEMANTIC RANK 1 | MOVE +0
+TITLE: Stay (Sugarland song)
+FLAGS: HYBRID TOP-5, SEMANTIC TOP-5
+SEMANTIC SCORE: 0.604626
+ENTITY MATCH: 0
+MATCHED ENTITIES: none
+HYBRID SCORE: 0.604626
+
+TEXT:
+"Stay" is a song recorded by American country music duo Sugarland.  It was released in September 2007 as the fourth and final single from their album "Enjoy the Ride" (see 2006 in country music).  Overall, the song is the group's eighth single to enter the "Billboard" Hot Country Songs charts, where it reached a peak position of #2 for four weeks, stuck behind Taylor Swift's "Our Song", and has become their signature song.  The music video for "Stay" was ranked #10 on CMT's 100 Greatest Videos.
+
+----------------------------------------------------------------------------------------------------
+HYBRID RANK 2 | SEMANTIC RANK 2 | MOVE +0
+TITLE: I Don't Wanna Know
+FLAGS: GOLD, HYBRID TOP-5, SEMANTIC TOP-5
+SEMANTIC SCORE: 0.603419
+ENTITY MATCH: 0
+MATCHED ENTITIES: none
+HYBRID SCORE: 0.603419
+
+TEXT:
+"I Don't Wanna Know" is a song by American R&B artist Mario Winans, featuring a rap by P. Diddy, re-recorded background vocals by Enya and sampling the synthesizer riff from Enya's song "Boadicea".  It reached number 1 in the United Kingdom and in Netherlands, and number 2 in the United States, stuck for eight consecutive weeks behind the Usher singles "Yeah" and "Burn", respectively.  It remains Winans' only major success to date.  As a result of its eight weeks at number 2, "I Don't Wanna Know" stands in joint fifth place for the most weeks at number 2 by a song which did not go to number 1, behind Foreigner's "Waiting for a Girl Like You", Missy Elliott's "Work It", Donna Lewis's "I Love You Always Forever" and Shania Twain's "You're Still the One".
+
+----------------------------------------------------------------------------------------------------
+HYBRID RANK 3 | SEMANTIC RANK 3 | MOVE +0
+TITLE: No One (Alicia Keys song)
+FLAGS: HYBRID TOP-5, SEMANTIC TOP-5
+SEMANTIC SCORE: 0.585450
+ENTITY MATCH: 0
+MATCHED ENTITIES: none
+HYBRID SCORE: 0.585450
+
+TEXT:
+"No One" is a song by American singer and songwriter Alicia Keys from her third studio album, "As I Am" (2007).  It was written and produced by Keys, Kerry Brothers Jr., and George M. Harry, and released as the album's lead single on September 11, 2007.  The song topped the "Billboard" Hot 100 for five consecutive weeks and the Hot R&B/Hip-Hop Songs chart for 10 consecutive weeks, while charting inside the top 10 in most major markets.
+
+----------------------------------------------------------------------------------------------------
+HYBRID RANK 4 | SEMANTIC RANK 4 | MOVE +0
+TITLE: Stay (Shakespears Sister song)
+FLAGS: HYBRID TOP-5, SEMANTIC TOP-5
+SEMANTIC SCORE: 0.567592
+ENTITY MATCH: 0
+MATCHED ENTITIES: none
+HYBRID SCORE: 0.567592
+
+TEXT:
+"Stay" is a song by UK based pop act Shakespears Sister, released by London Records in January 1992 as the second single from their album "Hormonally Yours".  Upon release, the single became a global smash hit becoming the duo's first and only No. 1 single in numerous territories, including the UK, where it topped the UK Singles Chart for eight consecutive weeks; the longest UK No. 1 reign for any all-female band, and was the fourth biggest selling single of 1992.  The single also held the No. 1 position in band member Siobhan Fahey's birthplace, Ireland, for six weeks, and it was a transatlantic hit reaching No. 4 on the "Billboard" Hot 100 in the US.
+
+----------------------------------------------------------------------------------------------------
+HYBRID RANK 5 | SEMANTIC RANK 6 | MOVE +1
+TITLE: Yeah! (Usher song)
+FLAGS: GOLD, HYBRID TOP-5
+SEMANTIC SCORE: 0.529961
+ENTITY MATCH: 1
+MATCHED ENTITIES: Confessions (Usher album)
+HYBRID SCORE: 0.543961
+
+TEXT:
+"Yeah!"  is a song by American singer Usher.  He co-wrote the song with Sean Garrett, Patrick J. Que Smith, Robert McDowell, LRoc, Ludacris, Da'Ron, and Lil Jon.  It also features guest vocals from Lil Jon and Ludacris, with the former also producing the song as well as incorporating crunk and R&B—which he coined as crunk&B—in the song's production.  The song was released as the lead single from Usher's fourth studio album "Confessions" (2004) on January 27, 2004, after Usher was told by Arista Records, his label at the time, to record more tracks for the album.
+
+----------------------------------------------------------------------------------------------------
+HYBRID RANK 6 | SEMANTIC RANK 5 | MOVE -1
+TITLE: Billy Ray Cyrus discography
+FLAGS: SEMANTIC TOP-5
+SEMANTIC SCORE: 0.540729
+ENTITY MATCH: 0
+MATCHED ENTITIES: none
+HYBRID SCORE: 0.540729
+
+TEXT:
+Billy Ray Cyrus is an American country music singer, songwriter, actor and philanthropist, who helped make country music a worldwide phenomenon.  He has released 12 studio albums and 44 singles since 1992, and is best known for his number one single "Achy Breaky Heart", which became the first single ever to achieve triple Platinum status in Australia and was the best-selling single of 1992 in the same country.  Thanks to the video of the song, the linedance entered the mainstream, becoming a worldwide craze.  Cyrus, a multi-platinum selling recording artist, has scored a total of eight top-ten singles on the Billboard Country Songs chart.  His most successful album to date is the debut of "Some Gave All", which has been certified 9× multi-platinum in the United States and is the longest time spent by a debut artist at number one on the "Billboard" 200 (17 consecutive weeks) and most consecutive chart-topping weeks in the SoundScan era.  It is the only album (from any genre) in the SoundScan era to log 17 consecutive weeks at number one and is also the second-highest selling debut album by a male country artist after Garth Brooks'.  It ranked 43 weeks in the top 10, a total topped by only one country album in history, "Ropin' the Wind" by Garth Brooks.  "Some Gave All" was also the first debut album to enter at the number 1 in the Billboard Country Albums.  The album has also sold more than 20 million copies worldwide and is the best-selling debut album of all time for a solo male artist. " Some Gave All" was also the best-selling album of 1992 in the US with 4,832,000 copies.  In his career, he has released 35 charted singles, of which 16 have charted in the top 40.
+
+----------------------------------------------------------------------------------------------------
+HYBRID RANK 7 | SEMANTIC RANK 7 | MOVE +0
+TITLE: Can't Touch It
+FLAGS: none
+SEMANTIC SCORE: 0.527027
+ENTITY MATCH: 0
+MATCHED ENTITIES: none
+HYBRID SCORE: 0.527027
+
+TEXT:
+"Can't Touch It" is a song by Australian singer and songwriter Ricki-Lee Coulter.  It was written by Coulter with Brian Kierulf and Joshua M. Schwartz of KNS Productions, who also produced the song.  "Can't Touch It" was released as the lead single from Coulter's second studio album "Brand New Day" on 4 August 2007.  Upon its release, "Can't Touch It" peaked at number two on the ARIA Singles Chart and number one on the ARIA Dance Singles Chart, where it remained for eight consecutive weeks.  It was certified platinum by the Australian Recording Industry Association for shipments of 70,000 copies.
+
+----------------------------------------------------------------------------------------------------
+HYBRID RANK 8 | SEMANTIC RANK 8 | MOVE +0
+TITLE: U Know What's Up
+FLAGS: none
+SEMANTIC SCORE: 0.524059
+ENTITY MATCH: 0
+MATCHED ENTITIES: none
+HYBRID SCORE: 0.524059
+
+TEXT:
+"U Know What's Up" is a 1999 hit song by singer-songwriter-producer Donell Jones' second studio album, "Where I Wanna Be".  The song features Lisa Lopes of TLC.  It reached number one on the Billboard Hot R&B/Hip-Hop Singles & Tracks chart on November 13, 1999, and stayed at number one for eight consecutive weeks.  It peaked at number seven on the Billboard Hot 100, remaining there for two consecutive weeks.  Outside the United States, the song peaked within the top ten of the charts in the United Kingdom.  The song was produced by Edward "Eddie F" Ferrell and Darren Lighty for Untouchables Entertainment.  It is Jones's biggest hit to date.  The song was co-written by Anthony Hamilton.  The songs serves as the opening track on LaFace Records.
+
+----------------------------------------------------------------------------------------------------
+HYBRID RANK 9 | SEMANTIC RANK 9 | MOVE +0
+TITLE: Feel Good Inc.
+FLAGS: none
+SEMANTIC SCORE: 0.511205
+ENTITY MATCH: 0
+MATCHED ENTITIES: none
+HYBRID SCORE: 0.511205
+
+TEXT:
+"Feel Good Inc" is a song by British virtual band Gorillaz, featuring De La Soul.  The song was released as the lead single from the band's second studio album "Demon Days" on 9 May 2005.  The single peaked at No. 2 in the United Kingdom and No. 14 in the United States.  It also topped the Hot Modern Rock Tracks chart in the U.S. for eight consecutive weeks, a first for the band.  This is the only song in Damon Albarn's career to reach the top 40 on the "Billboard" Hot 100.  It peaked in the top 10 in 17 countries, reaching No. 1 in Spain.  The song was listed in Pitchfork Media and Rolling Stone's Best Songs of the 2000s.  The song won Best Pop Collaboration at the 2006 Grammy Awards.  This song has surpassed "Clint Eastwood" to be Gorillaz's most successful single worldwide.  Popdose ranked it 26th on their list of 100 best songs of the decade.
+
+----------------------------------------------------------------------------------------------------
+HYBRID RANK 10 | SEMANTIC RANK 10 | MOVE +0
+TITLE: My Fair Lady (Broadway cast recording)
+FLAGS: none
+SEMANTIC SCORE: 0.415871
+ENTITY MATCH: 0
+MATCHED ENTITIES: none
+HYBRID SCORE: 0.415871
+
+TEXT:
+The Broadway cast recording of the musical My Fair Lady was released as an album on April 2, 1956.  The songs were composed by Frederick Loewe with lyrics by Alan Jay Lerner and conducted by Franz Allers, while the cast included stars Julie Andrews and Rex Harrison.  The album became a massive seller, topping the charts on the US "Billboard" 200 for fifteen weeks at different times in 1956 (eight consecutive weeks), 1957, 1958 and 1959.  In the UK, upon its release in 1958, the album reached No.1 for 19 consecutive weeks and became the biggest-selling album of the year.  The album was released on Columbia Records, whose President, Goddard Lieberson provided the $375,000 needed to stage the show in return for the rights to the Cast recording.  The album was later re-issued on Compact disc in 1988 and has been re-released a number of times since.  It is currently available with bonus tracks.
+
+====================================================================================================
+WIN | 5a76e88555429972597f13f4
+====================================================================================================
+
+QUESTION
+Which film starring Patrick Tatten is based on a book written by Steve Lopez?
+
+QUERY ENTITIES
+Patrick Tatten, Steve Lopez
+
+GOLD TITLES
+Patrick Tatten, The Soloist
+
+RECALL@5
+0.5 -> 1.0
+
+----------------------------------------------------------------------------------------------------
+HYBRID RANK 1 | SEMANTIC RANK 1 | MOVE +0
+TITLE: Patrick Tatten
+FLAGS: GOLD, HYBRID TOP-5, SEMANTIC TOP-5
+SEMANTIC SCORE: 0.645785
+ENTITY MATCH: 0
+MATCHED ENTITIES: none
+HYBRID SCORE: 0.645785
+
+TEXT:
+Patrick James Bolger Tatten (born January 21, 1981) is an American actor and producer.  He is best known for roles in films such as: "Dirty Deeds", "The Good German", "The Soloist" , "Lucky Bastard" & the t.v. series Boystown on "OutTV".
+
+----------------------------------------------------------------------------------------------------
+HYBRID RANK 2 | SEMANTIC RANK 2 | MOVE +0
+TITLE: Third and Indiana
+FLAGS: HYBRID TOP-5, SEMANTIC TOP-5
+SEMANTIC SCORE: 0.535697
+ENTITY MATCH: 1
+MATCHED ENTITIES: Steve Lopez
+HYBRID SCORE: 0.549697
+
+TEXT:
+Third and Indiana is a novel written by Steve Lopez.  It is about the experiences of several people connected to 14-year-old Gabriel Santoro, while living in the dangerous gang-controlled streets of the Badlands section of Philadelphia, Pennsylvania, United States.  The novel gave notoriety to the real life intersection of Third Street and Indiana Avenue, a real life intersection in the Fairhill area known for the prevalence of drug dealers.  The first printing had 50,000 copies printed.  Published in 1994, it was Lopez's first novel.
+
+----------------------------------------------------------------------------------------------------
+HYBRID RANK 3 | SEMANTIC RANK 3 | MOVE +0
+TITLE: True Love (book)
+FLAGS: HYBRID TOP-5, SEMANTIC TOP-5
+SEMANTIC SCORE: 0.505013
+ENTITY MATCH: 0
+MATCHED ENTITIES: none
+HYBRID SCORE: 0.505013
+
+TEXT:
+True Love (Spanish: Amor Verdadero) is a book written by the American entertainer Jennifer Lopez.  A hardcover edition of the book was published in English and Spanish on November 4, 2014, by Celebra, a division of the Penguin Group.  A portion of the proceeds from "True Love" goes to the Lopez Family Foundation, a nonprofit organization co-founded by Lopez that is dedicated to improving the health and well-being of women and children.
+
+----------------------------------------------------------------------------------------------------
+HYBRID RANK 4 | SEMANTIC RANK 4 | MOVE +0
+TITLE: Njan Steve Lopez
+FLAGS: HYBRID TOP-5, SEMANTIC TOP-5
+SEMANTIC SCORE: 0.492198
+ENTITY MATCH: 0
+MATCHED ENTITIES: none
+HYBRID SCORE: 0.492198
+
+TEXT:
+Njan Steve Lopez ("English: I am Steve Lopez)" is a 2014 Malayalam film, directed by Rajeev Ravi.  The production is also supported by Jar Pictures, M.R Filmworks and Media Mill.  The film is set in Thiruvananthapuram city and stars Farhaan Faasil and debutante Ahaana Krishna.  It released on August 8, 2014.
+
+----------------------------------------------------------------------------------------------------
+HYBRID RANK 5 | SEMANTIC RANK 7 | MOVE +2
+TITLE: The Soloist
+FLAGS: GOLD, HYBRID TOP-5
+SEMANTIC SCORE: 0.464974
+ENTITY MATCH: 1
+MATCHED ENTITIES: Steve Lopez
+HYBRID SCORE: 0.478974
+
+TEXT:
+The Soloist is a 2009 British-American drama film directed by Joe Wright, and starring Jamie Foxx and Robert Downey, Jr..  It is based on the true story of Nathaniel Ayers, a musician who developed schizophrenia and became homeless.  The screenplay by Susannah Grant is based on the book, "The Soloist" by Steve Lopez.
+
+----------------------------------------------------------------------------------------------------
+HYBRID RANK 6 | SEMANTIC RANK 5 | MOVE -1
+TITLE: Can't Buy Me Love (film)
+FLAGS: SEMANTIC TOP-5
+SEMANTIC SCORE: 0.471617
+ENTITY MATCH: 0
+MATCHED ENTITIES: none
+HYBRID SCORE: 0.471617
+
+TEXT:
+Can't Buy Me Love is a 1987 American teen romantic comedy feature film starring Patrick Dempsey and Amanda Peterson in a story about a nerd at a high school in Tucson, Arizona who gives a cheerleader $1,000 to pretend to be his girlfriend for a month.  The film was directed by Steve Rash and takes its title from a Beatles song with the same title.
+
+----------------------------------------------------------------------------------------------------
+HYBRID RANK 7 | SEMANTIC RANK 6 | MOVE -1
+TITLE: Alencier Ley Lopez
+FLAGS: none
+SEMANTIC SCORE: 0.468972
+ENTITY MATCH: 0
+MATCHED ENTITIES: none
+HYBRID SCORE: 0.468972
+
+TEXT:
+Alencier Ley Lopez is an Indian film and theatre actor, who acts in Malayalam films. Lopez debuted in the Malayalam film "Daya" in 1998; he amassed recognition through the films "Annayum Rasoolum" (2013), "Njan Steve Lopez" (2013) and "Maheshinte Prathikaaram" (2016).
+
+----------------------------------------------------------------------------------------------------
+HYBRID RANK 8 | SEMANTIC RANK 8 | MOVE +0
+TITLE: The Three Lives of Thomasina
+FLAGS: none
+SEMANTIC SCORE: 0.407372
+ENTITY MATCH: 0
+MATCHED ENTITIES: none
+HYBRID SCORE: 0.407372
+
+TEXT:
+The Three Lives of Thomasina is a 1963 British fantasy film starring Patrick McGoohan, Susan Hampshire, child actor Matthew Garber and child actress Karen Dotrice in a story about a cat and her influence on a family.  The screenplay was written by Robert Westerby and Paul Gallico.  It was based upon Gallico's 1957 novel "Thomasina, the Cat Who Thought She Was God".  The film was directed by Don Chaffey, and shot in Inveraray, Argyll, Scotland, and Pinewood Studios, England.  "Thomasina" has been broadcast on television and released to VHS and DVD.
+
+----------------------------------------------------------------------------------------------------
+HYBRID RANK 9 | SEMANTIC RANK 9 | MOVE +0
+TITLE: The Fear Merchants
+FLAGS: none
+SEMANTIC SCORE: 0.393564
+ENTITY MATCH: 0
+MATCHED ENTITIES: none
+HYBRID SCORE: 0.393564
+
+TEXT:
+"The Fear Merchants" is the second episode of the fifth series of the 1960s cult British spy-fi television series "The Avengers", starring Patrick Macnee and Diana Rigg, and guest starring Patrick Cargill, Brian Wilde, Annette Carell, and Garfield Morgan.  It was first aired on ABC on 21 January 1967.  The episode was directed by Gordon Flemyng, and written by Philip Levene.
+
+----------------------------------------------------------------------------------------------------
+HYBRID RANK 10 | SEMANTIC RANK 10 | MOVE +0
+TITLE: Farhaan Faasil
+FLAGS: none
+SEMANTIC SCORE: 0.392903
+ENTITY MATCH: 0
+MATCHED ENTITIES: none
+HYBRID SCORE: 0.392903
+
+TEXT:
+Farhaan Faasil is an Indian film actor working in Malayalam cinema.  He debuted in 2014 with "Njan Steve Lopez" directed by Rajeev Ravi.  He is the younger brother of actor Fahadh Faasil.
+
+====================================================================================================
+WIN | 5ac19d4c55429963665198bb
+====================================================================================================
+
+QUESTION
+The Argentine National Anthem was adopted 3 years after which event that led to the removal of Viceroy Baltasar Hildalgo de Cisneros?
+
+QUERY ENTITIES
+Argentina
+
+GOLD TITLES
+Argentine National Anthem, May Revolution
+
+RECALL@5
+0.5 -> 1.0
+
+----------------------------------------------------------------------------------------------------
+HYBRID RANK 1 | SEMANTIC RANK 1 | MOVE +0
+TITLE: Argentina Bicentennial
+FLAGS: HYBRID TOP-5, SEMANTIC TOP-5
+SEMANTIC SCORE: 0.695851
+ENTITY MATCH: 1
+MATCHED ENTITIES: Argentina
+HYBRID SCORE: 0.709851
+
+TEXT:
+The Argentina Bicentennial (Spanish: "bicentenario argentino" ) was a series of ceremonies, festivals, and observances celebrated on May 25, 2010 and throughout the year.  They commemorated the 200th anniversary of the May Revolution, a sequence of historical events that led to the Viceroy Baltasar Hidalgo de Cisneros being ousted from office and replaced with the Primera Junta, the first national government.
+
+----------------------------------------------------------------------------------------------------
+HYBRID RANK 2 | SEMANTIC RANK 2 | MOVE +0
+TITLE: Argentine National Anthem
+FLAGS: GOLD, HYBRID TOP-5, SEMANTIC TOP-5
+SEMANTIC SCORE: 0.660776
+ENTITY MATCH: 1
+MATCHED ENTITIES: Argentina
+HYBRID SCORE: 0.674776
+
+TEXT:
+The original Argentine National Anthem (Spanish: "Himno Nacional Argentino" ) was named "Marcha Patriótica " (Patriotic March), later renamed "Canción Patriótica Nacional " (National Patriotic Song), and then "Canción Patriótica " (Patriotic Song).  It has been called "Himno Nacional Argentino" since it was published with that name in 1847.  Its lyrics were written by the Buenos Aires-born politician Vicente López y Planes and the music was composed by the Spanish musician Blas Parera.  The work was adopted as the sole official song on May 11, 1813, three years after the May Revolution; May 11 is therefore Anthem Day in Argentina.
+
+----------------------------------------------------------------------------------------------------
+HYBRID RANK 3 | SEMANTIC RANK 3 | MOVE +0
+TITLE: Argentina Centennial
+FLAGS: HYBRID TOP-5, SEMANTIC TOP-5
+SEMANTIC SCORE: 0.650672
+ENTITY MATCH: 1
+MATCHED ENTITIES: Argentina
+HYBRID SCORE: 0.664672
+
+TEXT:
+The Argentina Centennial was celebrated on May 25, 1910.  It was the 100th anniversary of the May Revolution, when viceroy Baltasar Hidalgo de Cisneros was ousted from office and replaced with the Primera Junta, the first national government.
+
+----------------------------------------------------------------------------------------------------
+HYBRID RANK 4 | SEMANTIC RANK 4 | MOVE +0
+TITLE: Baltasar Hidalgo de Cisneros
+FLAGS: HYBRID TOP-5, SEMANTIC TOP-5
+SEMANTIC SCORE: 0.649193
+ENTITY MATCH: 0
+MATCHED ENTITIES: none
+HYBRID SCORE: 0.649193
+
+TEXT:
+Baltasar Hidalgo de Cisneros y de la Torre (1756–1829) was a Spanish naval officer born in Cartagena.  He took part in the Battle of Cape St Vincent and the Battle of Trafalgar, and in the Spanish resistance against Napoleon's invasion in 1808.  He was later appointed Viceroy of the Viceroyalty of the Río de la Plata, replacing Santiago de Liniers.  He disestablished the government Junta of Javier de Elío and quelled the Chuquisaca Revolution and the La Paz revolution.  An open cabildo deposed him as viceroy during the May Revolution, but he attempted to be the president of the new government junta, thus retaining power.  The popular unrest in Buenos Aires did not allow that, so he resigned.  He was banished back to Spain shortly after that, and died in 1829.
+
+----------------------------------------------------------------------------------------------------
+HYBRID RANK 5 | SEMANTIC RANK 6 | MOVE +1
+TITLE: May Revolution
+FLAGS: GOLD, HYBRID TOP-5
+SEMANTIC SCORE: 0.605555
+ENTITY MATCH: 1
+MATCHED ENTITIES: Argentina
+HYBRID SCORE: 0.619555
+
+TEXT:
+The May Revolution (Spanish: "Revolución de Mayo" ) was a week-long series of events that took place from May 18 to 25, 1810, in Buenos Aires, capital of the Viceroyalty of the Río de la Plata.  This Spanish colony included roughly the territories of present-day Argentina, Bolivia, Paraguay, Uruguay, and parts of Brazil.  The result was the removal of Viceroy Baltasar Hidalgo de Cisneros and the establishment of a local government, the Primera Junta ("First Junta"), on May 25.  It was the first successful revolution in the South American Independence process.
+
+----------------------------------------------------------------------------------------------------
+HYBRID RANK 6 | SEMANTIC RANK 5 | MOVE -1
+TITLE: Santiago de Liniers, 1st Count of Buenos Aires
+FLAGS: SEMANTIC TOP-5
+SEMANTIC SCORE: 0.616385
+ENTITY MATCH: 0
+MATCHED ENTITIES: none
+HYBRID SCORE: 0.616385
+
+TEXT:
+Jacques de Liniers (July 25, 1753 – August 26, 1810) was a French officer in the Spanish military service, and a viceroy of the Spanish colonies of the Viceroyalty of the Río de la Plata.  He is more widely known by the Spanish form of his name, Santiago de Liniers.  He was popularly regarded as the hero of the reconquest of Buenos Aires after the first British invasion of the Río de la Plata, which led to his designation as viceroy, replacing Rafael de Sobremonte.  Such a thing, the replacement of a viceroy without the King's direct intervention, was completely unprecedented.  He was confirmed in office by Charles IV of Spain, and endured a second ill-fated British Invasion attempt and a mutiny that sought to replace him.  He was replaced in 1809 by Baltasar Hidalgo de Cisneros, appointed as viceroy by the Junta of Seville, and retired from public activity.  However, when the May Revolution took place, Liniers decided to come out of his retirement and organized a monarchist uprising in Córdoba.  However, Liniers was defeated, captured, and executed without trial.
+
+----------------------------------------------------------------------------------------------------
+HYBRID RANK 7 | SEMANTIC RANK 7 | MOVE +0
+TITLE: ¡El pueblo quiere saber de qué se trata!
+FLAGS: none
+SEMANTIC SCORE: 0.576865
+ENTITY MATCH: 1
+MATCHED ENTITIES: Argentina
+HYBRID SCORE: 0.590865
+
+TEXT:
+¡El pueblo quiere saber de qué se trata!  (Spanish: "The people want to know what is going on!" )  is an anonymous Spanish-language phrase from Argentina.  It was first used during the May Revolution, the event that began the Argentine War of Independence.  An open cabildo deposed the viceroy Baltasar Hidalgo de Cisneros and ordered the establishment of a government junta, but the cabildo appointed the viceroy as the president of said junta.  A huge demonstration forced the cabildo to undo the appointment, and establish instead a junta with members selected by the people.
+
+----------------------------------------------------------------------------------------------------
+HYBRID RANK 8 | SEMANTIC RANK 8 | MOVE +0
+TITLE: List of heads of state of Argentina
+FLAGS: none
+SEMANTIC SCORE: 0.569339
+ENTITY MATCH: 1
+MATCHED ENTITIES: Argentina
+HYBRID SCORE: 0.583339
+
+TEXT:
+Argentina has had many different types of heads of state, as well as many different types of government.  During Pre-Columbian times the territories that today form Argentina were inhabited by nomadic tribes, without any defined government.  During the Spanish colonization of the Americas, the King of Spain retained the ultimate authority over the territories conquered in the New World, appointing viceroys for local government.  The territories that would later become Argentina were first part of the Viceroyalty of Peru, and then the Viceroyalty of the Río de la Plata.  The May Revolution started the Argentine War of Independence by replacing the viceroy Baltasar Hidalgo de Cisneros with the first national government.  It was the Primera Junta, a junta of several members, which would grow into the Junta Grande with the incorporation of provincial deputies.  The size of the Juntas gave room to internal political disputes among their members, so they were replaced by the First and Second Triumvirate, of three members.  The Assembly of the Year XIII created a new executive authority, with attributions similar to that of a head of state, called the Supreme Director of the United Provinces of the Río de la Plata.  A second Assembly, the Congress of Tucumán, declared independence in 1816 and promulgated the Argentine Constitution of 1819.  However, this constitution was repealed during armed conflicts between the central government and the "Federal League" Provinces.  This started a period known as the "Anarchy of the Year XX", when Argentina lacked any type of head of state.
+
+----------------------------------------------------------------------------------------------------
+HYBRID RANK 9 | SEMANTIC RANK 9 | MOVE +0
+TITLE: List of historical national anthems
+FLAGS: none
+SEMANTIC SCORE: 0.531340
+ENTITY MATCH: 0
+MATCHED ENTITIES: none
+HYBRID SCORE: 0.531340
+
+TEXT:
+The oldest national anthem, defined as "a song, as of praise, devotion, or patriotism", is the Dutch national anthem "Het Wilhelmus", which was written between 1568 and 1572, but not then given any official status.  The first anthem to be officially proclaimed as such was "God Save The Queen", adopted by Great Britain in 1745.  "Het Wilhelmus" was declared the national anthem of the Netherlands in 1932; both of these anthems remain in use today.  A royal or imperial anthem is a song that is similar in patriotic character to a national anthem, but which specifically praises a monarch, or royal dynasty.  Some states have doubled their royal or imperial anthem as their national anthem.
+
+----------------------------------------------------------------------------------------------------
+HYBRID RANK 10 | SEMANTIC RANK 10 | MOVE +0
+TITLE: The Representation of the Landowners
+FLAGS: none
+SEMANTIC SCORE: 0.520627
+ENTITY MATCH: 0
+MATCHED ENTITIES: none
+HYBRID SCORE: 0.520627
+
+TEXT:
+The Representation of the Landowners (Spanish: "La Representación de los Hacendados" ) is an 1809 economic report written by Mariano Moreno that described the economy of the Viceroyalty of the Río de la Plata.  It was written by Moreno on behalf of the "hacendados" (owners of haciendas), to request then viceroy Baltasar Hidalgo de Cisneros to reconsider the annulment of free trade he had decided on a short time earlier.  It is considered the most complete economic overview from the times of the colony.
+
+====================================================================================================
+WIN | 5ae1b2b9554299422ee99684
+====================================================================================================
+
+QUESTION
+Who did President Franklin Roosevelt appoint that was responsible to transmit votes of the Electoral College to Congress?
+
+QUERY ENTITIES
+Franklin D. Roosevelt, United States Congress, United States Electoral College
+
+GOLD TITLES
+National Archives and Records Administration, Robert Digges Wimberly Connor
+
+RECALL@5
+0.0 -> 0.5
+
+----------------------------------------------------------------------------------------------------
+HYBRID RANK 1 | SEMANTIC RANK 1 | MOVE +0
+TITLE: James Farley
+FLAGS: HYBRID TOP-5, SEMANTIC TOP-5
+SEMANTIC SCORE: 0.633706
+ENTITY MATCH: 1
+MATCHED ENTITIES: Franklin D. Roosevelt
+HYBRID SCORE: 0.647706
+
+TEXT:
+James Aloysius "Jim" Farley (May 30, 1888 – June 9, 1976) was one of the first Irish Catholic politicians in American history to achieve success on a national level.  He simultaneously served as Chairman of the New York State Democratic Committee, Chairman of the Democratic National Committee, and Postmaster General under the first two administrations of President Franklin Roosevelt.  A business executive and dignitary and a Knight of Malta, Farley was commonly referred to as a political kingmaker, and he was responsible for Roosevelt's rise to the presidency.  Farley was the campaign manager for New York State politician Alfred E. Smith's 1922 gubernatorial campaign and Roosevelt's 1928 and 1930 gubernatorial campaigns as well as Roosevelt's presidential campaigns of 1932 and 1936.  Farley predicted large landslides in both, and revolutionized the use of polling data.
+
+----------------------------------------------------------------------------------------------------
+HYBRID RANK 2 | SEMANTIC RANK 2 | MOVE +0
+TITLE: Harry S. Truman
+FLAGS: HYBRID TOP-5, SEMANTIC TOP-5
+SEMANTIC SCORE: 0.610132
+ENTITY MATCH: 1
+MATCHED ENTITIES: Franklin D. Roosevelt, United States Congress
+HYBRID SCORE: 0.624132
+
+TEXT:
+Harry S. Truman (May 8, 1884December 26, 1972) was the 33rd President of the United States (1945–53), assuming that office upon the death of Franklin D. Roosevelt during the waning months of World War II.  He is known for launching the Marshall Plan to rebuild the economy of Western Europe, for leading the Cold War against Soviet and Chinese communism by establishing the Truman Doctrine and NATO, and for intervening in the Korean War.  In domestic affairs, he was a moderate Democrat whose liberal proposals were a continuation of Franklin Roosevelt's New Deal, but the conservative-dominated Congress blocked most of them.  He used the veto power 180 times, more than any president since then, and saw 12 overridden by Congress; only Grover Cleveland and Franklin D. Roosevelt used the veto so often, and only Gerald Ford and Andrew Johnson saw so many veto overrides.  He is also the only world leader to have ever used nuclear weapons in war, desegregated the U.S. Armed Forces, supported a newly independent Israel, and was a founder of the United Nations.
+
+----------------------------------------------------------------------------------------------------
+HYBRID RANK 3 | SEMANTIC RANK 3 | MOVE +0
+TITLE: Wendell Willkie
+FLAGS: HYBRID TOP-5, SEMANTIC TOP-5
+SEMANTIC SCORE: 0.608258
+ENTITY MATCH: 1
+MATCHED ENTITIES: Franklin D. Roosevelt
+HYBRID SCORE: 0.622258
+
+TEXT:
+Wendell Lewis Willkie (born Lewis Wendell Willkie; February 18, 1892 – October 8, 1944) was an American lawyer and corporate executive, and the 1940 Republican nominee for President.  Willkie appealed to many convention delegates as the Republican field's only interventionist: although the U.S. remained neutral prior to Pearl Harbor, he favored greater U.S. involvement in World War II to support Britain and other Allies.  His Democratic opponent, incumbent President Franklin D. Roosevelt, won the 1940 election with about 55% of the popular vote and took the electoral college vote by a wide margin.
+
+----------------------------------------------------------------------------------------------------
+HYBRID RANK 4 | SEMANTIC RANK 4 | MOVE +0
+TITLE: Franklin Delano Roosevelt Foundation
+FLAGS: HYBRID TOP-5, SEMANTIC TOP-5
+SEMANTIC SCORE: 0.590145
+ENTITY MATCH: 1
+MATCHED ENTITIES: Franklin D. Roosevelt
+HYBRID SCORE: 0.604145
+
+TEXT:
+The Franklin Delano Roosevelt Foundation is a private 501(c)3 US public charity based at Adams House, Harvard University.  Founded as the FDR Suite Foundation in 2008, its original goal was to restore the Harvard rooms of Franklin Roosevelt, the 32nd President of the United States.  The Foundation adopted its current name in 2014 to better reflect its broadened philanthropic mission to promote and preserve the legacy of Franklin Roosevelt throughout the world.  The Foundation currently comprises three principal initiatives:
+
+----------------------------------------------------------------------------------------------------
+HYBRID RANK 5 | SEMANTIC RANK 6 | MOVE +1
+TITLE: Robert Digges Wimberly Connor
+FLAGS: GOLD, HYBRID TOP-5
+SEMANTIC SCORE: 0.583506
+ENTITY MATCH: 1
+MATCHED ENTITIES: Franklin D. Roosevelt
+HYBRID SCORE: 0.597506
+
+TEXT:
+Robert Digges Wimberly Connor (September 26, 1878 – February 25, 1950) was an American historian and the first Archivist of the United States, 1934-1941.  He was born to Henry G. Connor and Kate Whitfield Connor on September 26, 1878, in Wilson, North Carolina.  At the time that President Franklin Roosevelt appointed him to head the National Archives, Connor was serving as a professor of history at the University of North Carolina at Chapel Hill, from which he graduated himself in 1899.  Connor served as the third president of the Society of American Archivists between 1941-1943.
+
+----------------------------------------------------------------------------------------------------
+HYBRID RANK 6 | SEMANTIC RANK 5 | MOVE -1
+TITLE: United States presidential election, 1792
+FLAGS: SEMANTIC TOP-5
+SEMANTIC SCORE: 0.584652
+ENTITY MATCH: 0
+MATCHED ENTITIES: none
+HYBRID SCORE: 0.584652
+
+TEXT:
+The United States presidential election of 1792 was the second quadrennial presidential election.  It was held from Friday, November 2 to Wednesday, December 5, 1792.  Incumbent President George Washington was elected to a second term by a unanimous vote in the electoral college.  As in the first presidential election, Washington is considered to have run unopposed.  Electoral rules of the time, however, required each presidential elector to cast two votes without distinguishing which was for president and which for vice president.  The recipient of the most votes would then become president, and the runner-up vice president.  Incumbent Vice President John Adams received 77 votes and was also re-elected (Washington received 132 votes, or one from each elector).  This election saw the least amount of popular votes elect the winner in American history.
+
+----------------------------------------------------------------------------------------------------
+HYBRID RANK 7 | SEMANTIC RANK 7 | MOVE +0
+TITLE: United States presidential election
+FLAGS: none
+SEMANTIC SCORE: 0.561903
+ENTITY MATCH: 1
+MATCHED ENTITIES: United States Electoral College
+HYBRID SCORE: 0.575903
+
+TEXT:
+The election of President and Vice President of the United States is an indirect election in which citizens of the United States who are registered to vote in one of the 50 U.S. states or Washington, D.C. cast ballots for members of the U.S. Electoral College, known as electors.  These electors then in turn cast direct votes, known as electoral votes, for President and Vice President.  The candidate who receives an absolute majority of electoral votes for President or Vice President (currently, at least 270 out of a total of 538) is then elected to that office.  If no candidate receives an absolute majority for President, the House of Representatives chooses the President; if no one receives a majority for Vice President, then the Senate chooses the Vice President.
+
+----------------------------------------------------------------------------------------------------
+HYBRID RANK 8 | SEMANTIC RANK 8 | MOVE +0
+TITLE: National Archives and Records Administration
+FLAGS: GOLD
+SEMANTIC SCORE: 0.554825
+ENTITY MATCH: 1
+MATCHED ENTITIES: United States Congress, United States Electoral College
+HYBRID SCORE: 0.568825
+
+TEXT:
+The National Archives and Records Administration (NARA) is an independent agency of the United States government charged with preserving and documenting government and historical records and with increasing public access to those documents, which comprise the National Archives.  NARA is officially responsible for maintaining and publishing the legally authentic and authoritative copies of acts of Congress, presidential proclamations and executive orders, and federal regulations.  The NARA also transmits votes of the Electoral College to Congress.
+
+----------------------------------------------------------------------------------------------------
+HYBRID RANK 9 | SEMANTIC RANK 9 | MOVE +0
+TITLE: Emergency Banking Act
+FLAGS: none
+SEMANTIC SCORE: 0.533871
+ENTITY MATCH: 1
+MATCHED ENTITIES: Franklin D. Roosevelt, United States Congress
+HYBRID SCORE: 0.547871
+
+TEXT:
+The Emergency Banking Act (the official title of which was the Emergency Banking Relief Act), Public Law 1, 48 Stat.  1 (March 9, 1933), was an act passed by the United States Congress in March 1933 in an attempt to stabilize the banking system.  Beginning on February 14, 1933, Michigan, an industrial state which had been hit particularly hard by the Great Depression in the United States, declared an eight-day bank holiday.  Fears of other bank closures spread from state to state as people rushed to withdraw their deposits while they still could do so.  Within weeks, all other states held their own bank holidays in an attempt to stem the bank runs (on March 4th, Delaware became the 48th and last state to close its banks.)  Following his inauguration on March 4, 1933, President Franklin Roosevelt set out to rebuild confidence in the nation's banking system.  On March 6 he declared a four-day "national" banking holiday that kept all banks shut until Congress could act.  A draft law prepared by the Treasury staff during Herbert Hoover's administration, was passed on March 9, 1933.  The new law allowed the twelve Federal Reserve Banks to issue additional currency on good assets so that banks that reopened would be able to meet every legitimate call.
+
+----------------------------------------------------------------------------------------------------
+HYBRID RANK 10 | SEMANTIC RANK 10 | MOVE +0
+TITLE: Roosevelt Franklin
+FLAGS: none
+SEMANTIC SCORE: 0.518492
+ENTITY MATCH: 1
+MATCHED ENTITIES: Franklin D. Roosevelt
+HYBRID SCORE: 0.532492
+
+TEXT:
+Roosevelt Franklin was a Muppet featured on the children's television series "Sesame Street" during the early 1970s.  He is purple with shaggy black hair that stands on end.  His name is a word play on the name of the late US President Franklin Roosevelt, but the first and last names are reversed.  "Sesame Street" cast member Matt Robinson, who also played Gordon on the series for the first two seasons (1969-71), provided Roosevelt Franklin's voice.
+
+====================================================================================================
+WIN | 5ab9d44255429939ce03dc36
+====================================================================================================
+
+QUESTION
+The History of Ranching is a mural that was originally located at an American brewery that in 1999 began trasfering its production to who?
+
+QUERY ENTITIES
+United States
+
+GOLD TITLES
+Pearl Brewing Company, The History of Ranching (Winn)
+
+RECALL@5
+0.5 -> 1.0
+
+----------------------------------------------------------------------------------------------------
+HYBRID RANK 1 | SEMANTIC RANK 1 | MOVE +0
+TITLE: The History of Ranching (Winn)
+FLAGS: GOLD, HYBRID TOP-5, SEMANTIC TOP-5
+SEMANTIC SCORE: 0.732400
+ENTITY MATCH: 0
+MATCHED ENTITIES: none
+HYBRID SCORE: 0.732400
+
+TEXT:
+The History of Ranching is a mural that was originally located at the Pearl Brewery in San Antonio, Texas.  The Pearl Brewing Company had always preferred to use Texas artists whenever possible.  Long after other brewers had moved to using only photographs in their advertising campaigns, Pearl continued to use ads that featured sketches, drawings, or paintings of the concept or product.  The more famous of Pearl's artistic advertisements were of Judge Roy Bean's Jersey Lilly and a collage called "The Last Fight of Manolete".  Both works saw wide distribution as large printed pictures framed and intended to hang in pubs and bars.  The subjects and sizes changed constantly in Pearl's ads, but one thing remained the same, Pearl made it a point to use local artists.
+
+----------------------------------------------------------------------------------------------------
+HYBRID RANK 2 | SEMANTIC RANK 2 | MOVE +0
+TITLE: Gordon Biersch Brewing Company
+FLAGS: HYBRID TOP-5, SEMANTIC TOP-5
+SEMANTIC SCORE: 0.581909
+ENTITY MATCH: 1
+MATCHED ENTITIES: United States
+HYBRID SCORE: 0.595909
+
+TEXT:
+Gordon Biersch Brewery is an American brewery founded by Dan Gordon and Dean Biersch.  Gordon, a graduate from the five-year brewing engineering program at Weihenstephan, Germany, and Biersch opened their first brewery restaurant in Palo Alto, California in July 1988.  In 1999, the restaurants were sold to what ultimately became CraftWorks Restaurants & Breweries.
+
+----------------------------------------------------------------------------------------------------
+HYBRID RANK 3 | SEMANTIC RANK 4 | MOVE +1
+TITLE: Boulevard Brewing Company
+FLAGS: HYBRID TOP-5, SEMANTIC TOP-5
+SEMANTIC SCORE: 0.563326
+ENTITY MATCH: 1
+MATCHED ENTITIES: United States
+HYBRID SCORE: 0.577326
+
+TEXT:
+Boulevard Brewing Company is a brewery located in Kansas City, Missouri.  The Brewers Association currently ranks the American arm of Boulevard's parent company, Duvel Moortgat USA, as the 12th largest craft brewery, and the 18th largest active brewery in the United States based on 2014 sales volume.  Before the sale of Anheuser-Busch to InBev in 2008, Boulevard was the largest independent American brewery in the state of Missouri.  Boulevard's beers are available in select markets across the country.
+
+----------------------------------------------------------------------------------------------------
+HYBRID RANK 4 | SEMANTIC RANK 5 | MOVE +1
+TITLE: Erie Brewing Company
+FLAGS: HYBRID TOP-5, SEMANTIC TOP-5
+SEMANTIC SCORE: 0.562345
+ENTITY MATCH: 1
+MATCHED ENTITIES: United States
+HYBRID SCORE: 0.576345
+
+TEXT:
+The Erie Brewery Company is an American brewery in Erie, Pennsylvania.  Founded as a brewpub in 1994, Erie Brewing transitioned to a full-time brewery in 1999.  The brewery has won three medals from the Great American Beer Festival.
+
+----------------------------------------------------------------------------------------------------
+HYBRID RANK 5 | SEMANTIC RANK 7 | MOVE +2
+TITLE: Pearl Brewing Company
+FLAGS: GOLD, HYBRID TOP-5
+SEMANTIC SCORE: 0.552077
+ENTITY MATCH: 1
+MATCHED ENTITIES: United States
+HYBRID SCORE: 0.566077
+
+TEXT:
+The Pearl Brewing Company (also known as the Pearl Brewery or just Pearl) was an American brewery, established in 1883 in Downtown San Antonio, Texas, USA.  In 1985, Pearl's parent company purchased the Pabst Brewing Company and assumed the Pabst name.  In 1999, the Pabst Brewing Company began transferring its production to Miller Brewing, on a contract basis, and closing all of its breweries.  Pearl beer is still in production at Miller's Ft. Worth, Texas facility, but the Pearl Brewery in San Antonio was closed in 2001.  Since then, the former brewery was purchased by Silver Ventures, Inc., which has made the property the crown jewel in revitalization efforts of southern Midtown and northern Downtown San Antonio.
+
+----------------------------------------------------------------------------------------------------
+HYBRID RANK 6 | SEMANTIC RANK 3 | MOVE -3
+TITLE: Starr Hill Brewery
+FLAGS: SEMANTIC TOP-5
+SEMANTIC SCORE: 0.565638
+ENTITY MATCH: 0
+MATCHED ENTITIES: none
+HYBRID SCORE: 0.565638
+
+TEXT:
+Starr Hill Brewery was founded in 1999 in the town of Charlottesville, Virginia, by Mark Thompson and Kristin Dolan.  The brewery takes its name from the neighborhood where it was originally located.  In 2005, the brewery moved to nearby Crozet, Virginia.
+
+----------------------------------------------------------------------------------------------------
+HYBRID RANK 7 | SEMANTIC RANK 6 | MOVE -1
+TITLE: Bavarian Brewing Company
+FLAGS: none
+SEMANTIC SCORE: 0.559574
+ENTITY MATCH: 0
+MATCHED ENTITIES: none
+HYBRID SCORE: 0.559574
+
+TEXT:
+Bavarian Brewing Company was a brewery established in Covington, Kentucky, in 1866 by Julius Deglow, but became known as the Bavarian Brewery in the 1870s.  The brewery was originally located on Pike Street and the business expanded to include the 12th street property by 1877.  The company also operated as the John Meyer Brewery and the Meyer-Riedlin Brewery before becoming incorporated at Bavarian Brewery Co. in 1889 by William Riedlin.  The company was family owned until it was acquired by International Breweries, Inc.(IBI) in 1959.  However, it operated as the Bavarian Division of IBI and continued to produce its flagship beer, Bavarian's, until the facility closed in 1966.  The property was placed on the National Register of Historic Places in 1996 and rehabilitated shortly thereafter.
+
+----------------------------------------------------------------------------------------------------
+HYBRID RANK 8 | SEMANTIC RANK 8 | MOVE +0
+TITLE: Stevens Point Brewery
+FLAGS: none
+SEMANTIC SCORE: 0.531267
+ENTITY MATCH: 1
+MATCHED ENTITIES: United States
+HYBRID SCORE: 0.545267
+
+TEXT:
+Stevens Point Brewery is a regional American brewery located in Stevens Point, Wisconsin.  The brewery is the fifth-oldest continuously operating brewery and the third-oldest privately owned brewery in the nation.
+
+----------------------------------------------------------------------------------------------------
+HYBRID RANK 9 | SEMANTIC RANK 9 | MOVE +0
+TITLE: Pueblo Levee Mural Project
+FLAGS: none
+SEMANTIC SCORE: 0.504094
+ENTITY MATCH: 0
+MATCHED ENTITIES: none
+HYBRID SCORE: 0.504094
+
+TEXT:
+The Pueblo Levee Mural Project is a mural along a levee of the Arkansas River certified by the Guinness Book of Records as the longest painting in the world.  It is a 3-mile long continuous mural located in Pueblo, Colorado.  The mural was originally started in the 1970s, according to the city website, when students of nearby Colorado State University–Pueblo began painting over existing graffiti.  They worked at night to evade notice by the police, and in the end the work received support from the community; since 1988 it has a dedicated coordinator.
+
+----------------------------------------------------------------------------------------------------
+HYBRID RANK 10 | SEMANTIC RANK 10 | MOVE +0
+TITLE: Untitled (Urban Wall)
+FLAGS: none
+SEMANTIC SCORE: 0.432495
+ENTITY MATCH: 0
+MATCHED ENTITIES: none
+HYBRID SCORE: 0.432495
+
+TEXT:
+Untitled (Urban Wall) is an outdoor mural by Austrian artist Roland Hobart located at 32 North Delaware Street in downtown Indianapolis, Indiana.  The mural originally occupied two exterior walls of two four-story commercial buildings at this site.  The mural was commissioned by the City of Indianapolis for the Indianapolis Urban Walls Project in 1973.  Fabrication of the mural began in September 1973 and finished by the end of the year.
+
+====================================================================================================
+LOSS | 5ab341f755429969a97a8114
+====================================================================================================
+
+QUESTION
+The song "Chim Chim Cher-ee" can be heard  in the "Mary Poppins" scene of a Disney ride that debuted in what year?
+
+QUERY ENTITIES
+Chim Chim Cher-ee, Mary Poppins, The Walt Disney Company
+
+GOLD TITLES
+Chim Chim Cher-ee, The Great Movie Ride
+
+RECALL@5
+1.0 -> 0.5
+
+----------------------------------------------------------------------------------------------------
+HYBRID RANK 1 | SEMANTIC RANK 1 | MOVE +0
+TITLE: Chim Chim Cher-ee
+FLAGS: GOLD, HYBRID TOP-5, SEMANTIC TOP-5
+SEMANTIC SCORE: 0.790343
+ENTITY MATCH: 1
+MATCHED ENTITIES: Mary Poppins
+HYBRID SCORE: 0.804343
+
+TEXT:
+"Chim Chim Cher-ee" is a song from "Mary Poppins", the 1964 musical motion picture.  It was originally sung by Dick Van Dyke and Julie Andrews, and also is featured in the Cameron Mackintosh/Disney "Mary Poppins" musical.  The song can be heard in the "Mary Poppins" scene of The Great Movie Ride at Disney's Hollywood Studios and during the "Mary Poppins" segment of "" at Disneyland.
+
+----------------------------------------------------------------------------------------------------
+HYBRID RANK 2 | SEMANTIC RANK 2 | MOVE +0
+TITLE: Mary Poppins (film)
+FLAGS: HYBRID TOP-5, SEMANTIC TOP-5
+SEMANTIC SCORE: 0.639620
+ENTITY MATCH: 1
+MATCHED ENTITIES: Mary Poppins
+HYBRID SCORE: 0.653620
+
+TEXT:
+Mary Poppins is a 1964 American musical-fantasy film directed by Robert Stevenson and produced by Walt Disney, with songs written and composed by the Sherman Brothers.  The screenplay is by Bill Walsh and Don DaGradi, loosely based on P. L. Travers' book series "Mary Poppins".  The film, which combines live-action and animation, stars Julie Andrews in the role of Mary Poppins who visits a dysfunctional family in London and employs her unique brand of lifestyle to improve the family's dynamic.  Dick Van Dyke, David Tomlinson, and Glynis Johns are featured in supporting roles.  The film was shot entirely at the Walt Disney Studios in Burbank, California using painted London background scenes.
+
+----------------------------------------------------------------------------------------------------
+HYBRID RANK 3 | SEMANTIC RANK 4 | MOVE +1
+TITLE: Step in Time
+FLAGS: HYBRID TOP-5, SEMANTIC TOP-5
+SEMANTIC SCORE: 0.628251
+ENTITY MATCH: 1
+MATCHED ENTITIES: Mary Poppins
+HYBRID SCORE: 0.642251
+
+TEXT:
+"Step In Time" is a song and dance number from Walt Disney's 1964 film "Mary Poppins", and it is composed by Richard M. Sherman and Robert B. Sherman.  The choreography for this song was provided by Marc Breaux and Dee Dee Wood.  It is sung by Bert, the chimney sweep (Dick Van Dyke) and the other chimney sweeps on the rooftops of London.  In the first part of the song, the lines he says in the verses are "Kick your knees up", "'Round the chimney", "Flap like a birdie", "Up on the railing", "Over the rooftops" and "Link your elbows" followed by an interlude.  The interlude continues with Bert, Mary Poppins, Michael, Jane and all the chimney sweepers dancing around the rooftops and as Admiral Boom looks at them with the telescope, he thinks that they're Hottentots, so he orders Mr. Binnacle to make them scram with colorful fireworks.  In the second part, as all the chimney sweepers get in the house of George Banks, Mrs. Brill walks into the living room looking at them and screams, "They're at it again!"  and she runs away trying to strike one of the chimney sweepers with a frying pan.  As Jane, Michael, Mary Poppins and Bert get in the same place, Ellen runs around the dining room with an "OW!"  and the chimney sweepers flip her.  The other phrases in the rest of the musical number are "Votes for women," "It's the master," and "What's all this?"
+
+----------------------------------------------------------------------------------------------------
+HYBRID RANK 4 | SEMANTIC RANK 6 | MOVE +2
+TITLE: I Love to Laugh
+FLAGS: HYBRID TOP-5
+SEMANTIC SCORE: 0.617771
+ENTITY MATCH: 1
+MATCHED ENTITIES: Mary Poppins
+HYBRID SCORE: 0.631771
+
+TEXT:
+"I Love to Laugh", also called "We Love to Laugh", is a song from Walt Disney's film "Mary Poppins".  It was composed by Richard M. Sherman and Robert B. Sherman.  The song is sung in the film by "Uncle Albert" (Ed Wynn), and "Bert" (Dick Van Dyke) as they levitate uncontrollably toward the ceiling, eventually joined by Mary Poppins (Julie Andrews) herself.  The premise of the scene, that laughter and happiness cause Uncle Albert (and like-minded visitors) to float into the air, can be seen as a metaphor for the way laughter can "lighten" a mood.  (Compare Peter Pan's flight power, which is also powered by happy thoughts.)  Conversely, thinking of something sad literally brings Albert and his visitors "down to earth" again.  The song states a case strongly in favor of laughter, even if Mary Poppins appears to disapprove of Uncle Albert's behavior, especially since it not only complicates the task of getting Albert down, but the infectious mood sends Bert and the Banks children into the air as well.
+
+----------------------------------------------------------------------------------------------------
+HYBRID RANK 5 | SEMANTIC RANK 3 | MOVE -2
+TITLE: Mary Poppins (song)
+FLAGS: HYBRID TOP-5, SEMANTIC TOP-5
+SEMANTIC SCORE: 0.631593
+ENTITY MATCH: 0
+MATCHED ENTITIES: none
+HYBRID SCORE: 0.631593
+
+TEXT:
+"Mary Poppins" is a song from the 2015 stage musical "Love Birds" with music and lyrics by Robert J. Sherman.  It is sung by "The Original Quack Pack", a penguin barbershop quartet who resemble the penguins from the 1964 Walt Disney motion picture, "Mary Poppins".  In dialogue leading up to the song, the penguins explain that while they did know the same nanny, (Mary Poppins) they are not the same penguins as in the movie.  The song expresses their longing for the magical nanny of literary fame.
+
+----------------------------------------------------------------------------------------------------
+HYBRID RANK 6 | SEMANTIC RANK 5 | MOVE -1
+TITLE: The Great Movie Ride
+FLAGS: GOLD, SEMANTIC TOP-5
+SEMANTIC SCORE: 0.619714
+ENTITY MATCH: 0
+MATCHED ENTITIES: none
+HYBRID SCORE: 0.619714
+
+TEXT:
+The Great Movie Ride was a dark ride attraction located at Disney's Hollywood Studios in the Walt Disney World Resort.  The attraction employed the use of Audio-Animatronic figures, practical sets, live actors, special effects, and projections to recreate iconic scenes from twelve classic films throughout motion picture history.  The attraction—which debuted with the park on May 1, 1989—was located inside a replica of Grauman's Chinese Theatre, one of Hollywood's most famous movie palaces.
+
+----------------------------------------------------------------------------------------------------
+HYBRID RANK 7 | SEMANTIC RANK 9 | MOVE +2
+TITLE: Mary Poppins Opens the Door
+FLAGS: none
+SEMANTIC SCORE: 0.583155
+ENTITY MATCH: 1
+MATCHED ENTITIES: Mary Poppins
+HYBRID SCORE: 0.597155
+
+TEXT:
+Mary Poppins Opens the Door is a British children's fantasy novel by the Australian-British writer P.L. Travers, the third book and last novel in the "Mary Poppins" series that features the magical English nanny Mary Poppins.  It was published in 1943 by Harcourt, Brace & World, Inc and illustrated by Mary Shepard and Agnes Sims.
+
+----------------------------------------------------------------------------------------------------
+HYBRID RANK 8 | SEMANTIC RANK 7 | MOVE -1
+TITLE: A Man Has Dreams
+FLAGS: none
+SEMANTIC SCORE: 0.593470
+ENTITY MATCH: 0
+MATCHED ENTITIES: none
+HYBRID SCORE: 0.593470
+
+TEXT:
+"A Man Has Dreams" is a song from Walt Disney's film "Mary Poppins", written by Richard M. Sherman and Robert B. Sherman.  The song melody is a slowed down version of "The Life I Lead" which serves as Banks's leitmotif as he was fired.  In both the motion picture and the stage musical, the song is performed as a conversational duet between Bert, the chimney sweep (Dick Van Dyke) and George Banks (David Tomlinson).  It is operatic in nature, sung dialogue, and was highly unusual for a musical film of that era.  The song incorporates a reprise of "A Spoonful of Sugar" which is Mary Poppins's leitmotif.
+
+----------------------------------------------------------------------------------------------------
+HYBRID RANK 9 | SEMANTIC RANK 8 | MOVE -1
+TITLE: Mary Poppins Returns
+FLAGS: none
+SEMANTIC SCORE: 0.592044
+ENTITY MATCH: 0
+MATCHED ENTITIES: none
+HYBRID SCORE: 0.592044
+
+TEXT:
+Mary Poppins Returns (also known as Mary Poppins 2) is an upcoming American musical fantasy film directed by Rob Marshall and written by David Magee.  It is the sequel to the 1964 film "Mary Poppins".  The film stars Emily Blunt, Lin-Manuel Miranda, Ben Whishaw, Emily Mortimer, Pixie Davies, Joel Dawson, Nathanael Saleh, Julie Walters, Colin Firth, Dick Van Dyke and Meryl Streep.  Set 25 years after the 1964 film, it will feature Mary Poppins, the former nanny of Jane and Michael Banks, re-visiting them after a family tragedy.  The film is scheduled for release on December 25, 2018, giving it one of the longest gaps between film sequels in history.
+
+----------------------------------------------------------------------------------------------------
+HYBRID RANK 10 | SEMANTIC RANK 10 | MOVE +0
+TITLE: My Kind of Town
+FLAGS: none
+SEMANTIC SCORE: 0.560555
+ENTITY MATCH: 1
+MATCHED ENTITIES: Chim Chim Cher-ee
+HYBRID SCORE: 0.574555
+
+TEXT:
+"My Kind of Town" or "My Kind of Town (Chicago Is)" is a popular song composed by Jimmy Van Heusen, with lyrics by Sammy Cahn.  It was originally part of the musical score for "Robin and the 7 Hoods", a 1964 musical film starring several members of the Rat Pack.  It was nominated for the 1964 Academy Award for Best Original Song but lost to "Chim Chim Cher-ee" from "Mary Poppins".  Although the song predated the Grammy Award Best Original Song for a Motion Picture category, the entire score was nominated for the 1964 Grammy Award in the category Best Original Score Written for A Motion Picture, but it lost to the eponymously titled "Mary Poppins" score.
+
+====================================================================================================
+LOSS | 5ab7da6f55429928e1fe3928
+====================================================================================================
+
+QUESTION
+Patrick Kennedy is known for his collections of Irish  folktales from a province situated in which part of Ireland ?
+
+QUERY ENTITIES
+Patrick Kennedy (folklorist), Republic of Ireland
+
+GOLD TITLES
+Leinster, Patrick Kennedy (folklorist)
+
+RECALL@5
+1.0 -> 0.5
+
+----------------------------------------------------------------------------------------------------
+HYBRID RANK 1 | SEMANTIC RANK 1 | MOVE +0
+TITLE: Patrick Kennedy (folklorist)
+FLAGS: GOLD, HYBRID TOP-5, SEMANTIC TOP-5
+SEMANTIC SCORE: 0.739328
+ENTITY MATCH: 1
+MATCHED ENTITIES: Patrick Kennedy (folklorist), Republic of Ireland
+HYBRID SCORE: 0.753328
+
+TEXT:
+Patrick Kennedy (early 1801 – 29 March 1873) was a folklorist from Co.  Wexford, Ireland.  A bookseller by trade, he is known for his collections of Irish (Leinster) folktales.  The tales are told in rusticated English of the Irish peasantry who had established roots in The Pale, the anglicized part of Ireland.  He is "widely credited with preserving irish idioms in the turn of phrase, sentence structure, Irish words".
+
+----------------------------------------------------------------------------------------------------
+HYBRID RANK 2 | SEMANTIC RANK 2 | MOVE +0
+TITLE: Jack and His Comrades
+FLAGS: HYBRID TOP-5, SEMANTIC TOP-5
+SEMANTIC SCORE: 0.628817
+ENTITY MATCH: 1
+MATCHED ENTITIES: Patrick Kennedy (folklorist), Republic of Ireland
+HYBRID SCORE: 0.642817
+
+TEXT:
+Jack and his Comrades is a short Irish fairy tale describing the title character's story of success with the help of his animal helpers, collected by folklorist Patrick Kennedy from a resident of County Wexford, Ireland, and published in "Legendary Fictions of the Irish Celts" (1866).  It was later reprinted, revised but only slightly, by Joseph Jacobs in his Celtic fairy tale compilation.
+
+----------------------------------------------------------------------------------------------------
+HYBRID RANK 3 | SEMANTIC RANK 3 | MOVE +0
+TITLE: Patrick Kennedy (1823–1858)
+FLAGS: HYBRID TOP-5, SEMANTIC TOP-5
+SEMANTIC SCORE: 0.608242
+ENTITY MATCH: 1
+MATCHED ENTITIES: Republic of Ireland
+HYBRID SCORE: 0.622242
+
+TEXT:
+Patrick Kennedy (February 16, 1823 – November 22, 1858) was an Irish farmer, businessman, and politician who moved to East Boston, Massachusetts from County Wexford, Ireland.  He was born in New Ross, Ireland.  He was the father of businessman/politician P. J. Kennedy, paternal grandfather of businessman/politician Joseph P. Kennedy Sr., and patrilineal great-grandfather of World War II casualty Joseph P. Kennedy Jr., President John F. Kennedy, Senator Robert F. Kennedy, and longtime Senator Ted Kennedy.
+
+----------------------------------------------------------------------------------------------------
+HYBRID RANK 4 | SEMANTIC RANK 4 | MOVE +0
+TITLE: Irish Fairy Tales
+FLAGS: HYBRID TOP-5, SEMANTIC TOP-5
+SEMANTIC SCORE: 0.599804
+ENTITY MATCH: 1
+MATCHED ENTITIES: Republic of Ireland
+HYBRID SCORE: 0.613804
+
+TEXT:
+Irish Fairy Tales is a retelling of ten Irish folktales by the Irish author James Stephens.  The English illustrator Arthur Rackham provided interior artwork, including numerous black and white illustrations and sixteen color plates.  The stories are set in a wooded, Medieval Ireland filled with larger-than-life hunters, warriors, kings, and fairies.  Many stories concern the Fianna and their captain, Fionn mac Uail, from the Fenian Cycle of Irish mythology.
+
+----------------------------------------------------------------------------------------------------
+HYBRID RANK 5 | SEMANTIC RANK 6 | MOVE +1
+TITLE: The Greek Princess and the Young Gardener
+FLAGS: HYBRID TOP-5
+SEMANTIC SCORE: 0.594740
+ENTITY MATCH: 1
+MATCHED ENTITIES: Patrick Kennedy (folklorist), Republic of Ireland
+HYBRID SCORE: 0.608740
+
+TEXT:
+The Greek Princess and the Young Gardener is an Irish fairy tale collected by Patrick Kennedy in "Fireside Stories of Ireland".  Joseph Jacobs included it in "More Celtic Fairy Tales".
+
+----------------------------------------------------------------------------------------------------
+HYBRID RANK 6 | SEMANTIC RANK 5 | MOVE -1
+TITLE: Leinster
+FLAGS: GOLD, SEMANTIC TOP-5
+SEMANTIC SCORE: 0.598393
+ENTITY MATCH: 0
+MATCHED ENTITIES: none
+HYBRID SCORE: 0.598393
+
+TEXT:
+Leinster ( — — ] ) is one of the Provinces of Ireland situated in the east of Ireland.  It comprises the ancient Kingdoms of Mide, Osraige and Leinster.  Following the 12th-century Norman invasion of Ireland, the historic fifths of Leinster and Mide gradually merged, mainly due to the impact of the Pale, which straddled both, thereby forming the present-day province of Leinster.  The ancient kingdoms were shired into a number of counties for administrative and judicial purposes.  In later centuries, local government legislation has seen further sub-division of the historic counties.
+
+----------------------------------------------------------------------------------------------------
+HYBRID RANK 7 | SEMANTIC RANK 7 | MOVE +0
+TITLE: Brian Kennedy (singer)
+FLAGS: none
+SEMANTIC SCORE: 0.576432
+ENTITY MATCH: 1
+MATCHED ENTITIES: Republic of Ireland
+HYBRID SCORE: 0.590432
+
+TEXT:
+Brian Edward Patrick Kennedy (born 12 October 1966, Belfast, Northern Ireland) is an Irish singer-songwriter and author, who is known for his ballads, and has represented Ireland in the Eurovision Song Contest 2006.  He is the younger brother of the late musician Bap Kennedy.
+
+----------------------------------------------------------------------------------------------------
+HYBRID RANK 8 | SEMANTIC RANK 8 | MOVE +0
+TITLE: Seumas MacManus
+FLAGS: none
+SEMANTIC SCORE: 0.524718
+ENTITY MATCH: 1
+MATCHED ENTITIES: Republic of Ireland
+HYBRID SCORE: 0.538718
+
+TEXT:
+Seumas MacManus (31 December 1867 – 23 October 1960) was an Irish author, dramatist, and poet known for his ability to reinterpret Irish folktales for modern audiences.
+
+----------------------------------------------------------------------------------------------------
+HYBRID RANK 9 | SEMANTIC RANK 9 | MOVE +0
+TITLE: Sindhi folk tales
+FLAGS: none
+SEMANTIC SCORE: 0.464994
+ENTITY MATCH: 0
+MATCHED ENTITIES: none
+HYBRID SCORE: 0.464994
+
+TEXT:
+Sindhi folktales ( لوڪ ڪهاڻيون) play an important part in the culture of the Sindhi people of southern Pakistan.  Pakistan's Sindh province abounds in fairy-tales and folktales that form its folklore.  Some of these folktales(قصا) are particularly important for the development of higher literature in Sindhi, since they were to form the core of mystical tales of Sindh immortalized by Shah Abdul latif Bhittai, and are generally known as Heroines of Shah (شاه جون سورميون).
+
+----------------------------------------------------------------------------------------------------
+HYBRID RANK 10 | SEMANTIC RANK 10 | MOVE +0
+TITLE: Amy Corzine
+FLAGS: none
+SEMANTIC SCORE: 0.405946
+ENTITY MATCH: 1
+MATCHED ENTITIES: Republic of Ireland
+HYBRID SCORE: 0.419946
+
+TEXT:
+Amy Corzine is an American fiction and non-fiction writer and poet.  Her first book was a Cadogan travel guide to Ireland for families in which she included stories she wrote based on Irish folktales.  After that, Watkins Publishing commissioned her for 'The Secret Life of the Universe: The Quest for the Soul of Science'.  Then Classical Comics asked her to adapt Charlotte Brontë's 'Jane Eyre' into graphic novel form.
+
+====================================================================================================
+LOSS | 5ab467975542991751b4d75f
+====================================================================================================
+
+QUESTION
+When was the duo formed who's English language song is the "Freaky Like Me"?
+
+QUERY ENTITIES
+English language, Freaky Like Me
+
+GOLD TITLES
+Freaky Like Me, Madcon
+
+RECALL@5
+1.0 -> 0.5
+
+----------------------------------------------------------------------------------------------------
+HYBRID RANK 1 | SEMANTIC RANK 1 | MOVE +0
+TITLE: Freaky Like Me
+FLAGS: GOLD, HYBRID TOP-5, SEMANTIC TOP-5
+SEMANTIC SCORE: 0.744608
+ENTITY MATCH: 1
+MATCHED ENTITIES: English language
+HYBRID SCORE: 0.758608
+
+TEXT:
+"Freaky Like Me" is an English language song by the Norwegian urban duo Madcon featuring vocals from Belgian-Tunisian singer Ameerah.  It is the second single released from their fourth album "Contraband".  The song was written by Ameerah, TJ Oosterhuis, Arjang "DreamRoc'a" Shishegar, Tshawe Baqwa and Yosef Wolde-Mariam and produced by Norwegian producer DreamRoc'a, also known as Sha, and TJ Oosterhuis.  It was released on 20 September 2010.  The song reached number one in Norway, making it their third number one in the country and their third biggest international hit.
+
+----------------------------------------------------------------------------------------------------
+HYBRID RANK 2 | SEMANTIC RANK 2 | MOVE +0
+TITLE: Liar (Madcon song)
+FLAGS: HYBRID TOP-5, SEMANTIC TOP-5
+SEMANTIC SCORE: 0.506136
+ENTITY MATCH: 1
+MATCHED ENTITIES: English language
+HYBRID SCORE: 0.520136
+
+TEXT:
+"Liar" is an English language song by the Norwegian urban duo Madcon from their third studio album An InCONvenient Truth.  The song was written by Kim Ofstad, Jonny Sjo, Hitesh Ceon, Yosef Woldemariam and Tshawe Shoore Baqwa and was released in 2008 in Norway and on 20 February 2009 in the UK.  The song reached #2 in Norway and #65 in Germany.
+
+----------------------------------------------------------------------------------------------------
+HYBRID RANK 3 | SEMANTIC RANK 3 | MOVE +0
+TITLE: Helluva Nite
+FLAGS: HYBRID TOP-5, SEMANTIC TOP-5
+SEMANTIC SCORE: 0.503436
+ENTITY MATCH: 1
+MATCHED ENTITIES: English language
+HYBRID SCORE: 0.517436
+
+TEXT:
+"Helluva Nite" is an English language song by the Norwegian urban duo Madcon featuring vocals from Maad*Moiselle, even though Ludacris is featured on the album, Madcon decided not to put him in the single.  It is the fourth single released from their fourth album Contraband.  The song was written by Jonas Jeberg, Christopher Bridges, Marcus John Bryant, Nakisha Smith, Tshawe Baqwa and Yosef Wolde-Mariam.  It was released on the 26 September 2011.
+
+----------------------------------------------------------------------------------------------------
+HYBRID RANK 4 | SEMANTIC RANK 5 | MOVE +1
+TITLE: Time to Say Goodbye (Antique song)
+FLAGS: HYBRID TOP-5, SEMANTIC TOP-5
+SEMANTIC SCORE: 0.494950
+ENTITY MATCH: 1
+MATCHED ENTITIES: English language
+HYBRID SCORE: 0.508950
+
+TEXT:
+"Time to Say Goodbye" is an English language song released by Greek-Swede duo Antique.  It was released as a CD Single with its Greek version titled "Alli Mia Fora" (One More Time) in 2003 by Bonnier Music in Scandinavian countries.
+
+----------------------------------------------------------------------------------------------------
+HYBRID RANK 5 | SEMANTIC RANK 6 | MOVE +1
+TITLE: Glow (Madcon song)
+FLAGS: HYBRID TOP-5
+SEMANTIC SCORE: 0.493690
+ENTITY MATCH: 1
+MATCHED ENTITIES: English language
+HYBRID SCORE: 0.507690
+
+TEXT:
+"Glow" is an English language song by the Norwegian urban duo Madcon.  It is the first single released from their fourth album Contraband.  The song is produced by production team Element, and written by Element and Madcon.  Madcon performed the song during the Eurovision Song Contest 2010 interval in Oslo, Norway.
+
+----------------------------------------------------------------------------------------------------
+HYBRID RANK 6 | SEMANTIC RANK 7 | MOVE +1
+TITLE: Do Ya (Anthony Jasmin song)
+FLAGS: none
+SEMANTIC SCORE: 0.489170
+ENTITY MATCH: 1
+MATCHED ENTITIES: English language
+HYBRID SCORE: 0.503170
+
+TEXT:
+"Do Ya" is the debut single of the Danish pop duo Anthony Jasmin, winners of the seventh season of the Danish version of "X Factor".  The English language song was their winners song in the finale of the show on 28 March 2014.  The song, immediately released after the results were announced, peaked on the Tracklisten the official Danish Singles Chart at number 1.
+
+----------------------------------------------------------------------------------------------------
+HYBRID RANK 7 | SEMANTIC RANK 8 | MOVE +1
+TITLE: Outrun the Sun
+FLAGS: none
+SEMANTIC SCORE: 0.487693
+ENTITY MATCH: 1
+MATCHED ENTITIES: English language
+HYBRID SCORE: 0.501693
+
+TEXT:
+"Outrun the Sun" is an English language song by the Norwegian urban duo Madcon featuring vocals from Maad*Moiselle.  It is the third single released from their fourth album Contraband.  The song was written by Jonas Jeberg, Terence Abney, Tshawe Baqwa, Yosef Wolde-Mariam, Marcella Brailsford, Kasper Larsen, Ole Brodersen.  It was released on 19 November 2010.
+
+----------------------------------------------------------------------------------------------------
+HYBRID RANK 8 | SEMANTIC RANK 4 | MOVE -4
+TITLE: Madcon
+FLAGS: GOLD, SEMANTIC TOP-5
+SEMANTIC SCORE: 0.496255
+ENTITY MATCH: 0
+MATCHED ENTITIES: none
+HYBRID SCORE: 0.496255
+
+TEXT:
+Madcon is a Norwegian musical duo formed in 1992 by Yosef Wolde-Mariam and Tshawe Baqwa.  To date, they have released six albums.
+
+----------------------------------------------------------------------------------------------------
+HYBRID RANK 9 | SEMANTIC RANK 9 | MOVE +0
+TITLE: Commitment Issues
+FLAGS: none
+SEMANTIC SCORE: 0.467455
+ENTITY MATCH: 1
+MATCHED ENTITIES: English language
+HYBRID SCORE: 0.481455
+
+TEXT:
+"Commitment Issues" is the debut single of the Danish sister duo Embrace, winners of the ninth season of the Danish version of "X Factor".  The English language song was their winners song in the finale of the show on 1 April 2016.  The song peaked on the Hitlisten, the official Danish singles chart, at number 18.
+
+----------------------------------------------------------------------------------------------------
+HYBRID RANK 10 | SEMANTIC RANK 10 | MOVE +0
+TITLE: Cry Baby (Jemini song)
+FLAGS: none
+SEMANTIC SCORE: 0.464810
+ENTITY MATCH: 1
+MATCHED ENTITIES: English language
+HYBRID SCORE: 0.478810
+
+TEXT:
+"Cry Baby", written and composed by Martin Isherwood, was the United Kingdom's entry at the Eurovision Song Contest 2003, and was performed by the duo Jemini.  To date, it is the only song ever entered by the United Kingdom to earn no points (""nul points"") from any other countries.  It was also the first ever English language song to receive no points.
+

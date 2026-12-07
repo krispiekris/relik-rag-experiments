@@ -1,0 +1,1803 @@
+{
+  "configuration": {
+    "alpha": 0.014,
+    "k": 5,
+    "ranking_formula": "semantic_score + alpha * entity_match"
+  },
+  "summary": {
+    "wins": 5,
+    "losses": 3,
+    "total_changed": 8
+  },
+  "wins": [
+    {
+      "id": "5ae7ba7a5542993210983f12",
+      "outcome": "win",
+      "question": "What is the name of the singer who's song was released as the lead single from the album \"Confessions\", and that had popular song stuck behind for eight consecutive weeks?",
+      "query_entities": [
+        "Confessions (Usher album)"
+      ],
+      "gold_titles": [
+        "I Don't Wanna Know",
+        "Yeah! (Usher song)"
+      ],
+      "semantic_recall_at_5": 0.5,
+      "hybrid_recall_at_5": 1.0,
+      "semantic_top_10": [
+        {
+          "rank": 1,
+          "title": "Stay (Sugarland song)",
+          "semantic_score": 0.6046259217619966,
+          "entity_match": 0,
+          "matched_entities": []
+        },
+        {
+          "rank": 2,
+          "title": "I Don't Wanna Know",
+          "semantic_score": 0.6034194863124561,
+          "entity_match": 0,
+          "matched_entities": []
+        },
+        {
+          "rank": 3,
+          "title": "No One (Alicia Keys song)",
+          "semantic_score": 0.5854499172084595,
+          "entity_match": 0,
+          "matched_entities": []
+        },
+        {
+          "rank": 4,
+          "title": "Stay (Shakespears Sister song)",
+          "semantic_score": 0.5675924997896831,
+          "entity_match": 0,
+          "matched_entities": []
+        },
+        {
+          "rank": 5,
+          "title": "Billy Ray Cyrus discography",
+          "semantic_score": 0.5407288066627861,
+          "entity_match": 0,
+          "matched_entities": []
+        },
+        {
+          "rank": 6,
+          "title": "Yeah! (Usher song)",
+          "semantic_score": 0.5299611909124903,
+          "entity_match": 1,
+          "matched_entities": [
+            "Confessions (Usher album)"
+          ]
+        },
+        {
+          "rank": 7,
+          "title": "Can't Touch It",
+          "semantic_score": 0.5270270986265453,
+          "entity_match": 0,
+          "matched_entities": []
+        },
+        {
+          "rank": 8,
+          "title": "U Know What's Up",
+          "semantic_score": 0.5240585380564272,
+          "entity_match": 0,
+          "matched_entities": []
+        },
+        {
+          "rank": 9,
+          "title": "Feel Good Inc.",
+          "semantic_score": 0.5112047082258062,
+          "entity_match": 0,
+          "matched_entities": []
+        },
+        {
+          "rank": 10,
+          "title": "My Fair Lady (Broadway cast recording)",
+          "semantic_score": 0.41587058045953174,
+          "entity_match": 0,
+          "matched_entities": []
+        }
+      ],
+      "hybrid_top_10_comparison": [
+        {
+          "title": "Stay (Sugarland song)",
+          "semantic_score": 0.6046259217619966,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.6046259217619966,
+          "rank": 1,
+          "semantic_rank": 1,
+          "rank_change": 0,
+          "is_gold": false
+        },
+        {
+          "title": "I Don't Wanna Know",
+          "semantic_score": 0.6034194863124561,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.6034194863124561,
+          "rank": 2,
+          "semantic_rank": 2,
+          "rank_change": 0,
+          "is_gold": true
+        },
+        {
+          "title": "No One (Alicia Keys song)",
+          "semantic_score": 0.5854499172084595,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.5854499172084595,
+          "rank": 3,
+          "semantic_rank": 3,
+          "rank_change": 0,
+          "is_gold": false
+        },
+        {
+          "title": "Stay (Shakespears Sister song)",
+          "semantic_score": 0.5675924997896831,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.5675924997896831,
+          "rank": 4,
+          "semantic_rank": 4,
+          "rank_change": 0,
+          "is_gold": false
+        },
+        {
+          "title": "Yeah! (Usher song)",
+          "semantic_score": 0.5299611909124903,
+          "entity_match": 1,
+          "matched_entities": [
+            "Confessions (Usher album)"
+          ],
+          "hybrid_score": 0.5439611909124903,
+          "rank": 5,
+          "semantic_rank": 6,
+          "rank_change": 1,
+          "is_gold": true
+        },
+        {
+          "title": "Billy Ray Cyrus discography",
+          "semantic_score": 0.5407288066627861,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.5407288066627861,
+          "rank": 6,
+          "semantic_rank": 5,
+          "rank_change": -1,
+          "is_gold": false
+        },
+        {
+          "title": "Can't Touch It",
+          "semantic_score": 0.5270270986265453,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.5270270986265453,
+          "rank": 7,
+          "semantic_rank": 7,
+          "rank_change": 0,
+          "is_gold": false
+        },
+        {
+          "title": "U Know What's Up",
+          "semantic_score": 0.5240585380564272,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.5240585380564272,
+          "rank": 8,
+          "semantic_rank": 8,
+          "rank_change": 0,
+          "is_gold": false
+        },
+        {
+          "title": "Feel Good Inc.",
+          "semantic_score": 0.5112047082258062,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.5112047082258062,
+          "rank": 9,
+          "semantic_rank": 9,
+          "rank_change": 0,
+          "is_gold": false
+        },
+        {
+          "title": "My Fair Lady (Broadway cast recording)",
+          "semantic_score": 0.41587058045953174,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.41587058045953174,
+          "rank": 10,
+          "semantic_rank": 10,
+          "rank_change": 0,
+          "is_gold": false
+        }
+      ]
+    },
+    {
+      "id": "5a76e88555429972597f13f4",
+      "outcome": "win",
+      "question": "Which film starring Patrick Tatten is based on a book written by Steve Lopez?",
+      "query_entities": [
+        "Patrick Tatten",
+        "Steve Lopez"
+      ],
+      "gold_titles": [
+        "Patrick Tatten",
+        "The Soloist"
+      ],
+      "semantic_recall_at_5": 0.5,
+      "hybrid_recall_at_5": 1.0,
+      "semantic_top_10": [
+        {
+          "rank": 1,
+          "title": "Patrick Tatten",
+          "semantic_score": 0.6457851668514153,
+          "entity_match": 0,
+          "matched_entities": []
+        },
+        {
+          "rank": 2,
+          "title": "Third and Indiana",
+          "semantic_score": 0.5356968248083023,
+          "entity_match": 1,
+          "matched_entities": [
+            "Steve Lopez"
+          ]
+        },
+        {
+          "rank": 3,
+          "title": "True Love (book)",
+          "semantic_score": 0.5050130767945689,
+          "entity_match": 0,
+          "matched_entities": []
+        },
+        {
+          "rank": 4,
+          "title": "Njan Steve Lopez",
+          "semantic_score": 0.4921981802196977,
+          "entity_match": 0,
+          "matched_entities": []
+        },
+        {
+          "rank": 5,
+          "title": "Can't Buy Me Love (film)",
+          "semantic_score": 0.4716173878162784,
+          "entity_match": 0,
+          "matched_entities": []
+        },
+        {
+          "rank": 6,
+          "title": "Alencier Ley Lopez",
+          "semantic_score": 0.46897187976360344,
+          "entity_match": 0,
+          "matched_entities": []
+        },
+        {
+          "rank": 7,
+          "title": "The Soloist",
+          "semantic_score": 0.464973741306421,
+          "entity_match": 1,
+          "matched_entities": [
+            "Steve Lopez"
+          ]
+        },
+        {
+          "rank": 8,
+          "title": "The Three Lives of Thomasina",
+          "semantic_score": 0.40737193673787164,
+          "entity_match": 0,
+          "matched_entities": []
+        },
+        {
+          "rank": 9,
+          "title": "The Fear Merchants",
+          "semantic_score": 0.3935641514039221,
+          "entity_match": 0,
+          "matched_entities": []
+        },
+        {
+          "rank": 10,
+          "title": "Farhaan Faasil",
+          "semantic_score": 0.39290268878117923,
+          "entity_match": 0,
+          "matched_entities": []
+        }
+      ],
+      "hybrid_top_10_comparison": [
+        {
+          "title": "Patrick Tatten",
+          "semantic_score": 0.6457851668514153,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.6457851668514153,
+          "rank": 1,
+          "semantic_rank": 1,
+          "rank_change": 0,
+          "is_gold": true
+        },
+        {
+          "title": "Third and Indiana",
+          "semantic_score": 0.5356968248083023,
+          "entity_match": 1,
+          "matched_entities": [
+            "Steve Lopez"
+          ],
+          "hybrid_score": 0.5496968248083023,
+          "rank": 2,
+          "semantic_rank": 2,
+          "rank_change": 0,
+          "is_gold": false
+        },
+        {
+          "title": "True Love (book)",
+          "semantic_score": 0.5050130767945689,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.5050130767945689,
+          "rank": 3,
+          "semantic_rank": 3,
+          "rank_change": 0,
+          "is_gold": false
+        },
+        {
+          "title": "Njan Steve Lopez",
+          "semantic_score": 0.4921981802196977,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.4921981802196977,
+          "rank": 4,
+          "semantic_rank": 4,
+          "rank_change": 0,
+          "is_gold": false
+        },
+        {
+          "title": "The Soloist",
+          "semantic_score": 0.464973741306421,
+          "entity_match": 1,
+          "matched_entities": [
+            "Steve Lopez"
+          ],
+          "hybrid_score": 0.478973741306421,
+          "rank": 5,
+          "semantic_rank": 7,
+          "rank_change": 2,
+          "is_gold": true
+        },
+        {
+          "title": "Can't Buy Me Love (film)",
+          "semantic_score": 0.4716173878162784,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.4716173878162784,
+          "rank": 6,
+          "semantic_rank": 5,
+          "rank_change": -1,
+          "is_gold": false
+        },
+        {
+          "title": "Alencier Ley Lopez",
+          "semantic_score": 0.46897187976360344,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.46897187976360344,
+          "rank": 7,
+          "semantic_rank": 6,
+          "rank_change": -1,
+          "is_gold": false
+        },
+        {
+          "title": "The Three Lives of Thomasina",
+          "semantic_score": 0.40737193673787164,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.40737193673787164,
+          "rank": 8,
+          "semantic_rank": 8,
+          "rank_change": 0,
+          "is_gold": false
+        },
+        {
+          "title": "The Fear Merchants",
+          "semantic_score": 0.3935641514039221,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.3935641514039221,
+          "rank": 9,
+          "semantic_rank": 9,
+          "rank_change": 0,
+          "is_gold": false
+        },
+        {
+          "title": "Farhaan Faasil",
+          "semantic_score": 0.39290268878117923,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.39290268878117923,
+          "rank": 10,
+          "semantic_rank": 10,
+          "rank_change": 0,
+          "is_gold": false
+        }
+      ]
+    },
+    {
+      "id": "5ac19d4c55429963665198bb",
+      "outcome": "win",
+      "question": "The Argentine National Anthem was adopted 3 years after which event that led to the removal of Viceroy Baltasar Hildalgo de Cisneros?",
+      "query_entities": [
+        "Argentina"
+      ],
+      "gold_titles": [
+        "Argentine National Anthem",
+        "May Revolution"
+      ],
+      "semantic_recall_at_5": 0.5,
+      "hybrid_recall_at_5": 1.0,
+      "semantic_top_10": [
+        {
+          "rank": 1,
+          "title": "Argentina Bicentennial",
+          "semantic_score": 0.6958511566217233,
+          "entity_match": 1,
+          "matched_entities": [
+            "Argentina"
+          ]
+        },
+        {
+          "rank": 2,
+          "title": "Argentine National Anthem",
+          "semantic_score": 0.6607760548388054,
+          "entity_match": 1,
+          "matched_entities": [
+            "Argentina"
+          ]
+        },
+        {
+          "rank": 3,
+          "title": "Argentina Centennial",
+          "semantic_score": 0.6506719939547313,
+          "entity_match": 1,
+          "matched_entities": [
+            "Argentina"
+          ]
+        },
+        {
+          "rank": 4,
+          "title": "Baltasar Hidalgo de Cisneros",
+          "semantic_score": 0.6491932185037308,
+          "entity_match": 0,
+          "matched_entities": []
+        },
+        {
+          "rank": 5,
+          "title": "Santiago de Liniers, 1st Count of Buenos Aires",
+          "semantic_score": 0.616385358846068,
+          "entity_match": 0,
+          "matched_entities": []
+        },
+        {
+          "rank": 6,
+          "title": "May Revolution",
+          "semantic_score": 0.6055546292618547,
+          "entity_match": 1,
+          "matched_entities": [
+            "Argentina"
+          ]
+        },
+        {
+          "rank": 7,
+          "title": "¡El pueblo quiere saber de qué se trata!",
+          "semantic_score": 0.5768647836508245,
+          "entity_match": 1,
+          "matched_entities": [
+            "Argentina"
+          ]
+        },
+        {
+          "rank": 8,
+          "title": "List of heads of state of Argentina",
+          "semantic_score": 0.5693390809933133,
+          "entity_match": 1,
+          "matched_entities": [
+            "Argentina"
+          ]
+        },
+        {
+          "rank": 9,
+          "title": "List of historical national anthems",
+          "semantic_score": 0.5313403368381859,
+          "entity_match": 0,
+          "matched_entities": []
+        },
+        {
+          "rank": 10,
+          "title": "The Representation of the Landowners",
+          "semantic_score": 0.5206272736628959,
+          "entity_match": 0,
+          "matched_entities": []
+        }
+      ],
+      "hybrid_top_10_comparison": [
+        {
+          "title": "Argentina Bicentennial",
+          "semantic_score": 0.6958511566217233,
+          "entity_match": 1,
+          "matched_entities": [
+            "Argentina"
+          ],
+          "hybrid_score": 0.7098511566217233,
+          "rank": 1,
+          "semantic_rank": 1,
+          "rank_change": 0,
+          "is_gold": false
+        },
+        {
+          "title": "Argentine National Anthem",
+          "semantic_score": 0.6607760548388054,
+          "entity_match": 1,
+          "matched_entities": [
+            "Argentina"
+          ],
+          "hybrid_score": 0.6747760548388054,
+          "rank": 2,
+          "semantic_rank": 2,
+          "rank_change": 0,
+          "is_gold": true
+        },
+        {
+          "title": "Argentina Centennial",
+          "semantic_score": 0.6506719939547313,
+          "entity_match": 1,
+          "matched_entities": [
+            "Argentina"
+          ],
+          "hybrid_score": 0.6646719939547313,
+          "rank": 3,
+          "semantic_rank": 3,
+          "rank_change": 0,
+          "is_gold": false
+        },
+        {
+          "title": "Baltasar Hidalgo de Cisneros",
+          "semantic_score": 0.6491932185037308,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.6491932185037308,
+          "rank": 4,
+          "semantic_rank": 4,
+          "rank_change": 0,
+          "is_gold": false
+        },
+        {
+          "title": "May Revolution",
+          "semantic_score": 0.6055546292618547,
+          "entity_match": 1,
+          "matched_entities": [
+            "Argentina"
+          ],
+          "hybrid_score": 0.6195546292618547,
+          "rank": 5,
+          "semantic_rank": 6,
+          "rank_change": 1,
+          "is_gold": true
+        },
+        {
+          "title": "Santiago de Liniers, 1st Count of Buenos Aires",
+          "semantic_score": 0.616385358846068,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.616385358846068,
+          "rank": 6,
+          "semantic_rank": 5,
+          "rank_change": -1,
+          "is_gold": false
+        },
+        {
+          "title": "¡El pueblo quiere saber de qué se trata!",
+          "semantic_score": 0.5768647836508245,
+          "entity_match": 1,
+          "matched_entities": [
+            "Argentina"
+          ],
+          "hybrid_score": 0.5908647836508245,
+          "rank": 7,
+          "semantic_rank": 7,
+          "rank_change": 0,
+          "is_gold": false
+        },
+        {
+          "title": "List of heads of state of Argentina",
+          "semantic_score": 0.5693390809933133,
+          "entity_match": 1,
+          "matched_entities": [
+            "Argentina"
+          ],
+          "hybrid_score": 0.5833390809933133,
+          "rank": 8,
+          "semantic_rank": 8,
+          "rank_change": 0,
+          "is_gold": false
+        },
+        {
+          "title": "List of historical national anthems",
+          "semantic_score": 0.5313403368381859,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.5313403368381859,
+          "rank": 9,
+          "semantic_rank": 9,
+          "rank_change": 0,
+          "is_gold": false
+        },
+        {
+          "title": "The Representation of the Landowners",
+          "semantic_score": 0.5206272736628959,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.5206272736628959,
+          "rank": 10,
+          "semantic_rank": 10,
+          "rank_change": 0,
+          "is_gold": false
+        }
+      ]
+    },
+    {
+      "id": "5ae1b2b9554299422ee99684",
+      "outcome": "win",
+      "question": "Who did President Franklin Roosevelt appoint that was responsible to transmit votes of the Electoral College to Congress?",
+      "query_entities": [
+        "Franklin D. Roosevelt",
+        "United States Congress",
+        "United States Electoral College"
+      ],
+      "gold_titles": [
+        "National Archives and Records Administration",
+        "Robert Digges Wimberly Connor"
+      ],
+      "semantic_recall_at_5": 0.0,
+      "hybrid_recall_at_5": 0.5,
+      "semantic_top_10": [
+        {
+          "rank": 1,
+          "title": "James Farley",
+          "semantic_score": 0.6337058584446342,
+          "entity_match": 1,
+          "matched_entities": [
+            "Franklin D. Roosevelt"
+          ]
+        },
+        {
+          "rank": 2,
+          "title": "Harry S. Truman",
+          "semantic_score": 0.6101315627412799,
+          "entity_match": 1,
+          "matched_entities": [
+            "Franklin D. Roosevelt",
+            "United States Congress"
+          ]
+        },
+        {
+          "rank": 3,
+          "title": "Wendell Willkie",
+          "semantic_score": 0.6082577233121855,
+          "entity_match": 1,
+          "matched_entities": [
+            "Franklin D. Roosevelt"
+          ]
+        },
+        {
+          "rank": 4,
+          "title": "Franklin Delano Roosevelt Foundation",
+          "semantic_score": 0.5901449464942217,
+          "entity_match": 1,
+          "matched_entities": [
+            "Franklin D. Roosevelt"
+          ]
+        },
+        {
+          "rank": 5,
+          "title": "United States presidential election, 1792",
+          "semantic_score": 0.5846520063056614,
+          "entity_match": 0,
+          "matched_entities": []
+        },
+        {
+          "rank": 6,
+          "title": "Robert Digges Wimberly Connor",
+          "semantic_score": 0.5835055198223269,
+          "entity_match": 1,
+          "matched_entities": [
+            "Franklin D. Roosevelt"
+          ]
+        },
+        {
+          "rank": 7,
+          "title": "United States presidential election",
+          "semantic_score": 0.5619025346609647,
+          "entity_match": 1,
+          "matched_entities": [
+            "United States Electoral College"
+          ]
+        },
+        {
+          "rank": 8,
+          "title": "National Archives and Records Administration",
+          "semantic_score": 0.5548247839906043,
+          "entity_match": 1,
+          "matched_entities": [
+            "United States Congress",
+            "United States Electoral College"
+          ]
+        },
+        {
+          "rank": 9,
+          "title": "Emergency Banking Act",
+          "semantic_score": 0.5338714194886346,
+          "entity_match": 1,
+          "matched_entities": [
+            "Franklin D. Roosevelt",
+            "United States Congress"
+          ]
+        },
+        {
+          "rank": 10,
+          "title": "Roosevelt Franklin",
+          "semantic_score": 0.5184923000242636,
+          "entity_match": 1,
+          "matched_entities": [
+            "Franklin D. Roosevelt"
+          ]
+        }
+      ],
+      "hybrid_top_10_comparison": [
+        {
+          "title": "James Farley",
+          "semantic_score": 0.6337058584446342,
+          "entity_match": 1,
+          "matched_entities": [
+            "Franklin D. Roosevelt"
+          ],
+          "hybrid_score": 0.6477058584446342,
+          "rank": 1,
+          "semantic_rank": 1,
+          "rank_change": 0,
+          "is_gold": false
+        },
+        {
+          "title": "Harry S. Truman",
+          "semantic_score": 0.6101315627412799,
+          "entity_match": 1,
+          "matched_entities": [
+            "Franklin D. Roosevelt",
+            "United States Congress"
+          ],
+          "hybrid_score": 0.6241315627412799,
+          "rank": 2,
+          "semantic_rank": 2,
+          "rank_change": 0,
+          "is_gold": false
+        },
+        {
+          "title": "Wendell Willkie",
+          "semantic_score": 0.6082577233121855,
+          "entity_match": 1,
+          "matched_entities": [
+            "Franklin D. Roosevelt"
+          ],
+          "hybrid_score": 0.6222577233121855,
+          "rank": 3,
+          "semantic_rank": 3,
+          "rank_change": 0,
+          "is_gold": false
+        },
+        {
+          "title": "Franklin Delano Roosevelt Foundation",
+          "semantic_score": 0.5901449464942217,
+          "entity_match": 1,
+          "matched_entities": [
+            "Franklin D. Roosevelt"
+          ],
+          "hybrid_score": 0.6041449464942217,
+          "rank": 4,
+          "semantic_rank": 4,
+          "rank_change": 0,
+          "is_gold": false
+        },
+        {
+          "title": "Robert Digges Wimberly Connor",
+          "semantic_score": 0.5835055198223269,
+          "entity_match": 1,
+          "matched_entities": [
+            "Franklin D. Roosevelt"
+          ],
+          "hybrid_score": 0.5975055198223269,
+          "rank": 5,
+          "semantic_rank": 6,
+          "rank_change": 1,
+          "is_gold": true
+        },
+        {
+          "title": "United States presidential election, 1792",
+          "semantic_score": 0.5846520063056614,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.5846520063056614,
+          "rank": 6,
+          "semantic_rank": 5,
+          "rank_change": -1,
+          "is_gold": false
+        },
+        {
+          "title": "United States presidential election",
+          "semantic_score": 0.5619025346609647,
+          "entity_match": 1,
+          "matched_entities": [
+            "United States Electoral College"
+          ],
+          "hybrid_score": 0.5759025346609647,
+          "rank": 7,
+          "semantic_rank": 7,
+          "rank_change": 0,
+          "is_gold": false
+        },
+        {
+          "title": "National Archives and Records Administration",
+          "semantic_score": 0.5548247839906043,
+          "entity_match": 1,
+          "matched_entities": [
+            "United States Congress",
+            "United States Electoral College"
+          ],
+          "hybrid_score": 0.5688247839906043,
+          "rank": 8,
+          "semantic_rank": 8,
+          "rank_change": 0,
+          "is_gold": true
+        },
+        {
+          "title": "Emergency Banking Act",
+          "semantic_score": 0.5338714194886346,
+          "entity_match": 1,
+          "matched_entities": [
+            "Franklin D. Roosevelt",
+            "United States Congress"
+          ],
+          "hybrid_score": 0.5478714194886346,
+          "rank": 9,
+          "semantic_rank": 9,
+          "rank_change": 0,
+          "is_gold": false
+        },
+        {
+          "title": "Roosevelt Franklin",
+          "semantic_score": 0.5184923000242636,
+          "entity_match": 1,
+          "matched_entities": [
+            "Franklin D. Roosevelt"
+          ],
+          "hybrid_score": 0.5324923000242636,
+          "rank": 10,
+          "semantic_rank": 10,
+          "rank_change": 0,
+          "is_gold": false
+        }
+      ]
+    },
+    {
+      "id": "5ab9d44255429939ce03dc36",
+      "outcome": "win",
+      "question": "The History of Ranching is a mural that was originally located at an American brewery that in 1999 began trasfering its production to who?",
+      "query_entities": [
+        "United States"
+      ],
+      "gold_titles": [
+        "Pearl Brewing Company",
+        "The History of Ranching (Winn)"
+      ],
+      "semantic_recall_at_5": 0.5,
+      "hybrid_recall_at_5": 1.0,
+      "semantic_top_10": [
+        {
+          "rank": 1,
+          "title": "The History of Ranching (Winn)",
+          "semantic_score": 0.7324004528390883,
+          "entity_match": 0,
+          "matched_entities": []
+        },
+        {
+          "rank": 2,
+          "title": "Gordon Biersch Brewing Company",
+          "semantic_score": 0.5819090617513912,
+          "entity_match": 1,
+          "matched_entities": [
+            "United States"
+          ]
+        },
+        {
+          "rank": 3,
+          "title": "Starr Hill Brewery",
+          "semantic_score": 0.5656378329023386,
+          "entity_match": 0,
+          "matched_entities": []
+        },
+        {
+          "rank": 4,
+          "title": "Boulevard Brewing Company",
+          "semantic_score": 0.5633255549317311,
+          "entity_match": 1,
+          "matched_entities": [
+            "United States"
+          ]
+        },
+        {
+          "rank": 5,
+          "title": "Erie Brewing Company",
+          "semantic_score": 0.5623449261090274,
+          "entity_match": 1,
+          "matched_entities": [
+            "United States"
+          ]
+        },
+        {
+          "rank": 6,
+          "title": "Bavarian Brewing Company",
+          "semantic_score": 0.5595743167101344,
+          "entity_match": 0,
+          "matched_entities": []
+        },
+        {
+          "rank": 7,
+          "title": "Pearl Brewing Company",
+          "semantic_score": 0.552076916700524,
+          "entity_match": 1,
+          "matched_entities": [
+            "United States"
+          ]
+        },
+        {
+          "rank": 8,
+          "title": "Stevens Point Brewery",
+          "semantic_score": 0.5312667065367697,
+          "entity_match": 1,
+          "matched_entities": [
+            "United States"
+          ]
+        },
+        {
+          "rank": 9,
+          "title": "Pueblo Levee Mural Project",
+          "semantic_score": 0.5040942212871059,
+          "entity_match": 0,
+          "matched_entities": []
+        },
+        {
+          "rank": 10,
+          "title": "Untitled (Urban Wall)",
+          "semantic_score": 0.43249519486001003,
+          "entity_match": 0,
+          "matched_entities": []
+        }
+      ],
+      "hybrid_top_10_comparison": [
+        {
+          "title": "The History of Ranching (Winn)",
+          "semantic_score": 0.7324004528390883,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.7324004528390883,
+          "rank": 1,
+          "semantic_rank": 1,
+          "rank_change": 0,
+          "is_gold": true
+        },
+        {
+          "title": "Gordon Biersch Brewing Company",
+          "semantic_score": 0.5819090617513912,
+          "entity_match": 1,
+          "matched_entities": [
+            "United States"
+          ],
+          "hybrid_score": 0.5959090617513912,
+          "rank": 2,
+          "semantic_rank": 2,
+          "rank_change": 0,
+          "is_gold": false
+        },
+        {
+          "title": "Boulevard Brewing Company",
+          "semantic_score": 0.5633255549317311,
+          "entity_match": 1,
+          "matched_entities": [
+            "United States"
+          ],
+          "hybrid_score": 0.5773255549317311,
+          "rank": 3,
+          "semantic_rank": 4,
+          "rank_change": 1,
+          "is_gold": false
+        },
+        {
+          "title": "Erie Brewing Company",
+          "semantic_score": 0.5623449261090274,
+          "entity_match": 1,
+          "matched_entities": [
+            "United States"
+          ],
+          "hybrid_score": 0.5763449261090274,
+          "rank": 4,
+          "semantic_rank": 5,
+          "rank_change": 1,
+          "is_gold": false
+        },
+        {
+          "title": "Pearl Brewing Company",
+          "semantic_score": 0.552076916700524,
+          "entity_match": 1,
+          "matched_entities": [
+            "United States"
+          ],
+          "hybrid_score": 0.566076916700524,
+          "rank": 5,
+          "semantic_rank": 7,
+          "rank_change": 2,
+          "is_gold": true
+        },
+        {
+          "title": "Starr Hill Brewery",
+          "semantic_score": 0.5656378329023386,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.5656378329023386,
+          "rank": 6,
+          "semantic_rank": 3,
+          "rank_change": -3,
+          "is_gold": false
+        },
+        {
+          "title": "Bavarian Brewing Company",
+          "semantic_score": 0.5595743167101344,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.5595743167101344,
+          "rank": 7,
+          "semantic_rank": 6,
+          "rank_change": -1,
+          "is_gold": false
+        },
+        {
+          "title": "Stevens Point Brewery",
+          "semantic_score": 0.5312667065367697,
+          "entity_match": 1,
+          "matched_entities": [
+            "United States"
+          ],
+          "hybrid_score": 0.5452667065367697,
+          "rank": 8,
+          "semantic_rank": 8,
+          "rank_change": 0,
+          "is_gold": false
+        },
+        {
+          "title": "Pueblo Levee Mural Project",
+          "semantic_score": 0.5040942212871059,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.5040942212871059,
+          "rank": 9,
+          "semantic_rank": 9,
+          "rank_change": 0,
+          "is_gold": false
+        },
+        {
+          "title": "Untitled (Urban Wall)",
+          "semantic_score": 0.43249519486001003,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.43249519486001003,
+          "rank": 10,
+          "semantic_rank": 10,
+          "rank_change": 0,
+          "is_gold": false
+        }
+      ]
+    }
+  ],
+  "losses": [
+    {
+      "id": "5ab341f755429969a97a8114",
+      "outcome": "loss",
+      "question": "The song \"Chim Chim Cher-ee\" can be heard  in the \"Mary Poppins\" scene of a Disney ride that debuted in what year?",
+      "query_entities": [
+        "Chim Chim Cher-ee",
+        "Mary Poppins",
+        "The Walt Disney Company"
+      ],
+      "gold_titles": [
+        "Chim Chim Cher-ee",
+        "The Great Movie Ride"
+      ],
+      "semantic_recall_at_5": 1.0,
+      "hybrid_recall_at_5": 0.5,
+      "semantic_top_10": [
+        {
+          "rank": 1,
+          "title": "Chim Chim Cher-ee",
+          "semantic_score": 0.7903432656774206,
+          "entity_match": 1,
+          "matched_entities": [
+            "Mary Poppins"
+          ]
+        },
+        {
+          "rank": 2,
+          "title": "Mary Poppins (film)",
+          "semantic_score": 0.6396204427528761,
+          "entity_match": 1,
+          "matched_entities": [
+            "Mary Poppins"
+          ]
+        },
+        {
+          "rank": 3,
+          "title": "Mary Poppins (song)",
+          "semantic_score": 0.6315931434766906,
+          "entity_match": 0,
+          "matched_entities": []
+        },
+        {
+          "rank": 4,
+          "title": "Step in Time",
+          "semantic_score": 0.6282508541441382,
+          "entity_match": 1,
+          "matched_entities": [
+            "Mary Poppins"
+          ]
+        },
+        {
+          "rank": 5,
+          "title": "The Great Movie Ride",
+          "semantic_score": 0.6197139502081225,
+          "entity_match": 0,
+          "matched_entities": []
+        },
+        {
+          "rank": 6,
+          "title": "I Love to Laugh",
+          "semantic_score": 0.617771253030644,
+          "entity_match": 1,
+          "matched_entities": [
+            "Mary Poppins"
+          ]
+        },
+        {
+          "rank": 7,
+          "title": "A Man Has Dreams",
+          "semantic_score": 0.5934700297561593,
+          "entity_match": 0,
+          "matched_entities": []
+        },
+        {
+          "rank": 8,
+          "title": "Mary Poppins Returns",
+          "semantic_score": 0.5920443750469344,
+          "entity_match": 0,
+          "matched_entities": []
+        },
+        {
+          "rank": 9,
+          "title": "Mary Poppins Opens the Door",
+          "semantic_score": 0.5831546082766685,
+          "entity_match": 1,
+          "matched_entities": [
+            "Mary Poppins"
+          ]
+        },
+        {
+          "rank": 10,
+          "title": "My Kind of Town",
+          "semantic_score": 0.5605545373226729,
+          "entity_match": 1,
+          "matched_entities": [
+            "Chim Chim Cher-ee"
+          ]
+        }
+      ],
+      "hybrid_top_10_comparison": [
+        {
+          "title": "Chim Chim Cher-ee",
+          "semantic_score": 0.7903432656774206,
+          "entity_match": 1,
+          "matched_entities": [
+            "Mary Poppins"
+          ],
+          "hybrid_score": 0.8043432656774206,
+          "rank": 1,
+          "semantic_rank": 1,
+          "rank_change": 0,
+          "is_gold": true
+        },
+        {
+          "title": "Mary Poppins (film)",
+          "semantic_score": 0.6396204427528761,
+          "entity_match": 1,
+          "matched_entities": [
+            "Mary Poppins"
+          ],
+          "hybrid_score": 0.6536204427528761,
+          "rank": 2,
+          "semantic_rank": 2,
+          "rank_change": 0,
+          "is_gold": false
+        },
+        {
+          "title": "Step in Time",
+          "semantic_score": 0.6282508541441382,
+          "entity_match": 1,
+          "matched_entities": [
+            "Mary Poppins"
+          ],
+          "hybrid_score": 0.6422508541441382,
+          "rank": 3,
+          "semantic_rank": 4,
+          "rank_change": 1,
+          "is_gold": false
+        },
+        {
+          "title": "I Love to Laugh",
+          "semantic_score": 0.617771253030644,
+          "entity_match": 1,
+          "matched_entities": [
+            "Mary Poppins"
+          ],
+          "hybrid_score": 0.631771253030644,
+          "rank": 4,
+          "semantic_rank": 6,
+          "rank_change": 2,
+          "is_gold": false
+        },
+        {
+          "title": "Mary Poppins (song)",
+          "semantic_score": 0.6315931434766906,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.6315931434766906,
+          "rank": 5,
+          "semantic_rank": 3,
+          "rank_change": -2,
+          "is_gold": false
+        },
+        {
+          "title": "The Great Movie Ride",
+          "semantic_score": 0.6197139502081225,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.6197139502081225,
+          "rank": 6,
+          "semantic_rank": 5,
+          "rank_change": -1,
+          "is_gold": true
+        },
+        {
+          "title": "Mary Poppins Opens the Door",
+          "semantic_score": 0.5831546082766685,
+          "entity_match": 1,
+          "matched_entities": [
+            "Mary Poppins"
+          ],
+          "hybrid_score": 0.5971546082766686,
+          "rank": 7,
+          "semantic_rank": 9,
+          "rank_change": 2,
+          "is_gold": false
+        },
+        {
+          "title": "A Man Has Dreams",
+          "semantic_score": 0.5934700297561593,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.5934700297561593,
+          "rank": 8,
+          "semantic_rank": 7,
+          "rank_change": -1,
+          "is_gold": false
+        },
+        {
+          "title": "Mary Poppins Returns",
+          "semantic_score": 0.5920443750469344,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.5920443750469344,
+          "rank": 9,
+          "semantic_rank": 8,
+          "rank_change": -1,
+          "is_gold": false
+        },
+        {
+          "title": "My Kind of Town",
+          "semantic_score": 0.5605545373226729,
+          "entity_match": 1,
+          "matched_entities": [
+            "Chim Chim Cher-ee"
+          ],
+          "hybrid_score": 0.5745545373226729,
+          "rank": 10,
+          "semantic_rank": 10,
+          "rank_change": 0,
+          "is_gold": false
+        }
+      ]
+    },
+    {
+      "id": "5ab7da6f55429928e1fe3928",
+      "outcome": "loss",
+      "question": "Patrick Kennedy is known for his collections of Irish  folktales from a province situated in which part of Ireland ?",
+      "query_entities": [
+        "Patrick Kennedy (folklorist)",
+        "Republic of Ireland"
+      ],
+      "gold_titles": [
+        "Leinster",
+        "Patrick Kennedy (folklorist)"
+      ],
+      "semantic_recall_at_5": 1.0,
+      "hybrid_recall_at_5": 0.5,
+      "semantic_top_10": [
+        {
+          "rank": 1,
+          "title": "Patrick Kennedy (folklorist)",
+          "semantic_score": 0.7393283113857839,
+          "entity_match": 1,
+          "matched_entities": [
+            "Patrick Kennedy (folklorist)",
+            "Republic of Ireland"
+          ]
+        },
+        {
+          "rank": 2,
+          "title": "Jack and His Comrades",
+          "semantic_score": 0.6288165981047565,
+          "entity_match": 1,
+          "matched_entities": [
+            "Patrick Kennedy (folklorist)",
+            "Republic of Ireland"
+          ]
+        },
+        {
+          "rank": 3,
+          "title": "Patrick Kennedy (1823–1858)",
+          "semantic_score": 0.6082424407451236,
+          "entity_match": 1,
+          "matched_entities": [
+            "Republic of Ireland"
+          ]
+        },
+        {
+          "rank": 4,
+          "title": "Irish Fairy Tales",
+          "semantic_score": 0.5998043042962559,
+          "entity_match": 1,
+          "matched_entities": [
+            "Republic of Ireland"
+          ]
+        },
+        {
+          "rank": 5,
+          "title": "Leinster",
+          "semantic_score": 0.5983934285148389,
+          "entity_match": 0,
+          "matched_entities": []
+        },
+        {
+          "rank": 6,
+          "title": "The Greek Princess and the Young Gardener",
+          "semantic_score": 0.5947404123241987,
+          "entity_match": 1,
+          "matched_entities": [
+            "Patrick Kennedy (folklorist)",
+            "Republic of Ireland"
+          ]
+        },
+        {
+          "rank": 7,
+          "title": "Brian Kennedy (singer)",
+          "semantic_score": 0.5764319717462005,
+          "entity_match": 1,
+          "matched_entities": [
+            "Republic of Ireland"
+          ]
+        },
+        {
+          "rank": 8,
+          "title": "Seumas MacManus",
+          "semantic_score": 0.5247184838549049,
+          "entity_match": 1,
+          "matched_entities": [
+            "Republic of Ireland"
+          ]
+        },
+        {
+          "rank": 9,
+          "title": "Sindhi folk tales",
+          "semantic_score": 0.4649938388358724,
+          "entity_match": 0,
+          "matched_entities": []
+        },
+        {
+          "rank": 10,
+          "title": "Amy Corzine",
+          "semantic_score": 0.40594567237380746,
+          "entity_match": 1,
+          "matched_entities": [
+            "Republic of Ireland"
+          ]
+        }
+      ],
+      "hybrid_top_10_comparison": [
+        {
+          "title": "Patrick Kennedy (folklorist)",
+          "semantic_score": 0.7393283113857839,
+          "entity_match": 1,
+          "matched_entities": [
+            "Patrick Kennedy (folklorist)",
+            "Republic of Ireland"
+          ],
+          "hybrid_score": 0.7533283113857839,
+          "rank": 1,
+          "semantic_rank": 1,
+          "rank_change": 0,
+          "is_gold": true
+        },
+        {
+          "title": "Jack and His Comrades",
+          "semantic_score": 0.6288165981047565,
+          "entity_match": 1,
+          "matched_entities": [
+            "Patrick Kennedy (folklorist)",
+            "Republic of Ireland"
+          ],
+          "hybrid_score": 0.6428165981047566,
+          "rank": 2,
+          "semantic_rank": 2,
+          "rank_change": 0,
+          "is_gold": false
+        },
+        {
+          "title": "Patrick Kennedy (1823–1858)",
+          "semantic_score": 0.6082424407451236,
+          "entity_match": 1,
+          "matched_entities": [
+            "Republic of Ireland"
+          ],
+          "hybrid_score": 0.6222424407451236,
+          "rank": 3,
+          "semantic_rank": 3,
+          "rank_change": 0,
+          "is_gold": false
+        },
+        {
+          "title": "Irish Fairy Tales",
+          "semantic_score": 0.5998043042962559,
+          "entity_match": 1,
+          "matched_entities": [
+            "Republic of Ireland"
+          ],
+          "hybrid_score": 0.6138043042962559,
+          "rank": 4,
+          "semantic_rank": 4,
+          "rank_change": 0,
+          "is_gold": false
+        },
+        {
+          "title": "The Greek Princess and the Young Gardener",
+          "semantic_score": 0.5947404123241987,
+          "entity_match": 1,
+          "matched_entities": [
+            "Patrick Kennedy (folklorist)",
+            "Republic of Ireland"
+          ],
+          "hybrid_score": 0.6087404123241987,
+          "rank": 5,
+          "semantic_rank": 6,
+          "rank_change": 1,
+          "is_gold": false
+        },
+        {
+          "title": "Leinster",
+          "semantic_score": 0.5983934285148389,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.5983934285148389,
+          "rank": 6,
+          "semantic_rank": 5,
+          "rank_change": -1,
+          "is_gold": true
+        },
+        {
+          "title": "Brian Kennedy (singer)",
+          "semantic_score": 0.5764319717462005,
+          "entity_match": 1,
+          "matched_entities": [
+            "Republic of Ireland"
+          ],
+          "hybrid_score": 0.5904319717462005,
+          "rank": 7,
+          "semantic_rank": 7,
+          "rank_change": 0,
+          "is_gold": false
+        },
+        {
+          "title": "Seumas MacManus",
+          "semantic_score": 0.5247184838549049,
+          "entity_match": 1,
+          "matched_entities": [
+            "Republic of Ireland"
+          ],
+          "hybrid_score": 0.538718483854905,
+          "rank": 8,
+          "semantic_rank": 8,
+          "rank_change": 0,
+          "is_gold": false
+        },
+        {
+          "title": "Sindhi folk tales",
+          "semantic_score": 0.4649938388358724,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.4649938388358724,
+          "rank": 9,
+          "semantic_rank": 9,
+          "rank_change": 0,
+          "is_gold": false
+        },
+        {
+          "title": "Amy Corzine",
+          "semantic_score": 0.40594567237380746,
+          "entity_match": 1,
+          "matched_entities": [
+            "Republic of Ireland"
+          ],
+          "hybrid_score": 0.4199456723738075,
+          "rank": 10,
+          "semantic_rank": 10,
+          "rank_change": 0,
+          "is_gold": false
+        }
+      ]
+    },
+    {
+      "id": "5ab467975542991751b4d75f",
+      "outcome": "loss",
+      "question": "When was the duo formed who's English language song is the \"Freaky Like Me\"?",
+      "query_entities": [
+        "English language",
+        "Freaky Like Me"
+      ],
+      "gold_titles": [
+        "Freaky Like Me",
+        "Madcon"
+      ],
+      "semantic_recall_at_5": 1.0,
+      "hybrid_recall_at_5": 0.5,
+      "semantic_top_10": [
+        {
+          "rank": 1,
+          "title": "Freaky Like Me",
+          "semantic_score": 0.7446075817474613,
+          "entity_match": 1,
+          "matched_entities": [
+            "English language"
+          ]
+        },
+        {
+          "rank": 2,
+          "title": "Liar (Madcon song)",
+          "semantic_score": 0.5061359783672956,
+          "entity_match": 1,
+          "matched_entities": [
+            "English language"
+          ]
+        },
+        {
+          "rank": 3,
+          "title": "Helluva Nite",
+          "semantic_score": 0.5034364777941955,
+          "entity_match": 1,
+          "matched_entities": [
+            "English language"
+          ]
+        },
+        {
+          "rank": 4,
+          "title": "Madcon",
+          "semantic_score": 0.4962549093774572,
+          "entity_match": 0,
+          "matched_entities": []
+        },
+        {
+          "rank": 5,
+          "title": "Time to Say Goodbye (Antique song)",
+          "semantic_score": 0.49494992169099283,
+          "entity_match": 1,
+          "matched_entities": [
+            "English language"
+          ]
+        },
+        {
+          "rank": 6,
+          "title": "Glow (Madcon song)",
+          "semantic_score": 0.4936898709022083,
+          "entity_match": 1,
+          "matched_entities": [
+            "English language"
+          ]
+        },
+        {
+          "rank": 7,
+          "title": "Do Ya (Anthony Jasmin song)",
+          "semantic_score": 0.48916991565560886,
+          "entity_match": 1,
+          "matched_entities": [
+            "English language"
+          ]
+        },
+        {
+          "rank": 8,
+          "title": "Outrun the Sun",
+          "semantic_score": 0.48769268862370013,
+          "entity_match": 1,
+          "matched_entities": [
+            "English language"
+          ]
+        },
+        {
+          "rank": 9,
+          "title": "Commitment Issues",
+          "semantic_score": 0.46745541672053637,
+          "entity_match": 1,
+          "matched_entities": [
+            "English language"
+          ]
+        },
+        {
+          "rank": 10,
+          "title": "Cry Baby (Jemini song)",
+          "semantic_score": 0.4648099686209266,
+          "entity_match": 1,
+          "matched_entities": [
+            "English language"
+          ]
+        }
+      ],
+      "hybrid_top_10_comparison": [
+        {
+          "title": "Freaky Like Me",
+          "semantic_score": 0.7446075817474613,
+          "entity_match": 1,
+          "matched_entities": [
+            "English language"
+          ],
+          "hybrid_score": 0.7586075817474613,
+          "rank": 1,
+          "semantic_rank": 1,
+          "rank_change": 0,
+          "is_gold": true
+        },
+        {
+          "title": "Liar (Madcon song)",
+          "semantic_score": 0.5061359783672956,
+          "entity_match": 1,
+          "matched_entities": [
+            "English language"
+          ],
+          "hybrid_score": 0.5201359783672956,
+          "rank": 2,
+          "semantic_rank": 2,
+          "rank_change": 0,
+          "is_gold": false
+        },
+        {
+          "title": "Helluva Nite",
+          "semantic_score": 0.5034364777941955,
+          "entity_match": 1,
+          "matched_entities": [
+            "English language"
+          ],
+          "hybrid_score": 0.5174364777941955,
+          "rank": 3,
+          "semantic_rank": 3,
+          "rank_change": 0,
+          "is_gold": false
+        },
+        {
+          "title": "Time to Say Goodbye (Antique song)",
+          "semantic_score": 0.49494992169099283,
+          "entity_match": 1,
+          "matched_entities": [
+            "English language"
+          ],
+          "hybrid_score": 0.5089499216909928,
+          "rank": 4,
+          "semantic_rank": 5,
+          "rank_change": 1,
+          "is_gold": false
+        },
+        {
+          "title": "Glow (Madcon song)",
+          "semantic_score": 0.4936898709022083,
+          "entity_match": 1,
+          "matched_entities": [
+            "English language"
+          ],
+          "hybrid_score": 0.5076898709022083,
+          "rank": 5,
+          "semantic_rank": 6,
+          "rank_change": 1,
+          "is_gold": false
+        },
+        {
+          "title": "Do Ya (Anthony Jasmin song)",
+          "semantic_score": 0.48916991565560886,
+          "entity_match": 1,
+          "matched_entities": [
+            "English language"
+          ],
+          "hybrid_score": 0.5031699156556089,
+          "rank": 6,
+          "semantic_rank": 7,
+          "rank_change": 1,
+          "is_gold": false
+        },
+        {
+          "title": "Outrun the Sun",
+          "semantic_score": 0.48769268862370013,
+          "entity_match": 1,
+          "matched_entities": [
+            "English language"
+          ],
+          "hybrid_score": 0.5016926886237001,
+          "rank": 7,
+          "semantic_rank": 8,
+          "rank_change": 1,
+          "is_gold": false
+        },
+        {
+          "title": "Madcon",
+          "semantic_score": 0.4962549093774572,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.4962549093774572,
+          "rank": 8,
+          "semantic_rank": 4,
+          "rank_change": -4,
+          "is_gold": true
+        },
+        {
+          "title": "Commitment Issues",
+          "semantic_score": 0.46745541672053637,
+          "entity_match": 1,
+          "matched_entities": [
+            "English language"
+          ],
+          "hybrid_score": 0.4814554167205364,
+          "rank": 9,
+          "semantic_rank": 9,
+          "rank_change": 0,
+          "is_gold": false
+        },
+        {
+          "title": "Cry Baby (Jemini song)",
+          "semantic_score": 0.4648099686209266,
+          "entity_match": 1,
+          "matched_entities": [
+            "English language"
+          ],
+          "hybrid_score": 0.4788099686209266,
+          "rank": 10,
+          "semantic_rank": 10,
+          "rank_change": 0,
+          "is_gold": false
+        }
+      ]
+    }
+  ]
+}

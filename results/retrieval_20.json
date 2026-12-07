@@ -1,0 +1,2845 @@
+{
+  "configuration": {
+    "num_examples": 20,
+    "embedding_model": "BAAI/bge-base-en-v1.5",
+    "relik_model": "sapienzanlp/relik-entity-linking-small",
+    "alpha": 0.1,
+    "top_k_values": [
+      2,
+      5
+    ]
+  },
+  "summary": {
+    "recall@2": {
+      "bge": 0.8,
+      "hybrid": 0.7,
+      "delta": -0.10000000000000009
+    },
+    "recall@5": {
+      "bge": 0.975,
+      "hybrid": 0.95,
+      "delta": -0.025000000000000022
+    }
+  },
+  "comparison": {
+    "recall@2": {
+      "hybrid_wins": 0,
+      "hybrid_losses": 3,
+      "ties": 17
+    },
+    "recall@5": {
+      "hybrid_wins": 0,
+      "hybrid_losses": 1,
+      "ties": 19
+    }
+  },
+  "results": [
+    {
+      "id": "5a8b57f25542995d1e6f1371",
+      "question": "Were Scott Derrickson and Ed Wood of the same nationality?",
+      "gold_titles": [
+        "Ed Wood",
+        "Scott Derrickson"
+      ],
+      "query_entities": [
+        "Ed Wood",
+        "Scott Derrickson"
+      ],
+      "metrics": {
+        "bge": {
+          "recall@2": 1.0,
+          "recall@5": 1.0
+        },
+        "hybrid": {
+          "recall@2": 0.5,
+          "recall@5": 1.0
+        }
+      },
+      "semantic_ranking": [
+        "Scott Derrickson",
+        "Ed Wood",
+        "Ed Wood (film)",
+        "Sinister (film)",
+        "Deliver Us from Evil (2014 film)",
+        "Conrad Brooks",
+        "Doctor Strange (2016 film)",
+        "Woodson, Arkansas",
+        "Adam Collis",
+        "Tyler Bates"
+      ],
+      "hybrid_ranking": [
+        "Scott Derrickson",
+        "Ed Wood (film)",
+        "Sinister (film)",
+        "Ed Wood",
+        "Deliver Us from Evil (2014 film)",
+        "Conrad Brooks",
+        "Doctor Strange (2016 film)",
+        "Adam Collis",
+        "Tyler Bates",
+        "Woodson, Arkansas"
+      ],
+      "semantic_scores": {
+        "Scott Derrickson": 0.6671815783117298,
+        "Ed Wood": 0.5812818736053617,
+        "Ed Wood (film)": 0.5768112322315644,
+        "Sinister (film)": 0.5047035343129195,
+        "Deliver Us from Evil (2014 film)": 0.46469086935874654,
+        "Conrad Brooks": 0.4581799630451421,
+        "Doctor Strange (2016 film)": 0.4283537699027103,
+        "Woodson, Arkansas": 0.42425349494606457,
+        "Adam Collis": 0.4045358489795047,
+        "Tyler Bates": 0.3891755542183597
+      },
+      "hybrid_details": [
+        {
+          "title": "Scott Derrickson",
+          "semantic_score": 0.6671815783117298,
+          "entity_match": 1,
+          "matched_entities": [
+            "Scott Derrickson"
+          ],
+          "hybrid_score": 0.7671815783117297
+        },
+        {
+          "title": "Ed Wood (film)",
+          "semantic_score": 0.5768112322315644,
+          "entity_match": 1,
+          "matched_entities": [
+            "Ed Wood"
+          ],
+          "hybrid_score": 0.6768112322315644
+        },
+        {
+          "title": "Sinister (film)",
+          "semantic_score": 0.5047035343129195,
+          "entity_match": 1,
+          "matched_entities": [
+            "Scott Derrickson"
+          ],
+          "hybrid_score": 0.6047035343129195
+        },
+        {
+          "title": "Ed Wood",
+          "semantic_score": 0.5812818736053617,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.5812818736053617
+        },
+        {
+          "title": "Deliver Us from Evil (2014 film)",
+          "semantic_score": 0.46469086935874654,
+          "entity_match": 1,
+          "matched_entities": [
+            "Scott Derrickson"
+          ],
+          "hybrid_score": 0.5646908693587466
+        },
+        {
+          "title": "Conrad Brooks",
+          "semantic_score": 0.4581799630451421,
+          "entity_match": 1,
+          "matched_entities": [
+            "Ed Wood"
+          ],
+          "hybrid_score": 0.5581799630451421
+        },
+        {
+          "title": "Doctor Strange (2016 film)",
+          "semantic_score": 0.4283537699027103,
+          "entity_match": 1,
+          "matched_entities": [
+            "Scott Derrickson"
+          ],
+          "hybrid_score": 0.5283537699027103
+        },
+        {
+          "title": "Adam Collis",
+          "semantic_score": 0.4045358489795047,
+          "entity_match": 1,
+          "matched_entities": [
+            "Scott Derrickson"
+          ],
+          "hybrid_score": 0.5045358489795047
+        },
+        {
+          "title": "Tyler Bates",
+          "semantic_score": 0.3891755542183597,
+          "entity_match": 1,
+          "matched_entities": [
+            "Scott Derrickson"
+          ],
+          "hybrid_score": 0.4891755542183597
+        },
+        {
+          "title": "Woodson, Arkansas",
+          "semantic_score": 0.42425349494606457,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.42425349494606457
+        }
+      ]
+    },
+    {
+      "id": "5a8c7595554299585d9e36b6",
+      "question": "What government position was held by the woman who portrayed Corliss Archer in the film Kiss and Tell?",
+      "gold_titles": [
+        "Kiss and Tell (1945 film)",
+        "Shirley Temple"
+      ],
+      "query_entities": [
+        "Richard Corliss"
+      ],
+      "metrics": {
+        "bge": {
+          "recall@2": 0.5,
+          "recall@5": 1.0
+        },
+        "hybrid": {
+          "recall@2": 0.5,
+          "recall@5": 1.0
+        }
+      },
+      "semantic_ranking": [
+        "Kiss and Tell (1945 film)",
+        "A Kiss for Corliss",
+        "Meet Corliss Archer",
+        "Shirley Temple",
+        "Janet Waldo",
+        "Meet Corliss Archer (TV series)",
+        "Charles Craft",
+        "Secretary of State for Constitutional Affairs",
+        "Village accountant",
+        "Lord High Treasurer"
+      ],
+      "hybrid_ranking": [
+        "Kiss and Tell (1945 film)",
+        "A Kiss for Corliss",
+        "Meet Corliss Archer",
+        "Shirley Temple",
+        "Janet Waldo",
+        "Meet Corliss Archer (TV series)",
+        "Charles Craft",
+        "Secretary of State for Constitutional Affairs",
+        "Village accountant",
+        "Lord High Treasurer"
+      ],
+      "semantic_scores": {
+        "Kiss and Tell (1945 film)": 0.6413802113629683,
+        "A Kiss for Corliss": 0.5762400418052966,
+        "Meet Corliss Archer": 0.5404518921655532,
+        "Shirley Temple": 0.5171619199111357,
+        "Janet Waldo": 0.5072439864343082,
+        "Meet Corliss Archer (TV series)": 0.5068852941521096,
+        "Charles Craft": 0.46122311122145626,
+        "Secretary of State for Constitutional Affairs": 0.4540966871997265,
+        "Village accountant": 0.40835471766746406,
+        "Lord High Treasurer": 0.3982646687809586
+      },
+      "hybrid_details": [
+        {
+          "title": "Kiss and Tell (1945 film)",
+          "semantic_score": 0.6413802113629683,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.6413802113629683
+        },
+        {
+          "title": "A Kiss for Corliss",
+          "semantic_score": 0.5762400418052966,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.5762400418052966
+        },
+        {
+          "title": "Meet Corliss Archer",
+          "semantic_score": 0.5404518921655532,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.5404518921655532
+        },
+        {
+          "title": "Shirley Temple",
+          "semantic_score": 0.5171619199111357,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.5171619199111357
+        },
+        {
+          "title": "Janet Waldo",
+          "semantic_score": 0.5072439864343082,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.5072439864343082
+        },
+        {
+          "title": "Meet Corliss Archer (TV series)",
+          "semantic_score": 0.5068852941521096,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.5068852941521096
+        },
+        {
+          "title": "Charles Craft",
+          "semantic_score": 0.46122311122145626,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.46122311122145626
+        },
+        {
+          "title": "Secretary of State for Constitutional Affairs",
+          "semantic_score": 0.4540966871997265,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.4540966871997265
+        },
+        {
+          "title": "Village accountant",
+          "semantic_score": 0.40835471766746406,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.40835471766746406
+        },
+        {
+          "title": "Lord High Treasurer",
+          "semantic_score": 0.3982646687809586,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.3982646687809586
+        }
+      ]
+    },
+    {
+      "id": "5a85ea095542994775f606a8",
+      "question": "What science fantasy young adult series, told in first person, has a set of companion books narrating the stories of enslaved worlds and alien species?",
+      "gold_titles": [
+        "Animorphs",
+        "The Hork-Bajir Chronicles"
+      ],
+      "query_entities": [],
+      "metrics": {
+        "bge": {
+          "recall@2": 1.0,
+          "recall@5": 1.0
+        },
+        "hybrid": {
+          "recall@2": 1.0,
+          "recall@5": 1.0
+        }
+      },
+      "semantic_ranking": [
+        "Animorphs",
+        "The Hork-Bajir Chronicles",
+        "The Divide trilogy",
+        "Victoria Hanley",
+        "Andre Norton Award",
+        "Left Behind: The Kids",
+        "Shadowshaper",
+        "List of Square Enix companion books",
+        "Science Fantasy (magazine)",
+        "Etiquette &amp; Espionage"
+      ],
+      "hybrid_ranking": [
+        "Animorphs",
+        "The Hork-Bajir Chronicles",
+        "The Divide trilogy",
+        "Victoria Hanley",
+        "Andre Norton Award",
+        "Left Behind: The Kids",
+        "Shadowshaper",
+        "List of Square Enix companion books",
+        "Science Fantasy (magazine)",
+        "Etiquette &amp; Espionage"
+      ],
+      "semantic_scores": {
+        "Animorphs": 0.6415249519744126,
+        "The Hork-Bajir Chronicles": 0.578706245937378,
+        "The Divide trilogy": 0.5712605443790078,
+        "Victoria Hanley": 0.5384584925850692,
+        "Andre Norton Award": 0.535623891778728,
+        "Left Behind: The Kids": 0.5190929016367692,
+        "Shadowshaper": 0.5080083916721871,
+        "List of Square Enix companion books": 0.4985619146126491,
+        "Science Fantasy (magazine)": 0.4896627401011975,
+        "Etiquette &amp; Espionage": 0.48595640370991294
+      },
+      "hybrid_details": [
+        {
+          "title": "Animorphs",
+          "semantic_score": 0.6415249519744126,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.6415249519744126
+        },
+        {
+          "title": "The Hork-Bajir Chronicles",
+          "semantic_score": 0.578706245937378,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.578706245937378
+        },
+        {
+          "title": "The Divide trilogy",
+          "semantic_score": 0.5712605443790078,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.5712605443790078
+        },
+        {
+          "title": "Victoria Hanley",
+          "semantic_score": 0.5384584925850692,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.5384584925850692
+        },
+        {
+          "title": "Andre Norton Award",
+          "semantic_score": 0.535623891778728,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.535623891778728
+        },
+        {
+          "title": "Left Behind: The Kids",
+          "semantic_score": 0.5190929016367692,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.5190929016367692
+        },
+        {
+          "title": "Shadowshaper",
+          "semantic_score": 0.5080083916721871,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.5080083916721871
+        },
+        {
+          "title": "List of Square Enix companion books",
+          "semantic_score": 0.4985619146126491,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.4985619146126491
+        },
+        {
+          "title": "Science Fantasy (magazine)",
+          "semantic_score": 0.4896627401011975,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.4896627401011975
+        },
+        {
+          "title": "Etiquette &amp; Espionage",
+          "semantic_score": 0.48595640370991294,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.48595640370991294
+        }
+      ]
+    },
+    {
+      "id": "5adbf0a255429947ff17385a",
+      "question": "Are the Laleli Mosque and Esma Sultan Mansion located in the same neighborhood?",
+      "gold_titles": [
+        "Esma Sultan Mansion",
+        "Laleli Mosque"
+      ],
+      "query_entities": [
+        "Esma Sultan Mansion",
+        "Laleli Mosque"
+      ],
+      "metrics": {
+        "bge": {
+          "recall@2": 1.0,
+          "recall@5": 1.0
+        },
+        "hybrid": {
+          "recall@2": 1.0,
+          "recall@5": 1.0
+        }
+      },
+      "semantic_ranking": [
+        "Laleli Mosque",
+        "Esma Sultan Mansion",
+        "Esma Sultan (daughter of Ahmed III)",
+        "Esma Sultan (daughter of Abdülaziz)",
+        "Esma Sultan (daughter of Abdul Hamid I)",
+        "Esma Sultan",
+        "Sultan Ahmed Mosque",
+        "Djamaâ el Kebir",
+        "Gevheri Kadın",
+        "Küçük Hüseyin Pasha"
+      ],
+      "hybrid_ranking": [
+        "Laleli Mosque",
+        "Esma Sultan Mansion",
+        "Esma Sultan (daughter of Ahmed III)",
+        "Esma Sultan (daughter of Abdülaziz)",
+        "Esma Sultan (daughter of Abdul Hamid I)",
+        "Esma Sultan",
+        "Sultan Ahmed Mosque",
+        "Djamaâ el Kebir",
+        "Gevheri Kadın",
+        "Küçük Hüseyin Pasha"
+      ],
+      "semantic_scores": {
+        "Laleli Mosque": 0.6951024652627418,
+        "Esma Sultan Mansion": 0.6910631009928208,
+        "Esma Sultan (daughter of Ahmed III)": 0.5942976914161037,
+        "Esma Sultan (daughter of Abdülaziz)": 0.5896590356312865,
+        "Esma Sultan (daughter of Abdul Hamid I)": 0.586488562781225,
+        "Esma Sultan": 0.5723075776016582,
+        "Sultan Ahmed Mosque": 0.5394632024993005,
+        "Djamaâ el Kebir": 0.507127858859752,
+        "Gevheri Kadın": 0.4690374074571394,
+        "Küçük Hüseyin Pasha": 0.4448150604680733
+      },
+      "hybrid_details": [
+        {
+          "title": "Laleli Mosque",
+          "semantic_score": 0.6951024652627418,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.6951024652627418
+        },
+        {
+          "title": "Esma Sultan Mansion",
+          "semantic_score": 0.6910631009928208,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.6910631009928208
+        },
+        {
+          "title": "Esma Sultan (daughter of Ahmed III)",
+          "semantic_score": 0.5942976914161037,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.5942976914161037
+        },
+        {
+          "title": "Esma Sultan (daughter of Abdülaziz)",
+          "semantic_score": 0.5896590356312865,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.5896590356312865
+        },
+        {
+          "title": "Esma Sultan (daughter of Abdul Hamid I)",
+          "semantic_score": 0.586488562781225,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.586488562781225
+        },
+        {
+          "title": "Esma Sultan",
+          "semantic_score": 0.5723075776016582,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.5723075776016582
+        },
+        {
+          "title": "Sultan Ahmed Mosque",
+          "semantic_score": 0.5394632024993005,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.5394632024993005
+        },
+        {
+          "title": "Djamaâ el Kebir",
+          "semantic_score": 0.507127858859752,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.507127858859752
+        },
+        {
+          "title": "Gevheri Kadın",
+          "semantic_score": 0.4690374074571394,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.4690374074571394
+        },
+        {
+          "title": "Küçük Hüseyin Pasha",
+          "semantic_score": 0.4448150604680733,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.4448150604680733
+        }
+      ]
+    },
+    {
+      "id": "5a8e3ea95542995a26add48d",
+      "question": "The director of the romantic comedy \"Big Stone Gap\" is based in what New York city?",
+      "gold_titles": [
+        "Adriana Trigiani",
+        "Big Stone Gap (film)"
+      ],
+      "query_entities": [
+        "Big Stone Gap (film)",
+        "New York City"
+      ],
+      "metrics": {
+        "bge": {
+          "recall@2": 0.5,
+          "recall@5": 1.0
+        },
+        "hybrid": {
+          "recall@2": 0.5,
+          "recall@5": 1.0
+        }
+      },
+      "semantic_ranking": [
+        "Big Stone Gap (film)",
+        "I Love NY (2015 film)",
+        "Adriana Trigiani",
+        "Hamish and Andy's Gap Year",
+        "Nola (film)",
+        "Great Eastern Conventions",
+        "Just Another Romantic Wrestling Comedy",
+        "Kingston Morning",
+        "Clinton, Minnesota",
+        "New York Society of Model Engineers"
+      ],
+      "hybrid_ranking": [
+        "Big Stone Gap (film)",
+        "I Love NY (2015 film)",
+        "Adriana Trigiani",
+        "Hamish and Andy's Gap Year",
+        "Nola (film)",
+        "Great Eastern Conventions",
+        "Just Another Romantic Wrestling Comedy",
+        "Kingston Morning",
+        "New York Society of Model Engineers",
+        "Clinton, Minnesota"
+      ],
+      "semantic_scores": {
+        "Big Stone Gap (film)": 0.7105026351742431,
+        "I Love NY (2015 film)": 0.5428680265333157,
+        "Adriana Trigiani": 0.47313568454997557,
+        "Hamish and Andy's Gap Year": 0.46562722002089535,
+        "Nola (film)": 0.4625443305452659,
+        "Great Eastern Conventions": 0.4561055862956743,
+        "Just Another Romantic Wrestling Comedy": 0.4229772904494124,
+        "Kingston Morning": 0.41941865223367386,
+        "Clinton, Minnesota": 0.41765546461738207,
+        "New York Society of Model Engineers": 0.3861412230367239
+      },
+      "hybrid_details": [
+        {
+          "title": "Big Stone Gap (film)",
+          "semantic_score": 0.7105026351742431,
+          "entity_match": 1,
+          "matched_entities": [
+            "Big Stone Gap (film)"
+          ],
+          "hybrid_score": 0.810502635174243
+        },
+        {
+          "title": "I Love NY (2015 film)",
+          "semantic_score": 0.5428680265333157,
+          "entity_match": 1,
+          "matched_entities": [
+            "New York City"
+          ],
+          "hybrid_score": 0.6428680265333157
+        },
+        {
+          "title": "Adriana Trigiani",
+          "semantic_score": 0.47313568454997557,
+          "entity_match": 1,
+          "matched_entities": [
+            "New York City"
+          ],
+          "hybrid_score": 0.5731356845499755
+        },
+        {
+          "title": "Hamish and Andy's Gap Year",
+          "semantic_score": 0.46562722002089535,
+          "entity_match": 1,
+          "matched_entities": [
+            "New York City"
+          ],
+          "hybrid_score": 0.5656272200208954
+        },
+        {
+          "title": "Nola (film)",
+          "semantic_score": 0.4625443305452659,
+          "entity_match": 1,
+          "matched_entities": [
+            "New York City"
+          ],
+          "hybrid_score": 0.5625443305452659
+        },
+        {
+          "title": "Great Eastern Conventions",
+          "semantic_score": 0.4561055862956743,
+          "entity_match": 1,
+          "matched_entities": [
+            "New York City"
+          ],
+          "hybrid_score": 0.5561055862956743
+        },
+        {
+          "title": "Just Another Romantic Wrestling Comedy",
+          "semantic_score": 0.4229772904494124,
+          "entity_match": 1,
+          "matched_entities": [
+            "New York City"
+          ],
+          "hybrid_score": 0.5229772904494124
+        },
+        {
+          "title": "Kingston Morning",
+          "semantic_score": 0.41941865223367386,
+          "entity_match": 1,
+          "matched_entities": [
+            "New York City"
+          ],
+          "hybrid_score": 0.5194186522336739
+        },
+        {
+          "title": "New York Society of Model Engineers",
+          "semantic_score": 0.3861412230367239,
+          "entity_match": 1,
+          "matched_entities": [
+            "New York City"
+          ],
+          "hybrid_score": 0.4861412230367239
+        },
+        {
+          "title": "Clinton, Minnesota",
+          "semantic_score": 0.41765546461738207,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.41765546461738207
+        }
+      ]
+    },
+    {
+      "id": "5abd94525542992ac4f382d2",
+      "question": "2014 S/S is the debut album of a South Korean boy group that was formed by who?",
+      "gold_titles": [
+        "2014 S/S",
+        "Winner (band)"
+      ],
+      "query_entities": [
+        "South Korea"
+      ],
+      "metrics": {
+        "bge": {
+          "recall@2": 1.0,
+          "recall@5": 1.0
+        },
+        "hybrid": {
+          "recall@2": 1.0,
+          "recall@5": 1.0
+        }
+      },
+      "semantic_ranking": [
+        "2014 S/S",
+        "Winner (band)",
+        "History (band)",
+        "Madtown",
+        "SF9 (band)",
+        "Seventeen discography",
+        "BTS discography",
+        "Cho Kyuhyun",
+        "List of awards and nominations received by Shinee",
+        "List of songs written by Ravi"
+      ],
+      "hybrid_ranking": [
+        "2014 S/S",
+        "Winner (band)",
+        "History (band)",
+        "Madtown",
+        "SF9 (band)",
+        "Seventeen discography",
+        "BTS discography",
+        "Cho Kyuhyun",
+        "List of awards and nominations received by Shinee",
+        "List of songs written by Ravi"
+      ],
+      "semantic_scores": {
+        "2014 S/S": 0.7900975774549471,
+        "Winner (band)": 0.695674583368171,
+        "History (band)": 0.6519513871014279,
+        "Madtown": 0.6488704414209447,
+        "SF9 (band)": 0.6368043569958997,
+        "Seventeen discography": 0.6273328299964519,
+        "BTS discography": 0.6213219703040991,
+        "Cho Kyuhyun": 0.5866362555287107,
+        "List of awards and nominations received by Shinee": 0.5732442633960567,
+        "List of songs written by Ravi": 0.5086473066106668
+      },
+      "hybrid_details": [
+        {
+          "title": "2014 S/S",
+          "semantic_score": 0.7900975774549471,
+          "entity_match": 1,
+          "matched_entities": [
+            "South Korea"
+          ],
+          "hybrid_score": 0.8900975774549471
+        },
+        {
+          "title": "Winner (band)",
+          "semantic_score": 0.695674583368171,
+          "entity_match": 1,
+          "matched_entities": [
+            "South Korea"
+          ],
+          "hybrid_score": 0.795674583368171
+        },
+        {
+          "title": "History (band)",
+          "semantic_score": 0.6519513871014279,
+          "entity_match": 1,
+          "matched_entities": [
+            "South Korea"
+          ],
+          "hybrid_score": 0.7519513871014278
+        },
+        {
+          "title": "Madtown",
+          "semantic_score": 0.6488704414209447,
+          "entity_match": 1,
+          "matched_entities": [
+            "South Korea"
+          ],
+          "hybrid_score": 0.7488704414209447
+        },
+        {
+          "title": "SF9 (band)",
+          "semantic_score": 0.6368043569958997,
+          "entity_match": 1,
+          "matched_entities": [
+            "South Korea"
+          ],
+          "hybrid_score": 0.7368043569958996
+        },
+        {
+          "title": "Seventeen discography",
+          "semantic_score": 0.6273328299964519,
+          "entity_match": 1,
+          "matched_entities": [
+            "South Korea"
+          ],
+          "hybrid_score": 0.7273328299964519
+        },
+        {
+          "title": "BTS discography",
+          "semantic_score": 0.6213219703040991,
+          "entity_match": 1,
+          "matched_entities": [
+            "South Korea"
+          ],
+          "hybrid_score": 0.7213219703040991
+        },
+        {
+          "title": "Cho Kyuhyun",
+          "semantic_score": 0.5866362555287107,
+          "entity_match": 1,
+          "matched_entities": [
+            "South Korea"
+          ],
+          "hybrid_score": 0.6866362555287107
+        },
+        {
+          "title": "List of awards and nominations received by Shinee",
+          "semantic_score": 0.5732442633960567,
+          "entity_match": 1,
+          "matched_entities": [
+            "South Korea"
+          ],
+          "hybrid_score": 0.6732442633960567
+        },
+        {
+          "title": "List of songs written by Ravi",
+          "semantic_score": 0.5086473066106668,
+          "entity_match": 1,
+          "matched_entities": [
+            "South Korea"
+          ],
+          "hybrid_score": 0.6086473066106668
+        }
+      ]
+    },
+    {
+      "id": "5a85b2d95542997b5ce40028",
+      "question": "Who was known by his stage name Aladin and helped organizations improve their performance as a consultant?",
+      "gold_titles": [
+        "Eenasul Fateh",
+        "Management consulting"
+      ],
+      "query_entities": [
+        "Aleksei Feodorovich Aladin"
+      ],
+      "metrics": {
+        "bge": {
+          "recall@2": 1.0,
+          "recall@5": 1.0
+        },
+        "hybrid": {
+          "recall@2": 1.0,
+          "recall@5": 1.0
+        }
+      },
+      "semantic_ranking": [
+        "Eenasul Fateh",
+        "Management consulting",
+        "ELDee",
+        "Mick (DJ)",
+        "James P. Comer",
+        "Method Man",
+        "Criss Angel",
+        "Indriati Iskak",
+        "Amaruk Kayshapanta",
+        "Lil Ru"
+      ],
+      "hybrid_ranking": [
+        "Eenasul Fateh",
+        "Management consulting",
+        "ELDee",
+        "Mick (DJ)",
+        "James P. Comer",
+        "Method Man",
+        "Criss Angel",
+        "Indriati Iskak",
+        "Amaruk Kayshapanta",
+        "Lil Ru"
+      ],
+      "semantic_scores": {
+        "Eenasul Fateh": 0.6939209215408549,
+        "Management consulting": 0.5742477851420897,
+        "ELDee": 0.4975649048416166,
+        "Mick (DJ)": 0.46107041958393225,
+        "James P. Comer": 0.45991948129967025,
+        "Method Man": 0.4568866506943641,
+        "Criss Angel": 0.45649300881156746,
+        "Indriati Iskak": 0.4322513072513588,
+        "Amaruk Kayshapanta": 0.42589884555240803,
+        "Lil Ru": 0.38429437661784266
+      },
+      "hybrid_details": [
+        {
+          "title": "Eenasul Fateh",
+          "semantic_score": 0.6939209215408549,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.6939209215408549
+        },
+        {
+          "title": "Management consulting",
+          "semantic_score": 0.5742477851420897,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.5742477851420897
+        },
+        {
+          "title": "ELDee",
+          "semantic_score": 0.4975649048416166,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.4975649048416166
+        },
+        {
+          "title": "Mick (DJ)",
+          "semantic_score": 0.46107041958393225,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.46107041958393225
+        },
+        {
+          "title": "James P. Comer",
+          "semantic_score": 0.45991948129967025,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.45991948129967025
+        },
+        {
+          "title": "Method Man",
+          "semantic_score": 0.4568866506943641,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.4568866506943641
+        },
+        {
+          "title": "Criss Angel",
+          "semantic_score": 0.45649300881156746,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.45649300881156746
+        },
+        {
+          "title": "Indriati Iskak",
+          "semantic_score": 0.4322513072513588,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.4322513072513588
+        },
+        {
+          "title": "Amaruk Kayshapanta",
+          "semantic_score": 0.42589884555240803,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.42589884555240803
+        },
+        {
+          "title": "Lil Ru",
+          "semantic_score": 0.38429437661784266,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.38429437661784266
+        }
+      ]
+    },
+    {
+      "id": "5a87ab905542996e4f3088c1",
+      "question": "The arena where the Lewiston Maineiacs played their home games can seat how many people?",
+      "gold_titles": [
+        "Androscoggin Bank Colisée",
+        "Lewiston Maineiacs"
+      ],
+      "query_entities": [
+        "Lewiston Maineiacs"
+      ],
+      "metrics": {
+        "bge": {
+          "recall@2": 1.0,
+          "recall@5": 1.0
+        },
+        "hybrid": {
+          "recall@2": 0.5,
+          "recall@5": 1.0
+        }
+      },
+      "semantic_ranking": [
+        "Lewiston Maineiacs",
+        "Androscoggin Bank Colisée",
+        "Dwyer Arena",
+        "2007 Memorial Cup",
+        "Billings Bulls",
+        "2006–07 QMJHL season",
+        "Case Gym",
+        "Robins Center",
+        "2011–12 QMJHL season",
+        "Loan modification in the United States"
+      ],
+      "hybrid_ranking": [
+        "Lewiston Maineiacs",
+        "2007 Memorial Cup",
+        "2006–07 QMJHL season",
+        "Androscoggin Bank Colisée",
+        "2011–12 QMJHL season",
+        "Dwyer Arena",
+        "Billings Bulls",
+        "Case Gym",
+        "Robins Center",
+        "Loan modification in the United States"
+      ],
+      "semantic_scores": {
+        "Lewiston Maineiacs": 0.7028355049528039,
+        "Androscoggin Bank Colisée": 0.6965264124374008,
+        "Dwyer Arena": 0.6401286341837994,
+        "2007 Memorial Cup": 0.6108474666365445,
+        "Billings Bulls": 0.6017478950104703,
+        "2006–07 QMJHL season": 0.5989599993539598,
+        "Case Gym": 0.5678925166721264,
+        "Robins Center": 0.560493392814802,
+        "2011–12 QMJHL season": 0.5417091955483571,
+        "Loan modification in the United States": 0.3710569356840209
+      },
+      "hybrid_details": [
+        {
+          "title": "Lewiston Maineiacs",
+          "semantic_score": 0.7028355049528039,
+          "entity_match": 1,
+          "matched_entities": [
+            "Lewiston Maineiacs"
+          ],
+          "hybrid_score": 0.8028355049528039
+        },
+        {
+          "title": "2007 Memorial Cup",
+          "semantic_score": 0.6108474666365445,
+          "entity_match": 1,
+          "matched_entities": [
+            "Lewiston Maineiacs"
+          ],
+          "hybrid_score": 0.7108474666365445
+        },
+        {
+          "title": "2006–07 QMJHL season",
+          "semantic_score": 0.5989599993539598,
+          "entity_match": 1,
+          "matched_entities": [
+            "Lewiston Maineiacs"
+          ],
+          "hybrid_score": 0.6989599993539598
+        },
+        {
+          "title": "Androscoggin Bank Colisée",
+          "semantic_score": 0.6965264124374008,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.6965264124374008
+        },
+        {
+          "title": "2011–12 QMJHL season",
+          "semantic_score": 0.5417091955483571,
+          "entity_match": 1,
+          "matched_entities": [
+            "Lewiston Maineiacs"
+          ],
+          "hybrid_score": 0.641709195548357
+        },
+        {
+          "title": "Dwyer Arena",
+          "semantic_score": 0.6401286341837994,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.6401286341837994
+        },
+        {
+          "title": "Billings Bulls",
+          "semantic_score": 0.6017478950104703,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.6017478950104703
+        },
+        {
+          "title": "Case Gym",
+          "semantic_score": 0.5678925166721264,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.5678925166721264
+        },
+        {
+          "title": "Robins Center",
+          "semantic_score": 0.560493392814802,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.560493392814802
+        },
+        {
+          "title": "Loan modification in the United States",
+          "semantic_score": 0.3710569356840209,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.3710569356840209
+        }
+      ]
+    },
+    {
+      "id": "5a7bbb64554299042af8f7cc",
+      "question": "Who is older, Annie Morton or Terry Richardson?",
+      "gold_titles": [
+        "Annie Morton",
+        "Terry Richardson"
+      ],
+      "query_entities": [
+        "Annie Morton",
+        "Terry Richardson"
+      ],
+      "metrics": {
+        "bge": {
+          "recall@2": 0.5,
+          "recall@5": 1.0
+        },
+        "hybrid": {
+          "recall@2": 0.5,
+          "recall@5": 1.0
+        }
+      },
+      "semantic_ranking": [
+        "Terry Richardson",
+        "Lady Gaga x Terry Richardson",
+        "Annie Morton",
+        "Kenton Richardson",
+        "Amanda Lepore",
+        "Gumbo (PJ Morton album)",
+        "Madonna (book)",
+        "Piano Girl",
+        "Index Magazine",
+        "Snoecks"
+      ],
+      "hybrid_ranking": [
+        "Lady Gaga x Terry Richardson",
+        "Annie Morton",
+        "Terry Richardson",
+        "Amanda Lepore",
+        "Kenton Richardson",
+        "Piano Girl",
+        "Index Magazine",
+        "Snoecks",
+        "Gumbo (PJ Morton album)",
+        "Madonna (book)"
+      ],
+      "semantic_scores": {
+        "Terry Richardson": 0.5252530469806282,
+        "Lady Gaga x Terry Richardson": 0.522716188415699,
+        "Annie Morton": 0.501214263081944,
+        "Kenton Richardson": 0.47659681059351267,
+        "Amanda Lepore": 0.3834107727403679,
+        "Gumbo (PJ Morton album)": 0.38189102833862715,
+        "Madonna (book)": 0.3763008395445574,
+        "Piano Girl": 0.3350216761101867,
+        "Index Magazine": 0.30773219717688843,
+        "Snoecks": 0.2996764868976375
+      },
+      "hybrid_details": [
+        {
+          "title": "Lady Gaga x Terry Richardson",
+          "semantic_score": 0.522716188415699,
+          "entity_match": 1,
+          "matched_entities": [
+            "Terry Richardson"
+          ],
+          "hybrid_score": 0.622716188415699
+        },
+        {
+          "title": "Annie Morton",
+          "semantic_score": 0.501214263081944,
+          "entity_match": 1,
+          "matched_entities": [
+            "Annie Morton",
+            "Terry Richardson"
+          ],
+          "hybrid_score": 0.6012142630819439
+        },
+        {
+          "title": "Terry Richardson",
+          "semantic_score": 0.5252530469806282,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.5252530469806282
+        },
+        {
+          "title": "Amanda Lepore",
+          "semantic_score": 0.3834107727403679,
+          "entity_match": 1,
+          "matched_entities": [
+            "Terry Richardson"
+          ],
+          "hybrid_score": 0.4834107727403679
+        },
+        {
+          "title": "Kenton Richardson",
+          "semantic_score": 0.47659681059351267,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.47659681059351267
+        },
+        {
+          "title": "Piano Girl",
+          "semantic_score": 0.3350216761101867,
+          "entity_match": 1,
+          "matched_entities": [
+            "Terry Richardson"
+          ],
+          "hybrid_score": 0.4350216761101867
+        },
+        {
+          "title": "Index Magazine",
+          "semantic_score": 0.30773219717688843,
+          "entity_match": 1,
+          "matched_entities": [
+            "Terry Richardson"
+          ],
+          "hybrid_score": 0.40773219717688847
+        },
+        {
+          "title": "Snoecks",
+          "semantic_score": 0.2996764868976375,
+          "entity_match": 1,
+          "matched_entities": [
+            "Terry Richardson"
+          ],
+          "hybrid_score": 0.39967648689763746
+        },
+        {
+          "title": "Gumbo (PJ Morton album)",
+          "semantic_score": 0.38189102833862715,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.38189102833862715
+        },
+        {
+          "title": "Madonna (book)",
+          "semantic_score": 0.3763008395445574,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.3763008395445574
+        }
+      ]
+    },
+    {
+      "id": "5a8db19d5542994ba4e3dd00",
+      "question": "Are Local H and For Against both from the United States?",
+      "gold_titles": [
+        "For Against",
+        "Local H"
+      ],
+      "query_entities": [
+        "United States"
+      ],
+      "metrics": {
+        "bge": {
+          "recall@2": 1.0,
+          "recall@5": 1.0
+        },
+        "hybrid": {
+          "recall@2": 1.0,
+          "recall@5": 1.0
+        }
+      },
+      "semantic_ranking": [
+        "For Against",
+        "Local H",
+        "Hallelujah! I'm a Bum (album)",
+        "Mendocino County GMO Ban",
+        "Suffrajett",
+        "United States Senate election in Illinois, 1978",
+        "Amherst, Massachusetts",
+        "Ophur",
+        "William H. Cook Water Tank House",
+        "Wilford H. Fawcett House"
+      ],
+      "hybrid_ranking": [
+        "For Against",
+        "Local H",
+        "Hallelujah! I'm a Bum (album)",
+        "Mendocino County GMO Ban",
+        "Suffrajett",
+        "United States Senate election in Illinois, 1978",
+        "Amherst, Massachusetts",
+        "Ophur",
+        "William H. Cook Water Tank House",
+        "Wilford H. Fawcett House"
+      ],
+      "semantic_scores": {
+        "For Against": 0.6739205301356446,
+        "Local H": 0.6319641647311732,
+        "Hallelujah! I'm a Bum (album)": 0.5737161048065914,
+        "Mendocino County GMO Ban": 0.4971199256422345,
+        "Suffrajett": 0.472617889008454,
+        "United States Senate election in Illinois, 1978": 0.46887093388319173,
+        "Amherst, Massachusetts": 0.4495997436691473,
+        "Ophur": 0.4262805810518452,
+        "William H. Cook Water Tank House": 0.36672892449750033,
+        "Wilford H. Fawcett House": 0.35346470944549535
+      },
+      "hybrid_details": [
+        {
+          "title": "For Against",
+          "semantic_score": 0.6739205301356446,
+          "entity_match": 1,
+          "matched_entities": [
+            "United States"
+          ],
+          "hybrid_score": 0.7739205301356445
+        },
+        {
+          "title": "Local H",
+          "semantic_score": 0.6319641647311732,
+          "entity_match": 1,
+          "matched_entities": [
+            "United States"
+          ],
+          "hybrid_score": 0.7319641647311732
+        },
+        {
+          "title": "Hallelujah! I'm a Bum (album)",
+          "semantic_score": 0.5737161048065914,
+          "entity_match": 1,
+          "matched_entities": [
+            "United States"
+          ],
+          "hybrid_score": 0.6737161048065914
+        },
+        {
+          "title": "Mendocino County GMO Ban",
+          "semantic_score": 0.4971199256422345,
+          "entity_match": 1,
+          "matched_entities": [
+            "United States"
+          ],
+          "hybrid_score": 0.5971199256422345
+        },
+        {
+          "title": "Suffrajett",
+          "semantic_score": 0.472617889008454,
+          "entity_match": 1,
+          "matched_entities": [
+            "United States"
+          ],
+          "hybrid_score": 0.572617889008454
+        },
+        {
+          "title": "United States Senate election in Illinois, 1978",
+          "semantic_score": 0.46887093388319173,
+          "entity_match": 1,
+          "matched_entities": [
+            "United States"
+          ],
+          "hybrid_score": 0.5688709338831918
+        },
+        {
+          "title": "Amherst, Massachusetts",
+          "semantic_score": 0.4495997436691473,
+          "entity_match": 1,
+          "matched_entities": [
+            "United States"
+          ],
+          "hybrid_score": 0.5495997436691473
+        },
+        {
+          "title": "Ophur",
+          "semantic_score": 0.4262805810518452,
+          "entity_match": 1,
+          "matched_entities": [
+            "United States"
+          ],
+          "hybrid_score": 0.5262805810518452
+        },
+        {
+          "title": "William H. Cook Water Tank House",
+          "semantic_score": 0.36672892449750033,
+          "entity_match": 1,
+          "matched_entities": [
+            "United States"
+          ],
+          "hybrid_score": 0.46672892449750036
+        },
+        {
+          "title": "Wilford H. Fawcett House",
+          "semantic_score": 0.35346470944549535,
+          "entity_match": 1,
+          "matched_entities": [
+            "United States"
+          ],
+          "hybrid_score": 0.45346470944549533
+        }
+      ]
+    },
+    {
+      "id": "5a7166395542994082a3e814",
+      "question": "What is the name of the fight song of the university whose main campus is in Lawrence, Kansas and whose branch campuses are in the Kansas City metropolitan area?",
+      "gold_titles": [
+        "Kansas Song",
+        "University of Kansas"
+      ],
+      "query_entities": [
+        "Kansas",
+        "Kansas City metropolitan area",
+        "Lawrence, Kansas"
+      ],
+      "metrics": {
+        "bge": {
+          "recall@2": 1.0,
+          "recall@5": 1.0
+        },
+        "hybrid": {
+          "recall@2": 1.0,
+          "recall@5": 1.0
+        }
+      },
+      "semantic_ranking": [
+        "Kansas Song",
+        "University of Kansas",
+        "University of Missouri–Kansas City",
+        "Kansas City metropolitan area",
+        "History of the Kansas City metropolitan area",
+        "Downtown Kansas City",
+        "North Kansas City, Missouri",
+        "Kansas City jazz",
+        "University of the Incarnate Word",
+        "Kansas City Scout"
+      ],
+      "hybrid_ranking": [
+        "University of Kansas",
+        "Kansas Song",
+        "Kansas City metropolitan area",
+        "History of the Kansas City metropolitan area",
+        "University of Missouri–Kansas City",
+        "Kansas City jazz",
+        "Kansas City Scout",
+        "Downtown Kansas City",
+        "North Kansas City, Missouri",
+        "University of the Incarnate Word"
+      ],
+      "semantic_scores": {
+        "Kansas Song": 0.7420951539000458,
+        "University of Kansas": 0.6825273698154514,
+        "University of Missouri–Kansas City": 0.6490917948034638,
+        "Kansas City metropolitan area": 0.5935023623390822,
+        "History of the Kansas City metropolitan area": 0.5818139145522279,
+        "Downtown Kansas City": 0.5344655705465304,
+        "North Kansas City, Missouri": 0.5196809792380117,
+        "Kansas City jazz": 0.5085424430455981,
+        "University of the Incarnate Word": 0.48378092980347204,
+        "Kansas City Scout": 0.4734183735510964
+      },
+      "hybrid_details": [
+        {
+          "title": "University of Kansas",
+          "semantic_score": 0.6825273698154514,
+          "entity_match": 1,
+          "matched_entities": [
+            "Kansas",
+            "Lawrence, Kansas"
+          ],
+          "hybrid_score": 0.7825273698154513
+        },
+        {
+          "title": "Kansas Song",
+          "semantic_score": 0.7420951539000458,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.7420951539000458
+        },
+        {
+          "title": "Kansas City metropolitan area",
+          "semantic_score": 0.5935023623390822,
+          "entity_match": 1,
+          "matched_entities": [
+            "Kansas"
+          ],
+          "hybrid_score": 0.6935023623390821
+        },
+        {
+          "title": "History of the Kansas City metropolitan area",
+          "semantic_score": 0.5818139145522279,
+          "entity_match": 1,
+          "matched_entities": [
+            "Kansas"
+          ],
+          "hybrid_score": 0.6818139145522278
+        },
+        {
+          "title": "University of Missouri–Kansas City",
+          "semantic_score": 0.6490917948034638,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.6490917948034638
+        },
+        {
+          "title": "Kansas City jazz",
+          "semantic_score": 0.5085424430455981,
+          "entity_match": 1,
+          "matched_entities": [
+            "Kansas"
+          ],
+          "hybrid_score": 0.6085424430455981
+        },
+        {
+          "title": "Kansas City Scout",
+          "semantic_score": 0.4734183735510964,
+          "entity_match": 1,
+          "matched_entities": [
+            "Kansas"
+          ],
+          "hybrid_score": 0.5734183735510964
+        },
+        {
+          "title": "Downtown Kansas City",
+          "semantic_score": 0.5344655705465304,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.5344655705465304
+        },
+        {
+          "title": "North Kansas City, Missouri",
+          "semantic_score": 0.5196809792380117,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.5196809792380117
+        },
+        {
+          "title": "University of the Incarnate Word",
+          "semantic_score": 0.48378092980347204,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.48378092980347204
+        }
+      ]
+    },
+    {
+      "id": "5a877e5d5542993e715abf7d",
+      "question": "What screenwriter with credits for \"Evolution\" co-wrote a film starring Nicolas Cage and Téa Leoni?",
+      "gold_titles": [
+        "David Weissman",
+        "The Family Man"
+      ],
+      "query_entities": [
+        "Evolution (2001 film)",
+        "Nicolas Cage",
+        "Téa Leoni"
+      ],
+      "metrics": {
+        "bge": {
+          "recall@2": 1.0,
+          "recall@5": 1.0
+        },
+        "hybrid": {
+          "recall@2": 1.0,
+          "recall@5": 1.0
+        }
+      },
+      "semantic_ranking": [
+        "The Family Man",
+        "David Weissman",
+        "City of Angels (film)",
+        "Gone in 60 Seconds (2000 film)",
+        "Drive Angry",
+        "Deadfall (1993 film)",
+        "Season of the Witch (2011 film)",
+        "Time to Kill (1989 film)",
+        "It Could Happen to You (1994 film)",
+        "Ungod"
+      ],
+      "hybrid_ranking": [
+        "The Family Man",
+        "David Weissman",
+        "City of Angels (film)",
+        "Gone in 60 Seconds (2000 film)",
+        "Drive Angry",
+        "Deadfall (1993 film)",
+        "Season of the Witch (2011 film)",
+        "Time to Kill (1989 film)",
+        "It Could Happen to You (1994 film)",
+        "Ungod"
+      ],
+      "semantic_scores": {
+        "The Family Man": 0.5645807062484053,
+        "David Weissman": 0.5457051291696584,
+        "City of Angels (film)": 0.5437873413996412,
+        "Gone in 60 Seconds (2000 film)": 0.5329912122792316,
+        "Drive Angry": 0.5185312193567915,
+        "Deadfall (1993 film)": 0.5134501522419103,
+        "Season of the Witch (2011 film)": 0.5072464808593022,
+        "Time to Kill (1989 film)": 0.5063938908989781,
+        "It Could Happen to You (1994 film)": 0.4962169983602573,
+        "Ungod": 0.3993131778888172
+      },
+      "hybrid_details": [
+        {
+          "title": "The Family Man",
+          "semantic_score": 0.5645807062484053,
+          "entity_match": 1,
+          "matched_entities": [
+            "Nicolas Cage",
+            "Téa Leoni"
+          ],
+          "hybrid_score": 0.6645807062484053
+        },
+        {
+          "title": "David Weissman",
+          "semantic_score": 0.5457051291696584,
+          "entity_match": 1,
+          "matched_entities": [
+            "Evolution (2001 film)"
+          ],
+          "hybrid_score": 0.6457051291696584
+        },
+        {
+          "title": "City of Angels (film)",
+          "semantic_score": 0.5437873413996412,
+          "entity_match": 1,
+          "matched_entities": [
+            "Nicolas Cage"
+          ],
+          "hybrid_score": 0.6437873413996412
+        },
+        {
+          "title": "Gone in 60 Seconds (2000 film)",
+          "semantic_score": 0.5329912122792316,
+          "entity_match": 1,
+          "matched_entities": [
+            "Nicolas Cage"
+          ],
+          "hybrid_score": 0.6329912122792316
+        },
+        {
+          "title": "Drive Angry",
+          "semantic_score": 0.5185312193567915,
+          "entity_match": 1,
+          "matched_entities": [
+            "Nicolas Cage"
+          ],
+          "hybrid_score": 0.6185312193567915
+        },
+        {
+          "title": "Deadfall (1993 film)",
+          "semantic_score": 0.5134501522419103,
+          "entity_match": 1,
+          "matched_entities": [
+            "Nicolas Cage"
+          ],
+          "hybrid_score": 0.6134501522419102
+        },
+        {
+          "title": "Season of the Witch (2011 film)",
+          "semantic_score": 0.5072464808593022,
+          "entity_match": 1,
+          "matched_entities": [
+            "Nicolas Cage"
+          ],
+          "hybrid_score": 0.6072464808593022
+        },
+        {
+          "title": "Time to Kill (1989 film)",
+          "semantic_score": 0.5063938908989781,
+          "entity_match": 1,
+          "matched_entities": [
+            "Nicolas Cage"
+          ],
+          "hybrid_score": 0.6063938908989781
+        },
+        {
+          "title": "It Could Happen to You (1994 film)",
+          "semantic_score": 0.4962169983602573,
+          "entity_match": 1,
+          "matched_entities": [
+            "Nicolas Cage"
+          ],
+          "hybrid_score": 0.5962169983602573
+        },
+        {
+          "title": "Ungod",
+          "semantic_score": 0.3993131778888172,
+          "entity_match": 1,
+          "matched_entities": [
+            "Téa Leoni"
+          ],
+          "hybrid_score": 0.49931317788881724
+        }
+      ]
+    },
+    {
+      "id": "5ab3b0bf5542992ade7c6e39",
+      "question": "What year did Guns N Roses perform a promo for a movie starring Arnold Schwarzenegger as a former New York Police detective?",
+      "gold_titles": [
+        "End of Days (film)",
+        "Oh My God (Guns N' Roses song)"
+      ],
+      "query_entities": [
+        "Arnold Schwarzenegger",
+        "Guns N' Roses",
+        "New York City Police Department"
+      ],
+      "metrics": {
+        "bge": {
+          "recall@2": 0.0,
+          "recall@5": 0.5
+        },
+        "hybrid": {
+          "recall@2": 0.0,
+          "recall@5": 0.5
+        }
+      },
+      "semantic_ranking": [
+        "Guns N' Roses discography",
+        "Arnold Schwarzenegger filmography",
+        "Last Action Hero",
+        "Steven Adler",
+        "End of Days (film)",
+        "Oh My God (Guns N' Roses song)",
+        "True Lies",
+        "Get Christie Love!",
+        "Hammerjack's",
+        "Faction Punk"
+      ],
+      "hybrid_ranking": [
+        "Guns N' Roses discography",
+        "Arnold Schwarzenegger filmography",
+        "Last Action Hero",
+        "Steven Adler",
+        "End of Days (film)",
+        "Oh My God (Guns N' Roses song)",
+        "True Lies",
+        "Get Christie Love!",
+        "Hammerjack's",
+        "Faction Punk"
+      ],
+      "semantic_scores": {
+        "Guns N' Roses discography": 0.6260298684363682,
+        "Arnold Schwarzenegger filmography": 0.5980978204845573,
+        "Last Action Hero": 0.5968924370116468,
+        "Steven Adler": 0.5933240340313297,
+        "End of Days (film)": 0.5840403841450121,
+        "Oh My God (Guns N' Roses song)": 0.5764543346626773,
+        "True Lies": 0.5723734802751578,
+        "Get Christie Love!": 0.49560628649142596,
+        "Hammerjack's": 0.4853650065305282,
+        "Faction Punk": 0.44184767092280197
+      },
+      "hybrid_details": [
+        {
+          "title": "Guns N' Roses discography",
+          "semantic_score": 0.6260298684363682,
+          "entity_match": 1,
+          "matched_entities": [
+            "Guns N' Roses"
+          ],
+          "hybrid_score": 0.7260298684363682
+        },
+        {
+          "title": "Arnold Schwarzenegger filmography",
+          "semantic_score": 0.5980978204845573,
+          "entity_match": 1,
+          "matched_entities": [
+            "Arnold Schwarzenegger",
+            "Guns N' Roses"
+          ],
+          "hybrid_score": 0.6980978204845573
+        },
+        {
+          "title": "Last Action Hero",
+          "semantic_score": 0.5968924370116468,
+          "entity_match": 1,
+          "matched_entities": [
+            "Arnold Schwarzenegger"
+          ],
+          "hybrid_score": 0.6968924370116468
+        },
+        {
+          "title": "Steven Adler",
+          "semantic_score": 0.5933240340313297,
+          "entity_match": 1,
+          "matched_entities": [
+            "Guns N' Roses"
+          ],
+          "hybrid_score": 0.6933240340313297
+        },
+        {
+          "title": "End of Days (film)",
+          "semantic_score": 0.5840403841450121,
+          "entity_match": 1,
+          "matched_entities": [
+            "Arnold Schwarzenegger"
+          ],
+          "hybrid_score": 0.6840403841450121
+        },
+        {
+          "title": "Oh My God (Guns N' Roses song)",
+          "semantic_score": 0.5764543346626773,
+          "entity_match": 1,
+          "matched_entities": [
+            "Guns N' Roses"
+          ],
+          "hybrid_score": 0.6764543346626772
+        },
+        {
+          "title": "True Lies",
+          "semantic_score": 0.5723734802751578,
+          "entity_match": 1,
+          "matched_entities": [
+            "Arnold Schwarzenegger"
+          ],
+          "hybrid_score": 0.6723734802751578
+        },
+        {
+          "title": "Get Christie Love!",
+          "semantic_score": 0.49560628649142596,
+          "entity_match": 1,
+          "matched_entities": [
+            "New York City Police Department"
+          ],
+          "hybrid_score": 0.595606286491426
+        },
+        {
+          "title": "Hammerjack's",
+          "semantic_score": 0.4853650065305282,
+          "entity_match": 1,
+          "matched_entities": [
+            "Guns N' Roses"
+          ],
+          "hybrid_score": 0.5853650065305283
+        },
+        {
+          "title": "Faction Punk",
+          "semantic_score": 0.44184767092280197,
+          "entity_match": 1,
+          "matched_entities": [
+            "Guns N' Roses"
+          ],
+          "hybrid_score": 0.541847670922802
+        }
+      ]
+    },
+    {
+      "id": "5ab56e32554299637185c594",
+      "question": "Are Random House Tower and 888 7th Avenue both used for real estate?",
+      "gold_titles": [
+        "888 7th Avenue",
+        "Random House Tower"
+      ],
+      "query_entities": [],
+      "metrics": {
+        "bge": {
+          "recall@2": 1.0,
+          "recall@5": 1.0
+        },
+        "hybrid": {
+          "recall@2": 1.0,
+          "recall@5": 1.0
+        }
+      },
+      "semantic_ranking": [
+        "Random House Tower",
+        "888 7th Avenue",
+        "Pershing Square Capital Management",
+        "Real estate technology",
+        "Villard (imprint)",
+        "Loan modification in the United States",
+        "Real estate benchmarking",
+        "Hounsfield Heights/Briar Hill, Calgary",
+        "Carl B. Stokes United States Courthouse",
+        "South Phoenix"
+      ],
+      "hybrid_ranking": [
+        "Random House Tower",
+        "888 7th Avenue",
+        "Pershing Square Capital Management",
+        "Real estate technology",
+        "Villard (imprint)",
+        "Loan modification in the United States",
+        "Real estate benchmarking",
+        "Hounsfield Heights/Briar Hill, Calgary",
+        "Carl B. Stokes United States Courthouse",
+        "South Phoenix"
+      ],
+      "semantic_scores": {
+        "Random House Tower": 0.7003227389715433,
+        "888 7th Avenue": 0.6821771349313227,
+        "Pershing Square Capital Management": 0.5407244383254383,
+        "Real estate technology": 0.5335016737903747,
+        "Villard (imprint)": 0.5098109109096987,
+        "Loan modification in the United States": 0.45925890966159794,
+        "Real estate benchmarking": 0.4543527172482147,
+        "Hounsfield Heights/Briar Hill, Calgary": 0.42085809274783925,
+        "Carl B. Stokes United States Courthouse": 0.41767377621700397,
+        "South Phoenix": 0.3502188296048832
+      },
+      "hybrid_details": [
+        {
+          "title": "Random House Tower",
+          "semantic_score": 0.7003227389715433,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.7003227389715433
+        },
+        {
+          "title": "888 7th Avenue",
+          "semantic_score": 0.6821771349313227,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.6821771349313227
+        },
+        {
+          "title": "Pershing Square Capital Management",
+          "semantic_score": 0.5407244383254383,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.5407244383254383
+        },
+        {
+          "title": "Real estate technology",
+          "semantic_score": 0.5335016737903747,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.5335016737903747
+        },
+        {
+          "title": "Villard (imprint)",
+          "semantic_score": 0.5098109109096987,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.5098109109096987
+        },
+        {
+          "title": "Loan modification in the United States",
+          "semantic_score": 0.45925890966159794,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.45925890966159794
+        },
+        {
+          "title": "Real estate benchmarking",
+          "semantic_score": 0.4543527172482147,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.4543527172482147
+        },
+        {
+          "title": "Hounsfield Heights/Briar Hill, Calgary",
+          "semantic_score": 0.42085809274783925,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.42085809274783925
+        },
+        {
+          "title": "Carl B. Stokes United States Courthouse",
+          "semantic_score": 0.41767377621700397,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.41767377621700397
+        },
+        {
+          "title": "South Phoenix",
+          "semantic_score": 0.3502188296048832,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.3502188296048832
+        }
+      ]
+    },
+    {
+      "id": "5ab6d09255429954757d337d",
+      "question": "The football manager who recruited David Beckham managed Manchester United during what timeframe?",
+      "gold_titles": [
+        "1995–96 Manchester United F.C. season",
+        "Alex Ferguson"
+      ],
+      "query_entities": [
+        "David Beckham",
+        "Manchester United F.C."
+      ],
+      "metrics": {
+        "bge": {
+          "recall@2": 0.5,
+          "recall@5": 1.0
+        },
+        "hybrid": {
+          "recall@2": 0.5,
+          "recall@5": 1.0
+        }
+      },
+      "semantic_ranking": [
+        "Alex Ferguson",
+        "Matt Busby",
+        "Ernest Mangnall",
+        "1995–96 Manchester United F.C. season",
+        "1996 FA Charity Shield",
+        "The Class of '92",
+        "David Beckham's Soccer USA",
+        "David Beckham Academy",
+        "Sir Matt Busby Sports Complex",
+        "Joshua Parlby"
+      ],
+      "hybrid_ranking": [
+        "Alex Ferguson",
+        "Matt Busby",
+        "Ernest Mangnall",
+        "1995–96 Manchester United F.C. season",
+        "1996 FA Charity Shield",
+        "The Class of '92",
+        "David Beckham's Soccer USA",
+        "David Beckham Academy",
+        "Sir Matt Busby Sports Complex",
+        "Joshua Parlby"
+      ],
+      "semantic_scores": {
+        "Alex Ferguson": 0.7096980936944928,
+        "Matt Busby": 0.701920334319505,
+        "Ernest Mangnall": 0.6642313768529636,
+        "1995–96 Manchester United F.C. season": 0.6596814308470492,
+        "1996 FA Charity Shield": 0.6302250960695817,
+        "The Class of '92": 0.6239213083769416,
+        "David Beckham's Soccer USA": 0.621349610961688,
+        "David Beckham Academy": 0.6198401036363392,
+        "Sir Matt Busby Sports Complex": 0.6195954939911159,
+        "Joshua Parlby": 0.6189323891882054
+      },
+      "hybrid_details": [
+        {
+          "title": "Alex Ferguson",
+          "semantic_score": 0.7096980936944928,
+          "entity_match": 1,
+          "matched_entities": [
+            "Manchester United F.C."
+          ],
+          "hybrid_score": 0.8096980936944927
+        },
+        {
+          "title": "Matt Busby",
+          "semantic_score": 0.701920334319505,
+          "entity_match": 1,
+          "matched_entities": [
+            "Manchester United F.C."
+          ],
+          "hybrid_score": 0.8019203343195049
+        },
+        {
+          "title": "Ernest Mangnall",
+          "semantic_score": 0.6642313768529636,
+          "entity_match": 1,
+          "matched_entities": [
+            "Manchester United F.C."
+          ],
+          "hybrid_score": 0.7642313768529636
+        },
+        {
+          "title": "1995–96 Manchester United F.C. season",
+          "semantic_score": 0.6596814308470492,
+          "entity_match": 1,
+          "matched_entities": [
+            "David Beckham",
+            "Manchester United F.C."
+          ],
+          "hybrid_score": 0.7596814308470492
+        },
+        {
+          "title": "1996 FA Charity Shield",
+          "semantic_score": 0.6302250960695817,
+          "entity_match": 1,
+          "matched_entities": [
+            "David Beckham",
+            "Manchester United F.C."
+          ],
+          "hybrid_score": 0.7302250960695816
+        },
+        {
+          "title": "The Class of '92",
+          "semantic_score": 0.6239213083769416,
+          "entity_match": 1,
+          "matched_entities": [
+            "David Beckham",
+            "Manchester United F.C."
+          ],
+          "hybrid_score": 0.7239213083769416
+        },
+        {
+          "title": "David Beckham's Soccer USA",
+          "semantic_score": 0.621349610961688,
+          "entity_match": 1,
+          "matched_entities": [
+            "David Beckham"
+          ],
+          "hybrid_score": 0.7213496109616879
+        },
+        {
+          "title": "David Beckham Academy",
+          "semantic_score": 0.6198401036363392,
+          "entity_match": 1,
+          "matched_entities": [
+            "David Beckham"
+          ],
+          "hybrid_score": 0.7198401036363392
+        },
+        {
+          "title": "Sir Matt Busby Sports Complex",
+          "semantic_score": 0.6195954939911159,
+          "entity_match": 1,
+          "matched_entities": [
+            "Manchester United F.C."
+          ],
+          "hybrid_score": 0.7195954939911159
+        },
+        {
+          "title": "Joshua Parlby",
+          "semantic_score": 0.6189323891882054,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.6189323891882054
+        }
+      ]
+    },
+    {
+      "id": "5a75e05c55429976ec32bc5f",
+      "question": "Brown State Fishing Lake is in a country that has a population of how many inhabitants ?",
+      "gold_titles": [
+        "Brown County, Kansas",
+        "Brown State Fishing Lake"
+      ],
+      "query_entities": [
+        "Brown State Fishing Lake"
+      ],
+      "metrics": {
+        "bge": {
+          "recall@2": 1.0,
+          "recall@5": 1.0
+        },
+        "hybrid": {
+          "recall@2": 1.0,
+          "recall@5": 1.0
+        }
+      },
+      "semantic_ranking": [
+        "Brown State Fishing Lake",
+        "Brown County, Kansas",
+        "Shawnee State Fishing Lake",
+        "Fishing Lake",
+        "Osage State Fishing Lake",
+        "Neosho State Fishing Lake",
+        "Higgins Lake",
+        "Higgins Lake, Michigan",
+        "Commanda Lake",
+        "Narrow Hills Provincial Park"
+      ],
+      "hybrid_ranking": [
+        "Brown State Fishing Lake",
+        "Brown County, Kansas",
+        "Shawnee State Fishing Lake",
+        "Fishing Lake",
+        "Osage State Fishing Lake",
+        "Neosho State Fishing Lake",
+        "Higgins Lake",
+        "Higgins Lake, Michigan",
+        "Commanda Lake",
+        "Narrow Hills Provincial Park"
+      ],
+      "semantic_scores": {
+        "Brown State Fishing Lake": 0.7508363023553224,
+        "Brown County, Kansas": 0.6171850829862414,
+        "Shawnee State Fishing Lake": 0.6099742121773347,
+        "Fishing Lake": 0.6069117164462952,
+        "Osage State Fishing Lake": 0.6013812917158273,
+        "Neosho State Fishing Lake": 0.5913771659441552,
+        "Higgins Lake": 0.5358729315948101,
+        "Higgins Lake, Michigan": 0.5223781327793138,
+        "Commanda Lake": 0.5145661163949657,
+        "Narrow Hills Provincial Park": 0.4678508736962838
+      },
+      "hybrid_details": [
+        {
+          "title": "Brown State Fishing Lake",
+          "semantic_score": 0.7508363023553224,
+          "entity_match": 1,
+          "matched_entities": [
+            "Brown State Fishing Lake"
+          ],
+          "hybrid_score": 0.8508363023553224
+        },
+        {
+          "title": "Brown County, Kansas",
+          "semantic_score": 0.6171850829862414,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.6171850829862414
+        },
+        {
+          "title": "Shawnee State Fishing Lake",
+          "semantic_score": 0.6099742121773347,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.6099742121773347
+        },
+        {
+          "title": "Fishing Lake",
+          "semantic_score": 0.6069117164462952,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.6069117164462952
+        },
+        {
+          "title": "Osage State Fishing Lake",
+          "semantic_score": 0.6013812917158273,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.6013812917158273
+        },
+        {
+          "title": "Neosho State Fishing Lake",
+          "semantic_score": 0.5913771659441552,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.5913771659441552
+        },
+        {
+          "title": "Higgins Lake",
+          "semantic_score": 0.5358729315948101,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.5358729315948101
+        },
+        {
+          "title": "Higgins Lake, Michigan",
+          "semantic_score": 0.5223781327793138,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.5223781327793138
+        },
+        {
+          "title": "Commanda Lake",
+          "semantic_score": 0.5145661163949657,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.5145661163949657
+        },
+        {
+          "title": "Narrow Hills Provincial Park",
+          "semantic_score": 0.4678508736962838,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.4678508736962838
+        }
+      ]
+    },
+    {
+      "id": "5ab3e45655429976abd1bcd4",
+      "question": "The Vermont Catamounts men's soccer team currently competes in a conference that was formerly known as what from 1988 to 1996?",
+      "gold_titles": [
+        "America East Conference",
+        "Vermont Catamounts men's soccer"
+      ],
+      "query_entities": [
+        "Vermont Catamounts"
+      ],
+      "metrics": {
+        "bge": {
+          "recall@2": 0.5,
+          "recall@5": 1.0
+        },
+        "hybrid": {
+          "recall@2": 0.5,
+          "recall@5": 0.5
+        }
+      },
+      "semantic_ranking": [
+        "Vermont Catamounts men's soccer",
+        "Vermont Catamounts men's ice hockey",
+        "America East Conference",
+        "Vermont Catamounts men's basketball",
+        "2015–16 Vermont Catamounts men's basketball team",
+        "2012–13 Vermont Catamounts men's basketball team",
+        "2016–17 Vermont Catamounts men's basketball team",
+        "2011–12 Vermont Catamounts men's basketball team",
+        "2013–14 Vermont Catamounts men's basketball team",
+        "2010–11 Vermont Catamounts men's basketball team"
+      ],
+      "hybrid_ranking": [
+        "Vermont Catamounts men's soccer",
+        "Vermont Catamounts men's ice hockey",
+        "Vermont Catamounts men's basketball",
+        "2015–16 Vermont Catamounts men's basketball team",
+        "2012–13 Vermont Catamounts men's basketball team",
+        "2016–17 Vermont Catamounts men's basketball team",
+        "2011–12 Vermont Catamounts men's basketball team",
+        "2013–14 Vermont Catamounts men's basketball team",
+        "2010–11 Vermont Catamounts men's basketball team",
+        "America East Conference"
+      ],
+      "semantic_scores": {
+        "Vermont Catamounts men's soccer": 0.763323847753053,
+        "Vermont Catamounts men's ice hockey": 0.7179665484379092,
+        "America East Conference": 0.710585047227376,
+        "Vermont Catamounts men's basketball": 0.7065422915196256,
+        "2015–16 Vermont Catamounts men's basketball team": 0.6923706994231184,
+        "2012–13 Vermont Catamounts men's basketball team": 0.6883502535027467,
+        "2016–17 Vermont Catamounts men's basketball team": 0.6876946232962395,
+        "2011–12 Vermont Catamounts men's basketball team": 0.6752757779321622,
+        "2013–14 Vermont Catamounts men's basketball team": 0.6741540513285883,
+        "2010–11 Vermont Catamounts men's basketball team": 0.6387995001763205
+      },
+      "hybrid_details": [
+        {
+          "title": "Vermont Catamounts men's soccer",
+          "semantic_score": 0.763323847753053,
+          "entity_match": 1,
+          "matched_entities": [
+            "Vermont Catamounts"
+          ],
+          "hybrid_score": 0.8633238477530529
+        },
+        {
+          "title": "Vermont Catamounts men's ice hockey",
+          "semantic_score": 0.7179665484379092,
+          "entity_match": 1,
+          "matched_entities": [
+            "Vermont Catamounts"
+          ],
+          "hybrid_score": 0.8179665484379092
+        },
+        {
+          "title": "Vermont Catamounts men's basketball",
+          "semantic_score": 0.7065422915196256,
+          "entity_match": 1,
+          "matched_entities": [
+            "Vermont Catamounts"
+          ],
+          "hybrid_score": 0.8065422915196255
+        },
+        {
+          "title": "2015–16 Vermont Catamounts men's basketball team",
+          "semantic_score": 0.6923706994231184,
+          "entity_match": 1,
+          "matched_entities": [
+            "Vermont Catamounts"
+          ],
+          "hybrid_score": 0.7923706994231183
+        },
+        {
+          "title": "2012–13 Vermont Catamounts men's basketball team",
+          "semantic_score": 0.6883502535027467,
+          "entity_match": 1,
+          "matched_entities": [
+            "Vermont Catamounts"
+          ],
+          "hybrid_score": 0.7883502535027467
+        },
+        {
+          "title": "2016–17 Vermont Catamounts men's basketball team",
+          "semantic_score": 0.6876946232962395,
+          "entity_match": 1,
+          "matched_entities": [
+            "Vermont Catamounts"
+          ],
+          "hybrid_score": 0.7876946232962395
+        },
+        {
+          "title": "2011–12 Vermont Catamounts men's basketball team",
+          "semantic_score": 0.6752757779321622,
+          "entity_match": 1,
+          "matched_entities": [
+            "Vermont Catamounts"
+          ],
+          "hybrid_score": 0.7752757779321622
+        },
+        {
+          "title": "2013–14 Vermont Catamounts men's basketball team",
+          "semantic_score": 0.6741540513285883,
+          "entity_match": 1,
+          "matched_entities": [
+            "Vermont Catamounts"
+          ],
+          "hybrid_score": 0.7741540513285883
+        },
+        {
+          "title": "2010–11 Vermont Catamounts men's basketball team",
+          "semantic_score": 0.6387995001763205,
+          "entity_match": 1,
+          "matched_entities": [
+            "Vermont Catamounts"
+          ],
+          "hybrid_score": 0.7387995001763205
+        },
+        {
+          "title": "America East Conference",
+          "semantic_score": 0.710585047227376,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.710585047227376
+        }
+      ]
+    },
+    {
+      "id": "5ab29c24554299449642c932",
+      "question": "Are Giuseppe Verdi and Ambroise Thomas both Opera composers ?",
+      "gold_titles": [
+        "Ambroise Thomas",
+        "Giuseppe Verdi"
+      ],
+      "query_entities": [
+        "Ambroise Thomas",
+        "Giuseppe Verdi"
+      ],
+      "metrics": {
+        "bge": {
+          "recall@2": 1.0,
+          "recall@5": 1.0
+        },
+        "hybrid": {
+          "recall@2": 0.0,
+          "recall@5": 1.0
+        }
+      },
+      "semantic_ranking": [
+        "Ambroise Thomas",
+        "Giuseppe Verdi",
+        "Giuseppe Verdi (film)",
+        "Teatro Giuseppe Verdi",
+        "Ferdinando Provesi",
+        "Verdi, the King of Melody",
+        "Armand Castelmary",
+        "List of major opera composers",
+        "Bernhard Bötel",
+        "Parma Airport"
+      ],
+      "hybrid_ranking": [
+        "Giuseppe Verdi (film)",
+        "Teatro Giuseppe Verdi",
+        "Ambroise Thomas",
+        "Giuseppe Verdi",
+        "Ferdinando Provesi",
+        "Verdi, the King of Melody",
+        "Armand Castelmary",
+        "Bernhard Bötel",
+        "List of major opera composers",
+        "Parma Airport"
+      ],
+      "semantic_scores": {
+        "Ambroise Thomas": 0.6912612187523879,
+        "Giuseppe Verdi": 0.6303121873081194,
+        "Giuseppe Verdi (film)": 0.6016417402097881,
+        "Teatro Giuseppe Verdi": 0.5912894004972081,
+        "Ferdinando Provesi": 0.5100435183546531,
+        "Verdi, the King of Melody": 0.5082365458661813,
+        "Armand Castelmary": 0.5077398250732732,
+        "List of major opera composers": 0.4777937527832068,
+        "Bernhard Bötel": 0.4734460192408021,
+        "Parma Airport": 0.3546315432062429
+      },
+      "hybrid_details": [
+        {
+          "title": "Giuseppe Verdi (film)",
+          "semantic_score": 0.6016417402097881,
+          "entity_match": 1,
+          "matched_entities": [
+            "Giuseppe Verdi"
+          ],
+          "hybrid_score": 0.7016417402097881
+        },
+        {
+          "title": "Teatro Giuseppe Verdi",
+          "semantic_score": 0.5912894004972081,
+          "entity_match": 1,
+          "matched_entities": [
+            "Giuseppe Verdi"
+          ],
+          "hybrid_score": 0.6912894004972081
+        },
+        {
+          "title": "Ambroise Thomas",
+          "semantic_score": 0.6912612187523879,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.6912612187523879
+        },
+        {
+          "title": "Giuseppe Verdi",
+          "semantic_score": 0.6303121873081194,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.6303121873081194
+        },
+        {
+          "title": "Ferdinando Provesi",
+          "semantic_score": 0.5100435183546531,
+          "entity_match": 1,
+          "matched_entities": [
+            "Giuseppe Verdi"
+          ],
+          "hybrid_score": 0.6100435183546531
+        },
+        {
+          "title": "Verdi, the King of Melody",
+          "semantic_score": 0.5082365458661813,
+          "entity_match": 1,
+          "matched_entities": [
+            "Giuseppe Verdi"
+          ],
+          "hybrid_score": 0.6082365458661813
+        },
+        {
+          "title": "Armand Castelmary",
+          "semantic_score": 0.5077398250732732,
+          "entity_match": 1,
+          "matched_entities": [
+            "Ambroise Thomas",
+            "Giuseppe Verdi"
+          ],
+          "hybrid_score": 0.6077398250732732
+        },
+        {
+          "title": "Bernhard Bötel",
+          "semantic_score": 0.4734460192408021,
+          "entity_match": 1,
+          "matched_entities": [
+            "Ambroise Thomas",
+            "Giuseppe Verdi"
+          ],
+          "hybrid_score": 0.5734460192408021
+        },
+        {
+          "title": "List of major opera composers",
+          "semantic_score": 0.4777937527832068,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.4777937527832068
+        },
+        {
+          "title": "Parma Airport",
+          "semantic_score": 0.3546315432062429,
+          "entity_match": 1,
+          "matched_entities": [
+            "Giuseppe Verdi"
+          ],
+          "hybrid_score": 0.4546315432062429
+        }
+      ]
+    },
+    {
+      "id": "5ae0d4c9554299603e418468",
+      "question": "Roger O. Egeberg was Assistant Secretary for Health and Scientific Affairs during the administration of a president that served during what years?",
+      "gold_titles": [
+        "Richard Nixon",
+        "Roger O. Egeberg"
+      ],
+      "query_entities": [
+        "Roger O. Egeberg"
+      ],
+      "metrics": {
+        "bge": {
+          "recall@2": 0.5,
+          "recall@5": 1.0
+        },
+        "hybrid": {
+          "recall@2": 0.5,
+          "recall@5": 1.0
+        }
+      },
+      "semantic_ranking": [
+        "Roger O. Egeberg",
+        "Edward D. Martin",
+        "Steven K. Galson",
+        "Richard Nixon",
+        "Douglas J. Bennet",
+        "Robert R. Hood",
+        "Robert Hormats",
+        "Bradford P. Campbell",
+        "Office of Population Affairs",
+        "United States Assistant Secretary of State"
+      ],
+      "hybrid_ranking": [
+        "Roger O. Egeberg",
+        "Edward D. Martin",
+        "Steven K. Galson",
+        "Richard Nixon",
+        "Douglas J. Bennet",
+        "Robert R. Hood",
+        "Robert Hormats",
+        "Bradford P. Campbell",
+        "Office of Population Affairs",
+        "United States Assistant Secretary of State"
+      ],
+      "semantic_scores": {
+        "Roger O. Egeberg": 0.7664957796515582,
+        "Edward D. Martin": 0.6184642406747383,
+        "Steven K. Galson": 0.6167905064574186,
+        "Richard Nixon": 0.6114431824680964,
+        "Douglas J. Bennet": 0.5784152119574589,
+        "Robert R. Hood": 0.5779545765410616,
+        "Robert Hormats": 0.577882100667732,
+        "Bradford P. Campbell": 0.5750043317116528,
+        "Office of Population Affairs": 0.5707852548800627,
+        "United States Assistant Secretary of State": 0.4973103995675816
+      },
+      "hybrid_details": [
+        {
+          "title": "Roger O. Egeberg",
+          "semantic_score": 0.7664957796515582,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.7664957796515582
+        },
+        {
+          "title": "Edward D. Martin",
+          "semantic_score": 0.6184642406747383,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.6184642406747383
+        },
+        {
+          "title": "Steven K. Galson",
+          "semantic_score": 0.6167905064574186,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.6167905064574186
+        },
+        {
+          "title": "Richard Nixon",
+          "semantic_score": 0.6114431824680964,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.6114431824680964
+        },
+        {
+          "title": "Douglas J. Bennet",
+          "semantic_score": 0.5784152119574589,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.5784152119574589
+        },
+        {
+          "title": "Robert R. Hood",
+          "semantic_score": 0.5779545765410616,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.5779545765410616
+        },
+        {
+          "title": "Robert Hormats",
+          "semantic_score": 0.577882100667732,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.577882100667732
+        },
+        {
+          "title": "Bradford P. Campbell",
+          "semantic_score": 0.5750043317116528,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.5750043317116528
+        },
+        {
+          "title": "Office of Population Affairs",
+          "semantic_score": 0.5707852548800627,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.5707852548800627
+        },
+        {
+          "title": "United States Assistant Secretary of State",
+          "semantic_score": 0.4973103995675816,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.4973103995675816
+        }
+      ]
+    },
+    {
+      "id": "5a8133725542995ce29dcbdb",
+      "question": "Which writer was from England, Henry Roth or Robert Erskine Childers?",
+      "gold_titles": [
+        "Henry Roth",
+        "Robert Erskine Childers"
+      ],
+      "query_entities": [
+        "England",
+        "Erskine Hamilton Childers",
+        "Henry Roth"
+      ],
+      "metrics": {
+        "bge": {
+          "recall@2": 1.0,
+          "recall@5": 1.0
+        },
+        "hybrid": {
+          "recall@2": 1.0,
+          "recall@5": 1.0
+        }
+      },
+      "semantic_ranking": [
+        "Henry Roth",
+        "Robert Erskine Childers",
+        "Erskine Barton Childers",
+        "Robert Caesar Childers",
+        "Molly Childers",
+        "R509 road (Ireland)",
+        "Robert Barton",
+        "Gretchen Osgood Warren",
+        "Irish Bulletin",
+        "Asgard (yacht)"
+      ],
+      "hybrid_ranking": [
+        "Henry Roth",
+        "Robert Erskine Childers",
+        "Erskine Barton Childers",
+        "Robert Caesar Childers",
+        "Molly Childers",
+        "Gretchen Osgood Warren",
+        "R509 road (Ireland)",
+        "Robert Barton",
+        "Irish Bulletin",
+        "Asgard (yacht)"
+      ],
+      "semantic_scores": {
+        "Henry Roth": 0.6252180374789386,
+        "Robert Erskine Childers": 0.586877375176693,
+        "Erskine Barton Childers": 0.5711175504859412,
+        "Robert Caesar Childers": 0.5547651559616479,
+        "Molly Childers": 0.5483481436509526,
+        "R509 road (Ireland)": 0.4822495937378593,
+        "Robert Barton": 0.479831277629396,
+        "Gretchen Osgood Warren": 0.45039439180874724,
+        "Irish Bulletin": 0.4198544047519379,
+        "Asgard (yacht)": 0.4094585016734017
+      },
+      "hybrid_details": [
+        {
+          "title": "Henry Roth",
+          "semantic_score": 0.6252180374789386,
+          "entity_match": 1,
+          "matched_entities": [
+            "Henry Roth"
+          ],
+          "hybrid_score": 0.7252180374789385
+        },
+        {
+          "title": "Robert Erskine Childers",
+          "semantic_score": 0.586877375176693,
+          "entity_match": 1,
+          "matched_entities": [
+            "Erskine Hamilton Childers"
+          ],
+          "hybrid_score": 0.686877375176693
+        },
+        {
+          "title": "Erskine Barton Childers",
+          "semantic_score": 0.5711175504859412,
+          "entity_match": 1,
+          "matched_entities": [
+            "Erskine Hamilton Childers"
+          ],
+          "hybrid_score": 0.6711175504859411
+        },
+        {
+          "title": "Robert Caesar Childers",
+          "semantic_score": 0.5547651559616479,
+          "entity_match": 1,
+          "matched_entities": [
+            "Erskine Hamilton Childers"
+          ],
+          "hybrid_score": 0.6547651559616479
+        },
+        {
+          "title": "Molly Childers",
+          "semantic_score": 0.5483481436509526,
+          "entity_match": 1,
+          "matched_entities": [
+            "Erskine Hamilton Childers"
+          ],
+          "hybrid_score": 0.6483481436509526
+        },
+        {
+          "title": "Gretchen Osgood Warren",
+          "semantic_score": 0.45039439180874724,
+          "entity_match": 1,
+          "matched_entities": [
+            "Erskine Hamilton Childers"
+          ],
+          "hybrid_score": 0.5503943918087473
+        },
+        {
+          "title": "R509 road (Ireland)",
+          "semantic_score": 0.4822495937378593,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.4822495937378593
+        },
+        {
+          "title": "Robert Barton",
+          "semantic_score": 0.479831277629396,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.479831277629396
+        },
+        {
+          "title": "Irish Bulletin",
+          "semantic_score": 0.4198544047519379,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.4198544047519379
+        },
+        {
+          "title": "Asgard (yacht)",
+          "semantic_score": 0.4094585016734017,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.4094585016734017
+        }
+      ]
+    }
+  ]
+}

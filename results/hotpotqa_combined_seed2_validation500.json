@@ -1,0 +1,146 @@
+{
+  "configuration": {
+    "dataset_name": "hotpotqa",
+    "subset_label": "validation500",
+    "mode": "combined",
+    "seed_k": 2,
+    "num_examples": 500,
+    "git_commit": "ca5124d190c746d95c99ae91436b8e521c1be991"
+  },
+  "bge_baseline": {
+    "recall@2": 0.741,
+    "recall@5": 0.92
+  },
+  "results": [
+    {
+      "beta": 0.0,
+      "recall@2": 0.741,
+      "delta@2": 0.0,
+      "wins@2": 0,
+      "losses@2": 0,
+      "ties@2": 500,
+      "recall@5": 0.92,
+      "delta@5": 0.0,
+      "wins@5": 0,
+      "losses@5": 0,
+      "ties@5": 500
+    },
+    {
+      "beta": 0.01,
+      "recall@2": 0.76,
+      "delta@2": 0.019000000000000017,
+      "wins@2": 24,
+      "losses@2": 5,
+      "ties@2": 471,
+      "recall@5": 0.932,
+      "delta@5": 0.01200000000000001,
+      "wins@5": 12,
+      "losses@5": 0,
+      "ties@5": 488
+    },
+    {
+      "beta": 0.025,
+      "recall@2": 0.783,
+      "delta@2": 0.04200000000000004,
+      "wins@2": 51,
+      "losses@2": 9,
+      "ties@2": 440,
+      "recall@5": 0.937,
+      "delta@5": 0.017000000000000015,
+      "wins@5": 17,
+      "losses@5": 0,
+      "ties@5": 483
+    },
+    {
+      "beta": 0.05,
+      "recall@2": 0.801,
+      "delta@2": 0.06000000000000005,
+      "wins@2": 72,
+      "losses@2": 13,
+      "ties@2": 415,
+      "recall@5": 0.945,
+      "delta@5": 0.02499999999999991,
+      "wins@5": 26,
+      "losses@5": 1,
+      "ties@5": 473
+    },
+    {
+      "beta": 0.075,
+      "recall@2": 0.81,
+      "delta@2": 0.06900000000000006,
+      "wins@2": 87,
+      "losses@2": 19,
+      "ties@2": 394,
+      "recall@5": 0.953,
+      "delta@5": 0.03299999999999992,
+      "wins@5": 34,
+      "losses@5": 1,
+      "ties@5": 465
+    },
+    {
+      "beta": 0.1,
+      "recall@2": 0.814,
+      "delta@2": 0.07299999999999995,
+      "wins@2": 94,
+      "losses@2": 22,
+      "ties@2": 384,
+      "recall@5": 0.956,
+      "delta@5": 0.03599999999999992,
+      "wins@5": 38,
+      "losses@5": 2,
+      "ties@5": 460
+    },
+    {
+      "beta": 0.15,
+      "recall@2": 0.827,
+      "delta@2": 0.08599999999999997,
+      "wins@2": 108,
+      "losses@2": 23,
+      "ties@2": 369,
+      "recall@5": 0.958,
+      "delta@5": 0.03799999999999992,
+      "wins@5": 40,
+      "losses@5": 2,
+      "ties@5": 458
+    },
+    {
+      "beta": 0.2,
+      "recall@2": 0.823,
+      "delta@2": 0.08199999999999996,
+      "wins@2": 109,
+      "losses@2": 27,
+      "ties@2": 364,
+      "recall@5": 0.958,
+      "delta@5": 0.03799999999999992,
+      "wins@5": 40,
+      "losses@5": 2,
+      "ties@5": 458
+    },
+    {
+      "beta": 0.3,
+      "recall@2": 0.818,
+      "delta@2": 0.07699999999999996,
+      "wins@2": 108,
+      "losses@2": 31,
+      "ties@2": 361,
+      "recall@5": 0.958,
+      "delta@5": 0.03799999999999992,
+      "wins@5": 40,
+      "losses@5": 2,
+      "ties@5": 458
+    },
+    {
+      "beta": 0.5,
+      "recall@2": 0.818,
+      "delta@2": 0.07699999999999996,
+      "wins@2": 108,
+      "losses@2": 31,
+      "ties@2": 361,
+      "recall@5": 0.958,
+      "delta@5": 0.03799999999999992,
+      "wins@5": 40,
+      "losses@5": 2,
+      "ties@5": 458
+    }
+  ]
+}

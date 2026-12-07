@@ -1,0 +1,46 @@
+{
+  "configuration": {
+    "num_examples": 20,
+    "alphas": [
+      0.125,
+      0.6
+    ],
+    "top_k_values": [
+      2,
+      5
+    ],
+    "source_results": "results/retrieval_20.json"
+  },
+  "baseline": {
+    "recall@2": 0.8,
+    "recall@5": 0.975
+  },
+  "sensitivity_results": [
+    {
+      "alpha": 0.125,
+      "recall@2": 0.7,
+      "delta@2": -0.10000000000000009,
+      "wins@2": 0,
+      "losses@2": 3,
+      "ties@2": 17,
+      "recall@5": 0.9,
+      "delta@5": -0.07499999999999996,
+      "wins@5": 0,
+      "losses@5": 3,
+      "ties@5": 17
+    },
+    {
+      "alpha": 0.6,
+      "recall@2": 0.675,
+      "delta@2": -0.125,
+      "wins@2": 0,
+      "losses@2": 4,
+      "ties@2": 16,
+      "recall@5": 0.825,
+      "delta@5": -0.15000000000000002,
+      "wins@5": 0,
+      "losses@5": 5,
+      "ties@5": 15
+    }
+  ]
+}

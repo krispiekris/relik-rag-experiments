@@ -1,0 +1,2698 @@
+{
+  "configuration": {
+    "dataset": "xanhho/2WikiMultihopQA",
+    "dataset_split": "dev",
+    "dataset_seed": 42,
+    "num_examples": 20,
+    "embedding_model": "BAAI/bge-base-en-v1.5",
+    "relik_model": "sapienzanlp/relik-entity-linking-large",
+    "alpha": 0.1,
+    "top_k_values": [
+      2,
+      5
+    ]
+  },
+  "summary": {
+    "recall@2": {
+      "bge": 0.5875,
+      "hybrid": 0.5875,
+      "delta": 0.0
+    },
+    "recall@5": {
+      "bge": 0.75,
+      "hybrid": 0.75,
+      "delta": 0.0
+    }
+  },
+  "comparison": {
+    "recall@2": {
+      "hybrid_wins": 0,
+      "hybrid_losses": 0,
+      "ties": 20
+    },
+    "recall@5": {
+      "hybrid_wins": 0,
+      "hybrid_losses": 0,
+      "ties": 20
+    }
+  },
+  "results": [
+    {
+      "id": "695d5d160bdc11eba7f7acde48001122",
+      "question": "Where was the director of film Breakup Buddies born?",
+      "gold_titles": [
+        "Breakup Buddies",
+        "Ning Hao"
+      ],
+      "query_entities": [
+        "Breakup Buddies"
+      ],
+      "metrics": {
+        "bge": {
+          "recall@2": 1.0,
+          "recall@5": 1.0
+        },
+        "hybrid": {
+          "recall@2": 1.0,
+          "recall@5": 1.0
+        }
+      },
+      "semantic_ranking": [
+        "Breakup Buddies",
+        "Ning Hao",
+        "Dana Blankstein",
+        "Jason Moore (director)",
+        "Peter Levin",
+        "Ian Barry (director)",
+        "Brian Kennedy (gallery director)",
+        "Jesse E. Hobson",
+        "Olav Aaraas",
+        "S. N. Mathur"
+      ],
+      "hybrid_ranking": [
+        "Breakup Buddies",
+        "Ning Hao",
+        "Dana Blankstein",
+        "Jason Moore (director)",
+        "Peter Levin",
+        "Ian Barry (director)",
+        "Brian Kennedy (gallery director)",
+        "Jesse E. Hobson",
+        "Olav Aaraas",
+        "S. N. Mathur"
+      ],
+      "semantic_scores": {
+        "Breakup Buddies": 0.6584897976208044,
+        "Ning Hao": 0.4638804968136199,
+        "Dana Blankstein": 0.46240856072641934,
+        "Jason Moore (director)": 0.45226777347440805,
+        "Peter Levin": 0.4490110533275993,
+        "Ian Barry (director)": 0.41638582215028813,
+        "Brian Kennedy (gallery director)": 0.41461487157009325,
+        "Jesse E. Hobson": 0.3811831458402179,
+        "Olav Aaraas": 0.37918242794025725,
+        "S. N. Mathur": 0.29950351935985214
+      },
+      "hybrid_details": [
+        {
+          "title": "Breakup Buddies",
+          "semantic_score": 0.6584897976208044,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.6584897976208044
+        },
+        {
+          "title": "Ning Hao",
+          "semantic_score": 0.4638804968136199,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.4638804968136199
+        },
+        {
+          "title": "Dana Blankstein",
+          "semantic_score": 0.46240856072641934,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.46240856072641934
+        },
+        {
+          "title": "Jason Moore (director)",
+          "semantic_score": 0.45226777347440805,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.45226777347440805
+        },
+        {
+          "title": "Peter Levin",
+          "semantic_score": 0.4490110533275993,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.4490110533275993
+        },
+        {
+          "title": "Ian Barry (director)",
+          "semantic_score": 0.41638582215028813,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.41638582215028813
+        },
+        {
+          "title": "Brian Kennedy (gallery director)",
+          "semantic_score": 0.41461487157009325,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.41461487157009325
+        },
+        {
+          "title": "Jesse E. Hobson",
+          "semantic_score": 0.3811831458402179,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.3811831458402179
+        },
+        {
+          "title": "Olav Aaraas",
+          "semantic_score": 0.37918242794025725,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.37918242794025725
+        },
+        {
+          "title": "S. N. Mathur",
+          "semantic_score": 0.29950351935985214,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.29950351935985214
+        }
+      ]
+    },
+    {
+      "id": "d8de3d3d088411ebbd6dac1f6bf848b6",
+      "question": "Do Jean-Martin De Prades and Marcel Henry have the same nationality?",
+      "gold_titles": [
+        "Jean-Martin de Prades",
+        "Marcel Henry"
+      ],
+      "query_entities": [
+        "Jean-Martin de Prades",
+        "Marcel Henry"
+      ],
+      "metrics": {
+        "bge": {
+          "recall@2": 1.0,
+          "recall@5": 1.0
+        },
+        "hybrid": {
+          "recall@2": 1.0,
+          "recall@5": 1.0
+        }
+      },
+      "semantic_ranking": [
+        "Marcel Henry",
+        "Jean-Martin de Prades",
+        "Jean Pestré",
+        "Violant de Prades de Gandia",
+        "Francés de Corteta",
+        "André Martin (physicist)",
+        "Jean-Martin Petit",
+        "Carla Martin",
+        "Carla Martin",
+        "Jean Martin (disambiguation)"
+      ],
+      "hybrid_ranking": [
+        "Marcel Henry",
+        "Jean-Martin de Prades",
+        "Jean Pestré",
+        "Violant de Prades de Gandia",
+        "Francés de Corteta",
+        "André Martin (physicist)",
+        "Jean-Martin Petit",
+        "Carla Martin",
+        "Carla Martin",
+        "Jean Martin (disambiguation)"
+      ],
+      "semantic_scores": {
+        "Marcel Henry": 0.6014909621404092,
+        "Jean-Martin de Prades": 0.5862217808639635,
+        "Jean Pestré": 0.4825629470935749,
+        "Violant de Prades de Gandia": 0.4602451975328018,
+        "Francés de Corteta": 0.45941335317590837,
+        "André Martin (physicist)": 0.43207290629494804,
+        "Jean-Martin Petit": 0.4131745247568064,
+        "Carla Martin": 0.39631857677327,
+        "Jean Martin (disambiguation)": 0.35749443062108077
+      },
+      "hybrid_details": [
+        {
+          "title": "Marcel Henry",
+          "semantic_score": 0.6014909621404092,
+          "entity_match": 1,
+          "matched_entities": [
+            "Marcel Henry"
+          ],
+          "hybrid_score": 0.7014909621404092
+        },
+        {
+          "title": "Jean-Martin de Prades",
+          "semantic_score": 0.5862217808639635,
+          "entity_match": 1,
+          "matched_entities": [
+            "Jean-Martin de Prades"
+          ],
+          "hybrid_score": 0.6862217808639635
+        },
+        {
+          "title": "Jean Pestré",
+          "semantic_score": 0.4825629470935749,
+          "entity_match": 1,
+          "matched_entities": [
+            "Jean-Martin de Prades"
+          ],
+          "hybrid_score": 0.5825629470935749
+        },
+        {
+          "title": "Violant de Prades de Gandia",
+          "semantic_score": 0.4602451975328018,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.4602451975328018
+        },
+        {
+          "title": "Francés de Corteta",
+          "semantic_score": 0.45941335317590837,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.45941335317590837
+        },
+        {
+          "title": "André Martin (physicist)",
+          "semantic_score": 0.43207290629494804,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.43207290629494804
+        },
+        {
+          "title": "Jean-Martin Petit",
+          "semantic_score": 0.4131745247568064,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.4131745247568064
+        },
+        {
+          "title": "Carla Martin",
+          "semantic_score": 0.39631857677327,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.39631857677327
+        },
+        {
+          "title": "Carla Martin",
+          "semantic_score": 0.39631857677327,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.39631857677327
+        },
+        {
+          "title": "Jean Martin (disambiguation)",
+          "semantic_score": 0.35749443062108077,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.35749443062108077
+        }
+      ]
+    },
+    {
+      "id": "dc53832a0bd911eba7f7acde48001122",
+      "question": "Where was the director of film Silks And Satins born?",
+      "gold_titles": [
+        "J. Searle Dawley",
+        "Silks and Satins"
+      ],
+      "query_entities": [],
+      "metrics": {
+        "bge": {
+          "recall@2": 0.5,
+          "recall@5": 1.0
+        },
+        "hybrid": {
+          "recall@2": 0.5,
+          "recall@5": 1.0
+        }
+      },
+      "semantic_ranking": [
+        "Silks and Satins",
+        "Ian Barry (director)",
+        "Dana Blankstein",
+        "Clarence Handyside",
+        "J. Searle Dawley",
+        "Brian Kennedy (gallery director)",
+        "Olav Aaraas",
+        "Peter Levin",
+        "Jesse E. Hobson",
+        "S. N. Mathur"
+      ],
+      "hybrid_ranking": [
+        "Silks and Satins",
+        "Ian Barry (director)",
+        "Dana Blankstein",
+        "Clarence Handyside",
+        "J. Searle Dawley",
+        "Brian Kennedy (gallery director)",
+        "Olav Aaraas",
+        "Peter Levin",
+        "Jesse E. Hobson",
+        "S. N. Mathur"
+      ],
+      "semantic_scores": {
+        "Silks and Satins": 0.6449626080069818,
+        "Ian Barry (director)": 0.4748891364491664,
+        "Dana Blankstein": 0.4711207613964338,
+        "Clarence Handyside": 0.46498705531731105,
+        "J. Searle Dawley": 0.4448442646980769,
+        "Brian Kennedy (gallery director)": 0.43896636754840357,
+        "Olav Aaraas": 0.43196211553533,
+        "Peter Levin": 0.4266163912190755,
+        "Jesse E. Hobson": 0.3692073680005246,
+        "S. N. Mathur": 0.3616887651136329
+      },
+      "hybrid_details": [
+        {
+          "title": "Silks and Satins",
+          "semantic_score": 0.6449626080069818,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.6449626080069818
+        },
+        {
+          "title": "Ian Barry (director)",
+          "semantic_score": 0.4748891364491664,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.4748891364491664
+        },
+        {
+          "title": "Dana Blankstein",
+          "semantic_score": 0.4711207613964338,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.4711207613964338
+        },
+        {
+          "title": "Clarence Handyside",
+          "semantic_score": 0.46498705531731105,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.46498705531731105
+        },
+        {
+          "title": "J. Searle Dawley",
+          "semantic_score": 0.4448442646980769,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.4448442646980769
+        },
+        {
+          "title": "Brian Kennedy (gallery director)",
+          "semantic_score": 0.43896636754840357,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.43896636754840357
+        },
+        {
+          "title": "Olav Aaraas",
+          "semantic_score": 0.43196211553533,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.43196211553533
+        },
+        {
+          "title": "Peter Levin",
+          "semantic_score": 0.4266163912190755,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.4266163912190755
+        },
+        {
+          "title": "Jesse E. Hobson",
+          "semantic_score": 0.3692073680005246,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.3692073680005246
+        },
+        {
+          "title": "S. N. Mathur",
+          "semantic_score": 0.3616887651136329,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.3616887651136329
+        }
+      ]
+    },
+    {
+      "id": "05a2dec4088811ebbd6eac1f6bf848b6",
+      "question": "Do both films Just Getting Started (Film) and The Dove'S Lost Necklace have the directors that share the same nationality?",
+      "gold_titles": [
+        "Just Getting Started (film)",
+        "Nacer Khemir",
+        "Ron Shelton",
+        "The Dove's Lost Necklace"
+      ],
+      "query_entities": [
+        "Just Getting Started (film)"
+      ],
+      "metrics": {
+        "bge": {
+          "recall@2": 0.5,
+          "recall@5": 0.5
+        },
+        "hybrid": {
+          "recall@2": 0.5,
+          "recall@5": 0.5
+        }
+      },
+      "semantic_ranking": [
+        "The Dove's Lost Necklace",
+        "Just Getting Started (film)",
+        "The Boy and the Dove",
+        "El Haimoune",
+        "Jack Shea (director)",
+        "Ron Shelton",
+        "Jane Welsh",
+        "Nacer Khemir",
+        "Justin Bieber: Just Getting Started",
+        "Matt Corboy"
+      ],
+      "hybrid_ranking": [
+        "The Dove's Lost Necklace",
+        "Just Getting Started (film)",
+        "The Boy and the Dove",
+        "El Haimoune",
+        "Jack Shea (director)",
+        "Ron Shelton",
+        "Jane Welsh",
+        "Nacer Khemir",
+        "Justin Bieber: Just Getting Started",
+        "Matt Corboy"
+      ],
+      "semantic_scores": {
+        "The Dove's Lost Necklace": 0.6428150034039344,
+        "Just Getting Started (film)": 0.5509796533795435,
+        "The Boy and the Dove": 0.49222637730517077,
+        "El Haimoune": 0.47008946128188617,
+        "Jack Shea (director)": 0.4406362064781741,
+        "Ron Shelton": 0.41241986404118636,
+        "Jane Welsh": 0.3890033845867544,
+        "Nacer Khemir": 0.38631669322343154,
+        "Justin Bieber: Just Getting Started": 0.3784463649875166,
+        "Matt Corboy": 0.34192152689561744
+      },
+      "hybrid_details": [
+        {
+          "title": "The Dove's Lost Necklace",
+          "semantic_score": 0.6428150034039344,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.6428150034039344
+        },
+        {
+          "title": "Just Getting Started (film)",
+          "semantic_score": 0.5509796533795435,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.5509796533795435
+        },
+        {
+          "title": "The Boy and the Dove",
+          "semantic_score": 0.49222637730517077,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.49222637730517077
+        },
+        {
+          "title": "El Haimoune",
+          "semantic_score": 0.47008946128188617,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.47008946128188617
+        },
+        {
+          "title": "Jack Shea (director)",
+          "semantic_score": 0.4406362064781741,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.4406362064781741
+        },
+        {
+          "title": "Ron Shelton",
+          "semantic_score": 0.41241986404118636,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.41241986404118636
+        },
+        {
+          "title": "Jane Welsh",
+          "semantic_score": 0.3890033845867544,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.3890033845867544
+        },
+        {
+          "title": "Nacer Khemir",
+          "semantic_score": 0.38631669322343154,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.38631669322343154
+        },
+        {
+          "title": "Justin Bieber: Just Getting Started",
+          "semantic_score": 0.3784463649875166,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.3784463649875166
+        },
+        {
+          "title": "Matt Corboy",
+          "semantic_score": 0.34192152689561744,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.34192152689561744
+        }
+      ]
+    },
+    {
+      "id": "4ed23bf80bda11eba7f7acde48001122",
+      "question": "Where was the performer of song (Last Night) I Heard You Crying In Your Sleep born?",
+      "gold_titles": [
+        "(Last Night) I Heard You Crying in Your Sleep",
+        "Hank Williams"
+      ],
+      "query_entities": [],
+      "metrics": {
+        "bge": {
+          "recall@2": 0.5,
+          "recall@5": 0.5
+        },
+        "hybrid": {
+          "recall@2": 0.5,
+          "recall@5": 0.5
+        }
+      },
+      "semantic_ranking": [
+        "(Last Night) I Heard You Crying in Your Sleep",
+        "Last Night (Lucy Spraggan song)",
+        "Wayne Sleep",
+        "Peter Blakeley",
+        "Bernie Bonvoisin",
+        "Billy Milano",
+        "Hank Williams",
+        "Help Me (Kris Kristofferson song)",
+        "Norman Sleep",
+        "O Valencia!"
+      ],
+      "hybrid_ranking": [
+        "(Last Night) I Heard You Crying in Your Sleep",
+        "Last Night (Lucy Spraggan song)",
+        "Wayne Sleep",
+        "Peter Blakeley",
+        "Bernie Bonvoisin",
+        "Billy Milano",
+        "Hank Williams",
+        "Help Me (Kris Kristofferson song)",
+        "Norman Sleep",
+        "O Valencia!"
+      ],
+      "semantic_scores": {
+        "(Last Night) I Heard You Crying in Your Sleep": 0.6651454620416188,
+        "Last Night (Lucy Spraggan song)": 0.6026221187762887,
+        "Wayne Sleep": 0.5585277057876417,
+        "Peter Blakeley": 0.5497306713243229,
+        "Bernie Bonvoisin": 0.5163236274455598,
+        "Billy Milano": 0.5058486728850855,
+        "Hank Williams": 0.5011272252830795,
+        "Help Me (Kris Kristofferson song)": 0.49444004521222085,
+        "Norman Sleep": 0.48309035520819293,
+        "O Valencia!": 0.47393719941775836
+      },
+      "hybrid_details": [
+        {
+          "title": "(Last Night) I Heard You Crying in Your Sleep",
+          "semantic_score": 0.6651454620416188,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.6651454620416188
+        },
+        {
+          "title": "Last Night (Lucy Spraggan song)",
+          "semantic_score": 0.6026221187762887,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.6026221187762887
+        },
+        {
+          "title": "Wayne Sleep",
+          "semantic_score": 0.5585277057876417,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.5585277057876417
+        },
+        {
+          "title": "Peter Blakeley",
+          "semantic_score": 0.5497306713243229,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.5497306713243229
+        },
+        {
+          "title": "Bernie Bonvoisin",
+          "semantic_score": 0.5163236274455598,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.5163236274455598
+        },
+        {
+          "title": "Billy Milano",
+          "semantic_score": 0.5058486728850855,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.5058486728850855
+        },
+        {
+          "title": "Hank Williams",
+          "semantic_score": 0.5011272252830795,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.5011272252830795
+        },
+        {
+          "title": "Help Me (Kris Kristofferson song)",
+          "semantic_score": 0.49444004521222085,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.49444004521222085
+        },
+        {
+          "title": "Norman Sleep",
+          "semantic_score": 0.48309035520819293,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.48309035520819293
+        },
+        {
+          "title": "O Valencia!",
+          "semantic_score": 0.47393719941775836,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.47393719941775836
+        }
+      ]
+    },
+    {
+      "id": "d0a0a43c0bdd11eba7f7acde48001122",
+      "question": "Which country Harald Ii Of Denmark's mother is from?",
+      "gold_titles": [
+        "Gunhild of Wenden",
+        "Harald II of Denmark"
+      ],
+      "query_entities": [
+        "Denmark"
+      ],
+      "metrics": {
+        "bge": {
+          "recall@2": 0.5,
+          "recall@5": 0.5
+        },
+        "hybrid": {
+          "recall@2": 0.5,
+          "recall@5": 0.5
+        }
+      },
+      "semantic_ranking": [
+        "Harald II of Denmark",
+        "Sweyn Forkbeard",
+        "Sophie of Mecklenburg-Güstrow",
+        "Princess Caroline-Mathilde of Denmark",
+        "John Dalgleish Donaldson",
+        "Ingeborg of Denmark, Queen of France",
+        "Eric IV of Denmark",
+        "Francis of Denmark",
+        "Valdemar I of Denmark",
+        "Gunhild of Wenden"
+      ],
+      "hybrid_ranking": [
+        "Harald II of Denmark",
+        "Sweyn Forkbeard",
+        "Sophie of Mecklenburg-Güstrow",
+        "Princess Caroline-Mathilde of Denmark",
+        "John Dalgleish Donaldson",
+        "Ingeborg of Denmark, Queen of France",
+        "Eric IV of Denmark",
+        "Francis of Denmark",
+        "Valdemar I of Denmark",
+        "Gunhild of Wenden"
+      ],
+      "semantic_scores": {
+        "Harald II of Denmark": 0.71541151308805,
+        "Sweyn Forkbeard": 0.6657864546308218,
+        "Sophie of Mecklenburg-Güstrow": 0.6542897612173115,
+        "Princess Caroline-Mathilde of Denmark": 0.6524613251304334,
+        "John Dalgleish Donaldson": 0.6168155677201473,
+        "Ingeborg of Denmark, Queen of France": 0.5997225979664994,
+        "Eric IV of Denmark": 0.5866451438086979,
+        "Francis of Denmark": 0.5752761772528086,
+        "Valdemar I of Denmark": 0.542843148783323,
+        "Gunhild of Wenden": 0.535276826184592
+      },
+      "hybrid_details": [
+        {
+          "title": "Harald II of Denmark",
+          "semantic_score": 0.71541151308805,
+          "entity_match": 1,
+          "matched_entities": [
+            "Denmark"
+          ],
+          "hybrid_score": 0.8154115130880499
+        },
+        {
+          "title": "Sweyn Forkbeard",
+          "semantic_score": 0.6657864546308218,
+          "entity_match": 1,
+          "matched_entities": [
+            "Denmark"
+          ],
+          "hybrid_score": 0.7657864546308217
+        },
+        {
+          "title": "Sophie of Mecklenburg-Güstrow",
+          "semantic_score": 0.6542897612173115,
+          "entity_match": 1,
+          "matched_entities": [
+            "Denmark"
+          ],
+          "hybrid_score": 0.7542897612173115
+        },
+        {
+          "title": "Princess Caroline-Mathilde of Denmark",
+          "semantic_score": 0.6524613251304334,
+          "entity_match": 1,
+          "matched_entities": [
+            "Denmark"
+          ],
+          "hybrid_score": 0.7524613251304334
+        },
+        {
+          "title": "John Dalgleish Donaldson",
+          "semantic_score": 0.6168155677201473,
+          "entity_match": 1,
+          "matched_entities": [
+            "Denmark"
+          ],
+          "hybrid_score": 0.7168155677201473
+        },
+        {
+          "title": "Ingeborg of Denmark, Queen of France",
+          "semantic_score": 0.5997225979664994,
+          "entity_match": 1,
+          "matched_entities": [
+            "Denmark"
+          ],
+          "hybrid_score": 0.6997225979664994
+        },
+        {
+          "title": "Eric IV of Denmark",
+          "semantic_score": 0.5866451438086979,
+          "entity_match": 1,
+          "matched_entities": [
+            "Denmark"
+          ],
+          "hybrid_score": 0.6866451438086979
+        },
+        {
+          "title": "Francis of Denmark",
+          "semantic_score": 0.5752761772528086,
+          "entity_match": 1,
+          "matched_entities": [
+            "Denmark"
+          ],
+          "hybrid_score": 0.6752761772528085
+        },
+        {
+          "title": "Valdemar I of Denmark",
+          "semantic_score": 0.542843148783323,
+          "entity_match": 1,
+          "matched_entities": [
+            "Denmark"
+          ],
+          "hybrid_score": 0.6428431487833229
+        },
+        {
+          "title": "Gunhild of Wenden",
+          "semantic_score": 0.535276826184592,
+          "entity_match": 1,
+          "matched_entities": [
+            "Denmark"
+          ],
+          "hybrid_score": 0.635276826184592
+        }
+      ]
+    },
+    {
+      "id": "f8378b9e08ab11ebbd82ac1f6bf848b6",
+      "question": "Which film has the director who is older, Three Violent People or Girls In White?",
+      "gold_titles": [
+        "Girls in White",
+        "Rudolph Maté",
+        "Three Violent People",
+        "Victor Janson"
+      ],
+      "query_entities": [],
+      "metrics": {
+        "bge": {
+          "recall@2": 0.5,
+          "recall@5": 0.5
+        },
+        "hybrid": {
+          "recall@2": 0.5,
+          "recall@5": 0.5
+        }
+      },
+      "semantic_ranking": [
+        "Girls in White",
+        "Three Violent People",
+        "Ben Palmer",
+        "Elliot Silverstein",
+        "Scotty Fox",
+        "Logan Sandler",
+        "Victor Janson",
+        "Rufus Norris",
+        "Dan Milne",
+        "Rudolph Maté"
+      ],
+      "hybrid_ranking": [
+        "Girls in White",
+        "Three Violent People",
+        "Ben Palmer",
+        "Elliot Silverstein",
+        "Scotty Fox",
+        "Logan Sandler",
+        "Victor Janson",
+        "Rufus Norris",
+        "Dan Milne",
+        "Rudolph Maté"
+      ],
+      "semantic_scores": {
+        "Girls in White": 0.5712575326962009,
+        "Three Violent People": 0.5478414350751395,
+        "Ben Palmer": 0.4512145756228714,
+        "Elliot Silverstein": 0.4355754694916328,
+        "Scotty Fox": 0.4327788077542312,
+        "Logan Sandler": 0.4245037635279119,
+        "Victor Janson": 0.3796843128283416,
+        "Rufus Norris": 0.36567812957112966,
+        "Dan Milne": 0.33970954957957256,
+        "Rudolph Maté": 0.32336009867376075
+      },
+      "hybrid_details": [
+        {
+          "title": "Girls in White",
+          "semantic_score": 0.5712575326962009,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.5712575326962009
+        },
+        {
+          "title": "Three Violent People",
+          "semantic_score": 0.5478414350751395,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.5478414350751395
+        },
+        {
+          "title": "Ben Palmer",
+          "semantic_score": 0.4512145756228714,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.4512145756228714
+        },
+        {
+          "title": "Elliot Silverstein",
+          "semantic_score": 0.4355754694916328,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.4355754694916328
+        },
+        {
+          "title": "Scotty Fox",
+          "semantic_score": 0.4327788077542312,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.4327788077542312
+        },
+        {
+          "title": "Logan Sandler",
+          "semantic_score": 0.4245037635279119,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.4245037635279119
+        },
+        {
+          "title": "Victor Janson",
+          "semantic_score": 0.3796843128283416,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.3796843128283416
+        },
+        {
+          "title": "Rufus Norris",
+          "semantic_score": 0.36567812957112966,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.36567812957112966
+        },
+        {
+          "title": "Dan Milne",
+          "semantic_score": 0.33970954957957256,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.33970954957957256
+        },
+        {
+          "title": "Rudolph Maté",
+          "semantic_score": 0.32336009867376075,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.32336009867376075
+        }
+      ]
+    },
+    {
+      "id": "fc04494a0baf11ebab90acde48001122",
+      "question": "Who is the paternal grandfather of Hugh Montgomerie, 7Th Earl Of Eglinton?",
+      "gold_titles": [
+        "Alexander Montgomerie, 6th Earl of Eglinton",
+        "Hugh Montgomerie, 7th Earl of Eglinton"
+      ],
+      "query_entities": [
+        "Hugh Montgomerie, 7th Earl of Eglinton"
+      ],
+      "metrics": {
+        "bge": {
+          "recall@2": 0.5,
+          "recall@5": 0.5
+        },
+        "hybrid": {
+          "recall@2": 0.5,
+          "recall@5": 0.5
+        }
+      },
+      "semantic_ranking": [
+        "Hugh Montgomerie, 7th Earl of Eglinton",
+        "Archibald Montgomerie, 17th Earl of Eglinton",
+        "Hugh Montgomerie, 3rd Earl of Eglinton",
+        "George Montgomerie, 15th Earl of Eglinton",
+        "Hugh Montgomerie, 1st Earl of Eglinton",
+        "Alexander Montgomerie, 6th Earl of Eglinton",
+        "Hugh Montgomerie, 12th Earl of Eglinton",
+        "Janet Montgomerie, Countess of Eglinton",
+        "Ralph Neville, 3rd Earl of Westmorland",
+        "James Campbell (British Army officer, died 1745)"
+      ],
+      "hybrid_ranking": [
+        "Hugh Montgomerie, 7th Earl of Eglinton",
+        "Archibald Montgomerie, 17th Earl of Eglinton",
+        "Hugh Montgomerie, 3rd Earl of Eglinton",
+        "George Montgomerie, 15th Earl of Eglinton",
+        "Hugh Montgomerie, 1st Earl of Eglinton",
+        "Alexander Montgomerie, 6th Earl of Eglinton",
+        "Hugh Montgomerie, 12th Earl of Eglinton",
+        "Janet Montgomerie, Countess of Eglinton",
+        "James Campbell (British Army officer, died 1745)",
+        "Ralph Neville, 3rd Earl of Westmorland"
+      ],
+      "semantic_scores": {
+        "Hugh Montgomerie, 7th Earl of Eglinton": 0.7880502640007635,
+        "Archibald Montgomerie, 17th Earl of Eglinton": 0.7497657830472066,
+        "Hugh Montgomerie, 3rd Earl of Eglinton": 0.7380324126901024,
+        "George Montgomerie, 15th Earl of Eglinton": 0.7364890516301719,
+        "Hugh Montgomerie, 1st Earl of Eglinton": 0.73228270437563,
+        "Alexander Montgomerie, 6th Earl of Eglinton": 0.7226830365070203,
+        "Hugh Montgomerie, 12th Earl of Eglinton": 0.7081011789959737,
+        "Janet Montgomerie, Countess of Eglinton": 0.7065053987964491,
+        "Ralph Neville, 3rd Earl of Westmorland": 0.6151500259484805,
+        "James Campbell (British Army officer, died 1745)": 0.5862613796637717
+      },
+      "hybrid_details": [
+        {
+          "title": "Hugh Montgomerie, 7th Earl of Eglinton",
+          "semantic_score": 0.7880502640007635,
+          "entity_match": 1,
+          "matched_entities": [
+            "Hugh Montgomerie, 7th Earl of Eglinton"
+          ],
+          "hybrid_score": 0.8880502640007635
+        },
+        {
+          "title": "Archibald Montgomerie, 17th Earl of Eglinton",
+          "semantic_score": 0.7497657830472066,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.7497657830472066
+        },
+        {
+          "title": "Hugh Montgomerie, 3rd Earl of Eglinton",
+          "semantic_score": 0.7380324126901024,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.7380324126901024
+        },
+        {
+          "title": "George Montgomerie, 15th Earl of Eglinton",
+          "semantic_score": 0.7364890516301719,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.7364890516301719
+        },
+        {
+          "title": "Hugh Montgomerie, 1st Earl of Eglinton",
+          "semantic_score": 0.73228270437563,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.73228270437563
+        },
+        {
+          "title": "Alexander Montgomerie, 6th Earl of Eglinton",
+          "semantic_score": 0.7226830365070203,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.7226830365070203
+        },
+        {
+          "title": "Hugh Montgomerie, 12th Earl of Eglinton",
+          "semantic_score": 0.7081011789959737,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.7081011789959737
+        },
+        {
+          "title": "Janet Montgomerie, Countess of Eglinton",
+          "semantic_score": 0.7065053987964491,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.7065053987964491
+        },
+        {
+          "title": "James Campbell (British Army officer, died 1745)",
+          "semantic_score": 0.5862613796637717,
+          "entity_match": 1,
+          "matched_entities": [
+            "Hugh Montgomerie, 7th Earl of Eglinton"
+          ],
+          "hybrid_score": 0.6862613796637717
+        },
+        {
+          "title": "Ralph Neville, 3rd Earl of Westmorland",
+          "semantic_score": 0.6151500259484805,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.6151500259484805
+        }
+      ]
+    },
+    {
+      "id": "84b56dcc0bd911eba7f7acde48001122",
+      "question": "Where was the director of film Little Alvin And The Mini-Munks born?",
+      "gold_titles": [
+        "Jerry Rees",
+        "Little Alvin and the Mini-Munks"
+      ],
+      "query_entities": [],
+      "metrics": {
+        "bge": {
+          "recall@2": 0.5,
+          "recall@5": 1.0
+        },
+        "hybrid": {
+          "recall@2": 0.5,
+          "recall@5": 1.0
+        }
+      },
+      "semantic_ranking": [
+        "Little Alvin and the Mini-Munks",
+        "Janice Karman",
+        "Jerry Rees",
+        "Peter Levin",
+        "Brian Kennedy (gallery director)",
+        "Ian Barry (director)",
+        "Steven T. Katz",
+        "Jesse E. Hobson",
+        "Olav Aaraas",
+        "S. N. Mathur"
+      ],
+      "hybrid_ranking": [
+        "Little Alvin and the Mini-Munks",
+        "Janice Karman",
+        "Jerry Rees",
+        "Peter Levin",
+        "Brian Kennedy (gallery director)",
+        "Ian Barry (director)",
+        "Steven T. Katz",
+        "Jesse E. Hobson",
+        "Olav Aaraas",
+        "S. N. Mathur"
+      ],
+      "semantic_scores": {
+        "Little Alvin and the Mini-Munks": 0.6447524822539994,
+        "Janice Karman": 0.5387449585323181,
+        "Jerry Rees": 0.5238975734287179,
+        "Peter Levin": 0.489406010600828,
+        "Brian Kennedy (gallery director)": 0.45872029790106345,
+        "Ian Barry (director)": 0.45779325735932863,
+        "Steven T. Katz": 0.4331074378831023,
+        "Jesse E. Hobson": 0.3960332187807583,
+        "Olav Aaraas": 0.38301885031672245,
+        "S. N. Mathur": 0.36301047135167186
+      },
+      "hybrid_details": [
+        {
+          "title": "Little Alvin and the Mini-Munks",
+          "semantic_score": 0.6447524822539994,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.6447524822539994
+        },
+        {
+          "title": "Janice Karman",
+          "semantic_score": 0.5387449585323181,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.5387449585323181
+        },
+        {
+          "title": "Jerry Rees",
+          "semantic_score": 0.5238975734287179,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.5238975734287179
+        },
+        {
+          "title": "Peter Levin",
+          "semantic_score": 0.489406010600828,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.489406010600828
+        },
+        {
+          "title": "Brian Kennedy (gallery director)",
+          "semantic_score": 0.45872029790106345,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.45872029790106345
+        },
+        {
+          "title": "Ian Barry (director)",
+          "semantic_score": 0.45779325735932863,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.45779325735932863
+        },
+        {
+          "title": "Steven T. Katz",
+          "semantic_score": 0.4331074378831023,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.4331074378831023
+        },
+        {
+          "title": "Jesse E. Hobson",
+          "semantic_score": 0.3960332187807583,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.3960332187807583
+        },
+        {
+          "title": "Olav Aaraas",
+          "semantic_score": 0.38301885031672245,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.38301885031672245
+        },
+        {
+          "title": "S. N. Mathur",
+          "semantic_score": 0.36301047135167186,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.36301047135167186
+        }
+      ]
+    },
+    {
+      "id": "47bafeb40bde11eba7f7acde48001122",
+      "question": "When did Joachim I, Prince Of Anhalt-Dessau's father die?",
+      "gold_titles": [
+        "Ernest I, Prince of Anhalt-Dessau",
+        "Joachim I, Prince of Anhalt-Dessau"
+      ],
+      "query_entities": [
+        "Anhalt-Dessau",
+        "Joachim I, Prince of Anhalt-Dessau"
+      ],
+      "metrics": {
+        "bge": {
+          "recall@2": 0.5,
+          "recall@5": 1.0
+        },
+        "hybrid": {
+          "recall@2": 0.5,
+          "recall@5": 1.0
+        }
+      },
+      "semantic_ranking": [
+        "Joachim I, Prince of Anhalt-Dessau",
+        "Sigismund II, Prince of Anhalt-Dessau",
+        "George I, Prince of Anhalt-Dessau",
+        "Waldemar IV, Prince of Anhalt-Dessau",
+        "Ernest I, Prince of Anhalt-Dessau",
+        "Albert V, Prince of Anhalt-Dessau",
+        "Rudolph IV, Prince of Anhalt-Dessau",
+        "George II, Prince of Anhalt-Dessau",
+        "William Gustav of Anhalt-Dessau",
+        "Countess Henriette Catherine of Nassau"
+      ],
+      "hybrid_ranking": [
+        "Joachim I, Prince of Anhalt-Dessau",
+        "Sigismund II, Prince of Anhalt-Dessau",
+        "George I, Prince of Anhalt-Dessau",
+        "Waldemar IV, Prince of Anhalt-Dessau",
+        "Ernest I, Prince of Anhalt-Dessau",
+        "Albert V, Prince of Anhalt-Dessau",
+        "Rudolph IV, Prince of Anhalt-Dessau",
+        "George II, Prince of Anhalt-Dessau",
+        "William Gustav of Anhalt-Dessau",
+        "Countess Henriette Catherine of Nassau"
+      ],
+      "semantic_scores": {
+        "Joachim I, Prince of Anhalt-Dessau": 0.8091434157668158,
+        "Sigismund II, Prince of Anhalt-Dessau": 0.7308286594395905,
+        "George I, Prince of Anhalt-Dessau": 0.7214710039988753,
+        "Waldemar IV, Prince of Anhalt-Dessau": 0.7145988966407665,
+        "Ernest I, Prince of Anhalt-Dessau": 0.7138055891216476,
+        "Albert V, Prince of Anhalt-Dessau": 0.7072377876687488,
+        "Rudolph IV, Prince of Anhalt-Dessau": 0.6817973514041793,
+        "George II, Prince of Anhalt-Dessau": 0.6757569925912535,
+        "William Gustav of Anhalt-Dessau": 0.6555082444589159,
+        "Countess Henriette Catherine of Nassau": 0.6144573410406823
+      },
+      "hybrid_details": [
+        {
+          "title": "Joachim I, Prince of Anhalt-Dessau",
+          "semantic_score": 0.8091434157668158,
+          "entity_match": 1,
+          "matched_entities": [
+            "Anhalt-Dessau",
+            "Joachim I, Prince of Anhalt-Dessau"
+          ],
+          "hybrid_score": 0.9091434157668158
+        },
+        {
+          "title": "Sigismund II, Prince of Anhalt-Dessau",
+          "semantic_score": 0.7308286594395905,
+          "entity_match": 1,
+          "matched_entities": [
+            "Anhalt-Dessau"
+          ],
+          "hybrid_score": 0.8308286594395905
+        },
+        {
+          "title": "George I, Prince of Anhalt-Dessau",
+          "semantic_score": 0.7214710039988753,
+          "entity_match": 1,
+          "matched_entities": [
+            "Anhalt-Dessau"
+          ],
+          "hybrid_score": 0.8214710039988753
+        },
+        {
+          "title": "Waldemar IV, Prince of Anhalt-Dessau",
+          "semantic_score": 0.7145988966407665,
+          "entity_match": 1,
+          "matched_entities": [
+            "Anhalt-Dessau"
+          ],
+          "hybrid_score": 0.8145988966407665
+        },
+        {
+          "title": "Ernest I, Prince of Anhalt-Dessau",
+          "semantic_score": 0.7138055891216476,
+          "entity_match": 1,
+          "matched_entities": [
+            "Anhalt-Dessau"
+          ],
+          "hybrid_score": 0.8138055891216476
+        },
+        {
+          "title": "Albert V, Prince of Anhalt-Dessau",
+          "semantic_score": 0.7072377876687488,
+          "entity_match": 1,
+          "matched_entities": [
+            "Anhalt-Dessau"
+          ],
+          "hybrid_score": 0.8072377876687488
+        },
+        {
+          "title": "Rudolph IV, Prince of Anhalt-Dessau",
+          "semantic_score": 0.6817973514041793,
+          "entity_match": 1,
+          "matched_entities": [
+            "Anhalt-Dessau"
+          ],
+          "hybrid_score": 0.7817973514041793
+        },
+        {
+          "title": "George II, Prince of Anhalt-Dessau",
+          "semantic_score": 0.6757569925912535,
+          "entity_match": 1,
+          "matched_entities": [
+            "Anhalt-Dessau"
+          ],
+          "hybrid_score": 0.7757569925912535
+        },
+        {
+          "title": "William Gustav of Anhalt-Dessau",
+          "semantic_score": 0.6555082444589159,
+          "entity_match": 1,
+          "matched_entities": [
+            "Anhalt-Dessau"
+          ],
+          "hybrid_score": 0.7555082444589158
+        },
+        {
+          "title": "Countess Henriette Catherine of Nassau",
+          "semantic_score": 0.6144573410406823,
+          "entity_match": 1,
+          "matched_entities": [
+            "Anhalt-Dessau"
+          ],
+          "hybrid_score": 0.7144573410406823
+        }
+      ]
+    },
+    {
+      "id": "c0007a7a0bd911eba7f7acde48001122",
+      "question": "Which award the director of film Pataakha received?",
+      "gold_titles": [
+        "Pataakha",
+        "Vishal Bhardwaj"
+      ],
+      "query_entities": [
+        "Pataakha"
+      ],
+      "metrics": {
+        "bge": {
+          "recall@2": 1.0,
+          "recall@5": 1.0
+        },
+        "hybrid": {
+          "recall@2": 1.0,
+          "recall@5": 1.0
+        }
+      },
+      "semantic_ranking": [
+        "Pataakha",
+        "Vishal Bhardwaj",
+        "Olav Aaraas",
+        "Dana Blankstein",
+        "Peter Levin",
+        "Ian Barry (director)",
+        "Michael Govan",
+        "Etan Boritzer",
+        "John Farrell (businessman)",
+        "John Donatich"
+      ],
+      "hybrid_ranking": [
+        "Pataakha",
+        "Vishal Bhardwaj",
+        "Olav Aaraas",
+        "Dana Blankstein",
+        "Peter Levin",
+        "Ian Barry (director)",
+        "Michael Govan",
+        "Etan Boritzer",
+        "John Farrell (businessman)",
+        "John Donatich"
+      ],
+      "semantic_scores": {
+        "Pataakha": 0.7293597094579835,
+        "Vishal Bhardwaj": 0.6237858290579961,
+        "Olav Aaraas": 0.5123426558146699,
+        "Dana Blankstein": 0.49796918917003935,
+        "Peter Levin": 0.46004324106720185,
+        "Ian Barry (director)": 0.45800724001748333,
+        "Michael Govan": 0.429172439702414,
+        "Etan Boritzer": 0.39599505160359366,
+        "John Farrell (businessman)": 0.38961401074008356,
+        "John Donatich": 0.3810481295618179
+      },
+      "hybrid_details": [
+        {
+          "title": "Pataakha",
+          "semantic_score": 0.7293597094579835,
+          "entity_match": 1,
+          "matched_entities": [
+            "Pataakha"
+          ],
+          "hybrid_score": 0.8293597094579834
+        },
+        {
+          "title": "Vishal Bhardwaj",
+          "semantic_score": 0.6237858290579961,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.6237858290579961
+        },
+        {
+          "title": "Olav Aaraas",
+          "semantic_score": 0.5123426558146699,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.5123426558146699
+        },
+        {
+          "title": "Dana Blankstein",
+          "semantic_score": 0.49796918917003935,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.49796918917003935
+        },
+        {
+          "title": "Peter Levin",
+          "semantic_score": 0.46004324106720185,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.46004324106720185
+        },
+        {
+          "title": "Ian Barry (director)",
+          "semantic_score": 0.45800724001748333,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.45800724001748333
+        },
+        {
+          "title": "Michael Govan",
+          "semantic_score": 0.429172439702414,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.429172439702414
+        },
+        {
+          "title": "Etan Boritzer",
+          "semantic_score": 0.39599505160359366,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.39599505160359366
+        },
+        {
+          "title": "John Farrell (businessman)",
+          "semantic_score": 0.38961401074008356,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.38961401074008356
+        },
+        {
+          "title": "John Donatich",
+          "semantic_score": 0.3810481295618179,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.3810481295618179
+        }
+      ]
+    },
+    {
+      "id": "90934fd908dc11ebbd9cac1f6bf848b6",
+      "question": "Which film whose director is younger, Kiladigalu or He'S My Girl?",
+      "gold_titles": [
+        "Dwarakish",
+        "Gabrielle Beaumont",
+        "He's My Girl",
+        "Kiladigalu"
+      ],
+      "query_entities": [],
+      "metrics": {
+        "bge": {
+          "recall@2": 0.5,
+          "recall@5": 0.75
+        },
+        "hybrid": {
+          "recall@2": 0.5,
+          "recall@5": 0.75
+        }
+      },
+      "semantic_ranking": [
+        "Kiladigalu",
+        "He's My Girl",
+        "He Ain't Heavy, He's My Father",
+        "Dwarakish",
+        "Leni Harper",
+        "La Bestia humana",
+        "Gabrielle Beaumont",
+        "Warren Stacey",
+        "Miloš Zličić",
+        "Vadim Vlasov"
+      ],
+      "hybrid_ranking": [
+        "Kiladigalu",
+        "He's My Girl",
+        "He Ain't Heavy, He's My Father",
+        "Dwarakish",
+        "Leni Harper",
+        "La Bestia humana",
+        "Gabrielle Beaumont",
+        "Warren Stacey",
+        "Miloš Zličić",
+        "Vadim Vlasov"
+      ],
+      "semantic_scores": {
+        "Kiladigalu": 0.6368821153698697,
+        "He's My Girl": 0.5344869674192432,
+        "He Ain't Heavy, He's My Father": 0.4569497164597805,
+        "Dwarakish": 0.3938877985446271,
+        "Leni Harper": 0.38618468810746637,
+        "La Bestia humana": 0.37632412801541015,
+        "Gabrielle Beaumont": 0.36748591075678794,
+        "Warren Stacey": 0.34492296956932983,
+        "Miloš Zličić": 0.31004870509747434,
+        "Vadim Vlasov": 0.27124770598448134
+      },
+      "hybrid_details": [
+        {
+          "title": "Kiladigalu",
+          "semantic_score": 0.6368821153698697,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.6368821153698697
+        },
+        {
+          "title": "He's My Girl",
+          "semantic_score": 0.5344869674192432,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.5344869674192432
+        },
+        {
+          "title": "He Ain't Heavy, He's My Father",
+          "semantic_score": 0.4569497164597805,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.4569497164597805
+        },
+        {
+          "title": "Dwarakish",
+          "semantic_score": 0.3938877985446271,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.3938877985446271
+        },
+        {
+          "title": "Leni Harper",
+          "semantic_score": 0.38618468810746637,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.38618468810746637
+        },
+        {
+          "title": "La Bestia humana",
+          "semantic_score": 0.37632412801541015,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.37632412801541015
+        },
+        {
+          "title": "Gabrielle Beaumont",
+          "semantic_score": 0.36748591075678794,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.36748591075678794
+        },
+        {
+          "title": "Warren Stacey",
+          "semantic_score": 0.34492296956932983,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.34492296956932983
+        },
+        {
+          "title": "Miloš Zličić",
+          "semantic_score": 0.31004870509747434,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.31004870509747434
+        },
+        {
+          "title": "Vadim Vlasov",
+          "semantic_score": 0.27124770598448134,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.27124770598448134
+        }
+      ]
+    },
+    {
+      "id": "8d18786e086a11ebbd5fac1f6bf848b6",
+      "question": "Which film whose director is younger, Dagudu Moothalu or Port Of Seven Seas?",
+      "gold_titles": [
+        "Adurthi Subba Rao",
+        "Dagudu Moothalu",
+        "James Whale",
+        "Port of Seven Seas"
+      ],
+      "query_entities": [
+        "Dagudu Moothalu"
+      ],
+      "metrics": {
+        "bge": {
+          "recall@2": 0.5,
+          "recall@5": 0.75
+        },
+        "hybrid": {
+          "recall@2": 0.5,
+          "recall@5": 0.75
+        }
+      },
+      "semantic_ranking": [
+        "Dagudu Moothalu",
+        "Port of Seven Seas",
+        "Adurthi Subba Rao",
+        "Avan Pithana?",
+        "Raiders of the Seven Seas",
+        "James Whale",
+        "Jwaar Bhata",
+        "La Bestia humana",
+        "Vadim Vlasov",
+        "Miloš Zličić"
+      ],
+      "hybrid_ranking": [
+        "Dagudu Moothalu",
+        "Port of Seven Seas",
+        "Avan Pithana?",
+        "Jwaar Bhata",
+        "Adurthi Subba Rao",
+        "Raiders of the Seven Seas",
+        "James Whale",
+        "La Bestia humana",
+        "Vadim Vlasov",
+        "Miloš Zličić"
+      ],
+      "semantic_scores": {
+        "Dagudu Moothalu": 0.6220340909772433,
+        "Port of Seven Seas": 0.6121973423073551,
+        "Adurthi Subba Rao": 0.4870058561351728,
+        "Avan Pithana?": 0.47777786575508935,
+        "Raiders of the Seven Seas": 0.47636525373504784,
+        "James Whale": 0.4620708695778336,
+        "Jwaar Bhata": 0.4545640094792894,
+        "La Bestia humana": 0.3684588360622597,
+        "Vadim Vlasov": 0.34661921919524874,
+        "Miloš Zličić": 0.3255779422872824
+      },
+      "hybrid_details": [
+        {
+          "title": "Dagudu Moothalu",
+          "semantic_score": 0.6220340909772433,
+          "entity_match": 1,
+          "matched_entities": [
+            "Dagudu Moothalu"
+          ],
+          "hybrid_score": 0.7220340909772432
+        },
+        {
+          "title": "Port of Seven Seas",
+          "semantic_score": 0.6121973423073551,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.6121973423073551
+        },
+        {
+          "title": "Avan Pithana?",
+          "semantic_score": 0.47777786575508935,
+          "entity_match": 1,
+          "matched_entities": [
+            "Dagudu Moothalu"
+          ],
+          "hybrid_score": 0.5777778657550894
+        },
+        {
+          "title": "Jwaar Bhata",
+          "semantic_score": 0.4545640094792894,
+          "entity_match": 1,
+          "matched_entities": [
+            "Dagudu Moothalu"
+          ],
+          "hybrid_score": 0.5545640094792894
+        },
+        {
+          "title": "Adurthi Subba Rao",
+          "semantic_score": 0.4870058561351728,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.4870058561351728
+        },
+        {
+          "title": "Raiders of the Seven Seas",
+          "semantic_score": 0.47636525373504784,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.47636525373504784
+        },
+        {
+          "title": "James Whale",
+          "semantic_score": 0.4620708695778336,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.4620708695778336
+        },
+        {
+          "title": "La Bestia humana",
+          "semantic_score": 0.3684588360622597,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.3684588360622597
+        },
+        {
+          "title": "Vadim Vlasov",
+          "semantic_score": 0.34661921919524874,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.34661921919524874
+        },
+        {
+          "title": "Miloš Zličić",
+          "semantic_score": 0.3255779422872824,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.3255779422872824
+        }
+      ]
+    },
+    {
+      "id": "e28d440408ca11ebbd92ac1f6bf848b6",
+      "question": "Which film whose director was born first, 11 Harrowhouse or A Little Sister Of Everybody?",
+      "gold_titles": [
+        "11 Harrowhouse",
+        "A Little Sister of Everybody",
+        "Aram Avakian",
+        "Robert Thornby"
+      ],
+      "query_entities": [
+        "A Little Sister of Everybody"
+      ],
+      "metrics": {
+        "bge": {
+          "recall@2": 0.5,
+          "recall@5": 1.0
+        },
+        "hybrid": {
+          "recall@2": 0.5,
+          "recall@5": 1.0
+        }
+      },
+      "semantic_ranking": [
+        "11 Harrowhouse",
+        "A Little Sister of Everybody",
+        "Little Sister (1995 film)",
+        "Aram Avakian",
+        "Robert Thornby",
+        "Ringo-en no shōjo",
+        "Hartley Lobban",
+        "Wale Adebanwi",
+        "Henry Moore (cricketer)",
+        "John McMahon (Surrey and Somerset cricketer)"
+      ],
+      "hybrid_ranking": [
+        "11 Harrowhouse",
+        "A Little Sister of Everybody",
+        "Little Sister (1995 film)",
+        "Aram Avakian",
+        "Robert Thornby",
+        "Ringo-en no shōjo",
+        "Hartley Lobban",
+        "Wale Adebanwi",
+        "Henry Moore (cricketer)",
+        "John McMahon (Surrey and Somerset cricketer)"
+      ],
+      "semantic_scores": {
+        "11 Harrowhouse": 0.6353782062548163,
+        "A Little Sister of Everybody": 0.5654763614488106,
+        "Little Sister (1995 film)": 0.5153677002587103,
+        "Aram Avakian": 0.4537376863992454,
+        "Robert Thornby": 0.3762259478859271,
+        "Ringo-en no shōjo": 0.3234095098577317,
+        "Hartley Lobban": 0.3078300196235451,
+        "Wale Adebanwi": 0.2880439556663069,
+        "Henry Moore (cricketer)": 0.28515184840686253,
+        "John McMahon (Surrey and Somerset cricketer)": 0.27612871834054736
+      },
+      "hybrid_details": [
+        {
+          "title": "11 Harrowhouse",
+          "semantic_score": 0.6353782062548163,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.6353782062548163
+        },
+        {
+          "title": "A Little Sister of Everybody",
+          "semantic_score": 0.5654763614488106,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.5654763614488106
+        },
+        {
+          "title": "Little Sister (1995 film)",
+          "semantic_score": 0.5153677002587103,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.5153677002587103
+        },
+        {
+          "title": "Aram Avakian",
+          "semantic_score": 0.4537376863992454,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.4537376863992454
+        },
+        {
+          "title": "Robert Thornby",
+          "semantic_score": 0.3762259478859271,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.3762259478859271
+        },
+        {
+          "title": "Ringo-en no shōjo",
+          "semantic_score": 0.3234095098577317,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.3234095098577317
+        },
+        {
+          "title": "Hartley Lobban",
+          "semantic_score": 0.3078300196235451,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.3078300196235451
+        },
+        {
+          "title": "Wale Adebanwi",
+          "semantic_score": 0.2880439556663069,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.2880439556663069
+        },
+        {
+          "title": "Henry Moore (cricketer)",
+          "semantic_score": 0.28515184840686253,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.28515184840686253
+        },
+        {
+          "title": "John McMahon (Surrey and Somerset cricketer)",
+          "semantic_score": 0.27612871834054736,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.27612871834054736
+        }
+      ]
+    },
+    {
+      "id": "e1ae74be0bda11eba7f7acde48001122",
+      "question": "Where did the performer of song Girlfriend (Alicia Keys Song) study?",
+      "gold_titles": [
+        "Alicia Keys",
+        "Girlfriend (Alicia Keys song)"
+      ],
+      "query_entities": [
+        "Alicia Keys",
+        "Girlfriend (Alicia Keys song)"
+      ],
+      "metrics": {
+        "bge": {
+          "recall@2": 1.0,
+          "recall@5": 1.0
+        },
+        "hybrid": {
+          "recall@2": 1.0,
+          "recall@5": 1.0
+        }
+      },
+      "semantic_ranking": [
+        "Girlfriend (Alicia Keys song)",
+        "Alicia Keys",
+        "Astrid North",
+        "Kristian Leontiou",
+        "Dáithí Sproule",
+        "O Valencia!",
+        "Bernie Bonvoisin",
+        "Billy Milano",
+        "Panda (Astro song)",
+        "Caspar Babypants"
+      ],
+      "hybrid_ranking": [
+        "Girlfriend (Alicia Keys song)",
+        "Alicia Keys",
+        "Astrid North",
+        "Kristian Leontiou",
+        "Dáithí Sproule",
+        "O Valencia!",
+        "Bernie Bonvoisin",
+        "Billy Milano",
+        "Panda (Astro song)",
+        "Caspar Babypants"
+      ],
+      "semantic_scores": {
+        "Girlfriend (Alicia Keys song)": 0.721947399418452,
+        "Alicia Keys": 0.6670694376659624,
+        "Astrid North": 0.5406649639827327,
+        "Kristian Leontiou": 0.5178817471663864,
+        "Dáithí Sproule": 0.4972385724397041,
+        "O Valencia!": 0.4971056417570502,
+        "Bernie Bonvoisin": 0.4952906451373199,
+        "Billy Milano": 0.45852603618605076,
+        "Panda (Astro song)": 0.41394255082012793,
+        "Caspar Babypants": 0.4013029930226634
+      },
+      "hybrid_details": [
+        {
+          "title": "Girlfriend (Alicia Keys song)",
+          "semantic_score": 0.721947399418452,
+          "entity_match": 1,
+          "matched_entities": [
+            "Alicia Keys"
+          ],
+          "hybrid_score": 0.821947399418452
+        },
+        {
+          "title": "Alicia Keys",
+          "semantic_score": 0.6670694376659624,
+          "entity_match": 1,
+          "matched_entities": [
+            "Alicia Keys"
+          ],
+          "hybrid_score": 0.7670694376659624
+        },
+        {
+          "title": "Astrid North",
+          "semantic_score": 0.5406649639827327,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.5406649639827327
+        },
+        {
+          "title": "Kristian Leontiou",
+          "semantic_score": 0.5178817471663864,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.5178817471663864
+        },
+        {
+          "title": "Dáithí Sproule",
+          "semantic_score": 0.4972385724397041,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.4972385724397041
+        },
+        {
+          "title": "O Valencia!",
+          "semantic_score": 0.4971056417570502,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.4971056417570502
+        },
+        {
+          "title": "Bernie Bonvoisin",
+          "semantic_score": 0.4952906451373199,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.4952906451373199
+        },
+        {
+          "title": "Billy Milano",
+          "semantic_score": 0.45852603618605076,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.45852603618605076
+        },
+        {
+          "title": "Panda (Astro song)",
+          "semantic_score": 0.41394255082012793,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.41394255082012793
+        },
+        {
+          "title": "Caspar Babypants",
+          "semantic_score": 0.4013029930226634,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.4013029930226634
+        }
+      ]
+    },
+    {
+      "id": "a5e94ab0086711ebbd5eac1f6bf848b6",
+      "question": "Which film has the director died later, La Muerte En El Desfiladero or O, Brazen Age?",
+      "gold_titles": [
+        "Alexander Carson",
+        "Chano Urueta",
+        "La Muerte en el desfiladero",
+        "O, Brazen Age"
+      ],
+      "query_entities": [
+        "O, Brazen Age"
+      ],
+      "metrics": {
+        "bge": {
+          "recall@2": 0.5,
+          "recall@5": 0.5
+        },
+        "hybrid": {
+          "recall@2": 0.5,
+          "recall@5": 0.5
+        }
+      },
+      "semantic_ranking": [
+        "La Muerte en el desfiladero",
+        "O, Brazen Age",
+        "Del brazo con la muerte",
+        "La Muerte en las calles",
+        "La Muerte está mintiendo",
+        "Dos en el mundo",
+        "Chano Urueta",
+        "La Muerte flota en el río",
+        "En el gran circo",
+        "Alexander Carson"
+      ],
+      "hybrid_ranking": [
+        "O, Brazen Age",
+        "La Muerte en el desfiladero",
+        "Del brazo con la muerte",
+        "La Muerte en las calles",
+        "La Muerte está mintiendo",
+        "Dos en el mundo",
+        "Chano Urueta",
+        "La Muerte flota en el río",
+        "En el gran circo",
+        "Alexander Carson"
+      ],
+      "semantic_scores": {
+        "La Muerte en el desfiladero": 0.6271291543065144,
+        "O, Brazen Age": 0.6119332187723483,
+        "Del brazo con la muerte": 0.5243820709671867,
+        "La Muerte en las calles": 0.5133085345902201,
+        "La Muerte está mintiendo": 0.4982128915263751,
+        "Dos en el mundo": 0.4861916720630262,
+        "Chano Urueta": 0.4801340244695878,
+        "La Muerte flota en el río": 0.47402218056261086,
+        "En el gran circo": 0.4319223003322284,
+        "Alexander Carson": 0.3301719017913195
+      },
+      "hybrid_details": [
+        {
+          "title": "O, Brazen Age",
+          "semantic_score": 0.6119332187723483,
+          "entity_match": 1,
+          "matched_entities": [
+            "O, Brazen Age"
+          ],
+          "hybrid_score": 0.7119332187723483
+        },
+        {
+          "title": "La Muerte en el desfiladero",
+          "semantic_score": 0.6271291543065144,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.6271291543065144
+        },
+        {
+          "title": "Del brazo con la muerte",
+          "semantic_score": 0.5243820709671867,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.5243820709671867
+        },
+        {
+          "title": "La Muerte en las calles",
+          "semantic_score": 0.5133085345902201,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.5133085345902201
+        },
+        {
+          "title": "La Muerte está mintiendo",
+          "semantic_score": 0.4982128915263751,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.4982128915263751
+        },
+        {
+          "title": "Dos en el mundo",
+          "semantic_score": 0.4861916720630262,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.4861916720630262
+        },
+        {
+          "title": "Chano Urueta",
+          "semantic_score": 0.4801340244695878,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.4801340244695878
+        },
+        {
+          "title": "La Muerte flota en el río",
+          "semantic_score": 0.47402218056261086,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.47402218056261086
+        },
+        {
+          "title": "En el gran circo",
+          "semantic_score": 0.4319223003322284,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.4319223003322284
+        },
+        {
+          "title": "Alexander Carson",
+          "semantic_score": 0.3301719017913195,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.3301719017913195
+        }
+      ]
+    },
+    {
+      "id": "9509d38c0bdb11eba7f7acde48001122",
+      "question": "When is the creator of Holland'S Next Top Model 's birthday?",
+      "gold_titles": [
+        "Holland's Next Top Model",
+        "Tyra Banks"
+      ],
+      "query_entities": [
+        "Holland"
+      ],
+      "metrics": {
+        "bge": {
+          "recall@2": 0.5,
+          "recall@5": 0.5
+        },
+        "hybrid": {
+          "recall@2": 0.5,
+          "recall@5": 0.5
+        }
+      },
+      "semantic_ranking": [
+        "Holland's Next Top Model",
+        "Loiza Lamers",
+        "Ananda Marchildon",
+        "Benelux' Next Top Model",
+        "Cecile Sinclair",
+        "Kim Feenstra",
+        "Patricia van der Vliet",
+        "Mariana Verkerk",
+        "Tyra Banks",
+        "Top Model (French TV series)"
+      ],
+      "hybrid_ranking": [
+        "Holland's Next Top Model",
+        "Loiza Lamers",
+        "Mariana Verkerk",
+        "Ananda Marchildon",
+        "Benelux' Next Top Model",
+        "Cecile Sinclair",
+        "Kim Feenstra",
+        "Patricia van der Vliet",
+        "Tyra Banks",
+        "Top Model (French TV series)"
+      ],
+      "semantic_scores": {
+        "Holland's Next Top Model": 0.7093525879334839,
+        "Loiza Lamers": 0.6883561403096152,
+        "Ananda Marchildon": 0.677409879814814,
+        "Benelux' Next Top Model": 0.6689275934492043,
+        "Cecile Sinclair": 0.6689216634168395,
+        "Kim Feenstra": 0.6481250862867207,
+        "Patricia van der Vliet": 0.6469018485182296,
+        "Mariana Verkerk": 0.5927218474344629,
+        "Tyra Banks": 0.5358765964417637,
+        "Top Model (French TV series)": 0.5135851102418595
+      },
+      "hybrid_details": [
+        {
+          "title": "Holland's Next Top Model",
+          "semantic_score": 0.7093525879334839,
+          "entity_match": 1,
+          "matched_entities": [
+            "Holland"
+          ],
+          "hybrid_score": 0.8093525879334839
+        },
+        {
+          "title": "Loiza Lamers",
+          "semantic_score": 0.6883561403096152,
+          "entity_match": 1,
+          "matched_entities": [
+            "Holland"
+          ],
+          "hybrid_score": 0.7883561403096152
+        },
+        {
+          "title": "Mariana Verkerk",
+          "semantic_score": 0.5927218474344629,
+          "entity_match": 1,
+          "matched_entities": [
+            "Holland"
+          ],
+          "hybrid_score": 0.6927218474344629
+        },
+        {
+          "title": "Ananda Marchildon",
+          "semantic_score": 0.677409879814814,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.677409879814814
+        },
+        {
+          "title": "Benelux' Next Top Model",
+          "semantic_score": 0.6689275934492043,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.6689275934492043
+        },
+        {
+          "title": "Cecile Sinclair",
+          "semantic_score": 0.6689216634168395,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.6689216634168395
+        },
+        {
+          "title": "Kim Feenstra",
+          "semantic_score": 0.6481250862867207,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.6481250862867207
+        },
+        {
+          "title": "Patricia van der Vliet",
+          "semantic_score": 0.6469018485182296,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.6469018485182296
+        },
+        {
+          "title": "Tyra Banks",
+          "semantic_score": 0.5358765964417637,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.5358765964417637
+        },
+        {
+          "title": "Top Model (French TV series)",
+          "semantic_score": 0.5135851102418595,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.5135851102418595
+        }
+      ]
+    },
+    {
+      "id": "cecadcce0bdb11eba7f7acde48001122",
+      "question": "Where was the performer of song Suicide Social born?",
+      "gold_titles": [
+        "Orelsan",
+        "Suicide social"
+      ],
+      "query_entities": [
+        "Suicide social"
+      ],
+      "metrics": {
+        "bge": {
+          "recall@2": 0.5,
+          "recall@5": 1.0
+        },
+        "hybrid": {
+          "recall@2": 0.5,
+          "recall@5": 1.0
+        }
+      },
+      "semantic_ranking": [
+        "Suicide social",
+        "Kristian Leontiou",
+        "Bernie Bonvoisin",
+        "Astrid North",
+        "Orelsan",
+        "Jim Bob",
+        "Billy Milano",
+        "Dáithí Sproule",
+        "Szilvia Péter Szabó",
+        "Caspar Babypants"
+      ],
+      "hybrid_ranking": [
+        "Suicide social",
+        "Kristian Leontiou",
+        "Bernie Bonvoisin",
+        "Astrid North",
+        "Orelsan",
+        "Jim Bob",
+        "Billy Milano",
+        "Dáithí Sproule",
+        "Szilvia Péter Szabó",
+        "Caspar Babypants"
+      ],
+      "semantic_scores": {
+        "Suicide social": 0.7019212340473677,
+        "Kristian Leontiou": 0.5420663183682148,
+        "Bernie Bonvoisin": 0.5084942720520671,
+        "Astrid North": 0.5072178076474806,
+        "Orelsan": 0.5066289103837393,
+        "Jim Bob": 0.4988169172046841,
+        "Billy Milano": 0.4954210794131082,
+        "Dáithí Sproule": 0.48313696144128315,
+        "Szilvia Péter Szabó": 0.4816148216539068,
+        "Caspar Babypants": 0.4434592355316823
+      },
+      "hybrid_details": [
+        {
+          "title": "Suicide social",
+          "semantic_score": 0.7019212340473677,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.7019212340473677
+        },
+        {
+          "title": "Kristian Leontiou",
+          "semantic_score": 0.5420663183682148,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.5420663183682148
+        },
+        {
+          "title": "Bernie Bonvoisin",
+          "semantic_score": 0.5084942720520671,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.5084942720520671
+        },
+        {
+          "title": "Astrid North",
+          "semantic_score": 0.5072178076474806,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.5072178076474806
+        },
+        {
+          "title": "Orelsan",
+          "semantic_score": 0.5066289103837393,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.5066289103837393
+        },
+        {
+          "title": "Jim Bob",
+          "semantic_score": 0.4988169172046841,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.4988169172046841
+        },
+        {
+          "title": "Billy Milano",
+          "semantic_score": 0.4954210794131082,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.4954210794131082
+        },
+        {
+          "title": "Dáithí Sproule",
+          "semantic_score": 0.48313696144128315,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.48313696144128315
+        },
+        {
+          "title": "Szilvia Péter Szabó",
+          "semantic_score": 0.4816148216539068,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.4816148216539068
+        },
+        {
+          "title": "Caspar Babypants",
+          "semantic_score": 0.4434592355316823,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.4434592355316823
+        }
+      ]
+    },
+    {
+      "id": "d667e18f08d911ebbd9cac1f6bf848b6",
+      "question": "Which film has the director who was born earlier, The Marseille Contract or Strangers Of The Night?",
+      "gold_titles": [
+        "Fred Niblo",
+        "Robert Parrish",
+        "Strangers of the Night",
+        "The Marseille Contract"
+      ],
+      "query_entities": [],
+      "metrics": {
+        "bge": {
+          "recall@2": 0.25,
+          "recall@5": 0.5
+        },
+        "hybrid": {
+          "recall@2": 0.25,
+          "recall@5": 0.5
+        }
+      },
+      "semantic_ranking": [
+        "The Marseille Contract",
+        "Strangers of the Evening",
+        "Strangers of the Night",
+        "Captain Applejack",
+        "Ben Palmer",
+        "Robert Parrish",
+        "Rumbi Katedza",
+        "Hassan Zee",
+        "Fred Niblo",
+        "Edward Yates"
+      ],
+      "hybrid_ranking": [
+        "The Marseille Contract",
+        "Strangers of the Evening",
+        "Strangers of the Night",
+        "Captain Applejack",
+        "Ben Palmer",
+        "Robert Parrish",
+        "Rumbi Katedza",
+        "Hassan Zee",
+        "Fred Niblo",
+        "Edward Yates"
+      ],
+      "semantic_scores": {
+        "The Marseille Contract": 0.6556835961426984,
+        "Strangers of the Evening": 0.6084311359517945,
+        "Strangers of the Night": 0.5986536507961192,
+        "Captain Applejack": 0.452148780598475,
+        "Ben Palmer": 0.44992482982602305,
+        "Robert Parrish": 0.4363523518095132,
+        "Rumbi Katedza": 0.42002645041588316,
+        "Hassan Zee": 0.4199171975452732,
+        "Fred Niblo": 0.3636388396615335,
+        "Edward Yates": 0.3553738849198423
+      },
+      "hybrid_details": [
+        {
+          "title": "The Marseille Contract",
+          "semantic_score": 0.6556835961426984,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.6556835961426984
+        },
+        {
+          "title": "Strangers of the Evening",
+          "semantic_score": 0.6084311359517945,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.6084311359517945
+        },
+        {
+          "title": "Strangers of the Night",
+          "semantic_score": 0.5986536507961192,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.5986536507961192
+        },
+        {
+          "title": "Captain Applejack",
+          "semantic_score": 0.452148780598475,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.452148780598475
+        },
+        {
+          "title": "Ben Palmer",
+          "semantic_score": 0.44992482982602305,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.44992482982602305
+        },
+        {
+          "title": "Robert Parrish",
+          "semantic_score": 0.4363523518095132,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.4363523518095132
+        },
+        {
+          "title": "Rumbi Katedza",
+          "semantic_score": 0.42002645041588316,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.42002645041588316
+        },
+        {
+          "title": "Hassan Zee",
+          "semantic_score": 0.4199171975452732,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.4199171975452732
+        },
+        {
+          "title": "Fred Niblo",
+          "semantic_score": 0.3636388396615335,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.3636388396615335
+        },
+        {
+          "title": "Edward Yates",
+          "semantic_score": 0.3553738849198423,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.3553738849198423
+        }
+      ]
+    },
+    {
+      "id": "64efc0e908b211ebbd85ac1f6bf848b6",
+      "question": "Which film has the director who was born earlier, Face Of A Fugitive or Cage Of Gold?",
+      "gold_titles": [
+        "Basil Dearden",
+        "Cage of Gold",
+        "Face of a Fugitive",
+        "Paul Wendkos"
+      ],
+      "query_entities": [
+        "Cage of Gold"
+      ],
+      "metrics": {
+        "bge": {
+          "recall@2": 0.5,
+          "recall@5": 0.5
+        },
+        "hybrid": {
+          "recall@2": 0.5,
+          "recall@5": 0.5
+        }
+      },
+      "semantic_ranking": [
+        "Cage of Gold",
+        "Face of a Fugitive",
+        "Cage of Evil",
+        "The Ravine of Death",
+        "Chavez Cage of Glory",
+        "Edward Yates",
+        "Paul Wendkos",
+        "Hassan Zee",
+        "Rumbi Katedza",
+        "Basil Dearden"
+      ],
+      "hybrid_ranking": [
+        "Cage of Gold",
+        "Face of a Fugitive",
+        "Cage of Evil",
+        "The Ravine of Death",
+        "Chavez Cage of Glory",
+        "Edward Yates",
+        "Paul Wendkos",
+        "Hassan Zee",
+        "Rumbi Katedza",
+        "Basil Dearden"
+      ],
+      "semantic_scores": {
+        "Cage of Gold": 0.6571308946985123,
+        "Face of a Fugitive": 0.6546260430947923,
+        "Cage of Evil": 0.5964850616084052,
+        "The Ravine of Death": 0.5530407149201791,
+        "Chavez Cage of Glory": 0.5496346205472341,
+        "Edward Yates": 0.45865491486637844,
+        "Paul Wendkos": 0.4572005390796577,
+        "Hassan Zee": 0.4546803394810499,
+        "Rumbi Katedza": 0.4279082692542672,
+        "Basil Dearden": 0.4066620494259555
+      },
+      "hybrid_details": [
+        {
+          "title": "Cage of Gold",
+          "semantic_score": 0.6571308946985123,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.6571308946985123
+        },
+        {
+          "title": "Face of a Fugitive",
+          "semantic_score": 0.6546260430947923,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.6546260430947923
+        },
+        {
+          "title": "Cage of Evil",
+          "semantic_score": 0.5964850616084052,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.5964850616084052
+        },
+        {
+          "title": "The Ravine of Death",
+          "semantic_score": 0.5530407149201791,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.5530407149201791
+        },
+        {
+          "title": "Chavez Cage of Glory",
+          "semantic_score": 0.5496346205472341,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.5496346205472341
+        },
+        {
+          "title": "Edward Yates",
+          "semantic_score": 0.45865491486637844,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.45865491486637844
+        },
+        {
+          "title": "Paul Wendkos",
+          "semantic_score": 0.4572005390796577,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.4572005390796577
+        },
+        {
+          "title": "Hassan Zee",
+          "semantic_score": 0.4546803394810499,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.4546803394810499
+        },
+        {
+          "title": "Rumbi Katedza",
+          "semantic_score": 0.4279082692542672,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.4279082692542672
+        },
+        {
+          "title": "Basil Dearden",
+          "semantic_score": 0.4066620494259555,
+          "entity_match": 0,
+          "matched_entities": [],
+          "hybrid_score": 0.4066620494259555
+        }
+      ]
+    }
+  ]
+}

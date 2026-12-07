@@ -1,0 +1,41 @@
+{
+  "configuration": {
+    "dataset_name": "2wiki",
+    "subset_label": "2wiki_dev_500",
+    "num_examples": 500,
+    "casefold": false,
+    "git_commit": "2d5bf6fd153019cbeff061937caeb581bc7436f6"
+  },
+  "question_level": {
+    "any_overlap": 280,
+    "gold_overlap": 259,
+    "distractor_overlap": 106,
+    "gold_only": 174,
+    "distractor_only": 21,
+    "both": 85,
+    "none": 220
+  },
+  "query_entity_level": {
+    "total": 474,
+    "found_anywhere": 336,
+    "found_in_gold": 308,
+    "found_in_distractors": 113
+  },
+  "document_level": {
+    "gold_total": 1202,
+    "gold_with_query_overlap": 335,
+    "distractor_total": 3798,
+    "distractor_with_query_overlap": 234
+  },
+  "gold_coverage_per_question": {
+    "all_gold_covered": 59,
+    "exactly_one_gold_covered": 186,
+    "zero_gold_covered": 241
+  },
+  "uncovered_gold_diagnostics": {
+    "uncovered_gold_docs_total": 867,
+    "matched_by_query_entity_via_title": 160,
+    "bridged_by_other_gold_doc_entities": 393
+  },
+  "missing_document_annotations": 0
+}

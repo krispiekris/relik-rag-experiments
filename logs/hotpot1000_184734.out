@@ -1,0 +1,101 @@
+Job ID: 184734
+Node: hpc01
+Started: Wed Oct 28 07:13:09 PM EET 2026
+Wed Oct 28 19:13:11 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 580.178.04             Driver Version: 580.178.04     CUDA Version: 13.0     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA A100 80GB PCIe          Off |   00000000:CA:00.0 Off |                   On |
+| N/A   30C    P0             72W /  300W |     143MiB /  81920MiB |     N/A      Default |
+|                                         |                        |              Enabled |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| MIG devices:                                                                            |
++------------------+----------------------------------+-----------+-----------------------+
+| GPU  GI  CI  MIG |              Shared Memory-Usage |        Vol|        Shared         |
+|      ID  ID  Dev |                Shared BAR1-Usage | SM     Unc| CE ENC  DEC  OFA  JPG |
+|                  |                                  |        ECC|                       |
+|==================+==================================+===========+=======================|
+|  0    3   0   0  |              36MiB / 19968MiB    | 14      0 |  1   0    1    0    0 |
+|                  |               0MiB / 12271MiB    |           |                       |
++------------------+----------------------------------+-----------+-----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+================================================================================
+LOADING DATASET
+================================================================================
+Loading 1000 HotpotQA validation examples...
+Loaded 1000 examples.
+
+================================================================================
+LOADING BGE
+================================================================================
+BGE loaded.
+
+================================================================================
+LOADING RELIK CACHE
+================================================================================
+Loaded cached annotations for 100 examples.
+
+================================================================================
+LOADING RELIK
+================================================================================
+900 examples still require Relik annotation.
+                ___              __         
+               /\_ \      __    /\ \        
+ _ __     __   \//\ \    /\_\   \ \ \/'\    
+/\`'__\ /'__`\   \ \ \   \/\ \   \ \ , <    
+\ \ \/ /\  __/    \_\ \_  \ \ \   \ \ \\`\  
+ \ \_\ \ \____\   /\____\  \ \_\   \ \_\ \_\
+  \/_/  \/____/   \/____/   \/_/    \/_/\/_/
+                                            
+                                            
+
+[2026-10-28 19:13:54,867] [INFO] [relik.inference.annotator.from_pretrained:700] [PID:1321111] [RANK:0] Loading Relik from sapienzanlp/relik-entity-linking-large[39m
+[2026-10-28 19:13:54,870] [INFO] [relik.inference.annotator.from_pretrained:701] [PID:1321111] [RANK:0] {
+    '_target_': 'relik.inference.annotator.Relik',
+    'index': {
+        'span': {
+            '_target_': 'relik.retriever.indexers.inmemory.InMemoryDocumentIndex.from_pretrained',
+            'name_or_path': 'sapienzanlp/relik-retriever-e5-base-v2-aida-blink-wikipedia-index',
+        },
+    },
+    'metadata_fields': [],
+    'reader': {
+        '_target_': 'relik.reader.pytorch_modules.span.RelikReaderForSpanExtraction',
+        'transformer_model': 'sapienzanlp/relik-reader-deberta-v3-large-aida',
+        'use_nme': True,
+    },
+    'retriever': {
+        'span': {
+            '_target_': 'relik.retriever.pytorch_modules.model.GoldenRetriever',
+            'question_encoder': 'sapienzanlp/relik-retriever-e5-base-v2-aida-blink-encoder',
+        },
+    },
+    'task': 'SPAN',
+    'top_k': 100,
+    'window_size': 32,
+    'window_stride': 16,
+}[39m
+[2026-10-28 19:14:00,523] [INFO] [relik.retriever.indexers.base.from_pretrained:484] [PID:1321111] [RANK:0] Loading Index from config:[39m
+[2026-10-28 19:14:00,525] [INFO] [relik.retriever.indexers.base.from_pretrained:485] [PID:1321111] [RANK:0] {
+    '_target_': 'relik.retriever.indexers.inmemory.InMemoryDocumentIndex',
+    'device': 'cuda',
+    'metadata_fields': ['definition'],
+    'name_or_path': 'sapienzanlp/relik-retriever-e5-base-v2-aida-blink-wikipedia-index',
+    'precision': None,
+    'separator': ' <def> ',
+    'use_faiss': False,
+}[39m
+[2026-10-28 19:14:00,526] [INFO] [relik.retriever.indexers.base.from_pretrained:492] [PID:1321111] [RANK:0] Loading documents from /home/chris.panagiotop/.cache/huggingface/hub/models--sapienzanlp--relik-retriever-e5-base-v2-aida-blink-wikipedia-index/snapshots/ffbe8d150afbc59caa3479e53834c027831908be/documents.jsonl[39m

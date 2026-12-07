@@ -1,0 +1,146 @@
+{
+  "configuration": {
+    "dataset_name": "2wiki",
+    "subset_label": "2wiki_dev_500",
+    "mode": "bridge_2hop",
+    "seed_k": 2,
+    "num_examples": 500,
+    "git_commit": "2d5bf6fd153019cbeff061937caeb581bc7436f6"
+  },
+  "bge_baseline": {
+    "recall@2": 0.7015,
+    "recall@5": 0.8895
+  },
+  "results": [
+    {
+      "beta": 0.0,
+      "recall@2": 0.7015,
+      "delta@2": 0.0,
+      "wins@2": 0,
+      "losses@2": 0,
+      "ties@2": 500,
+      "recall@5": 0.8895,
+      "delta@5": 0.0,
+      "wins@5": 0,
+      "losses@5": 0,
+      "ties@5": 500
+    },
+    {
+      "beta": 0.01,
+      "recall@2": 0.7155,
+      "delta@2": 0.014000000000000012,
+      "wins@2": 16,
+      "losses@2": 2,
+      "ties@2": 482,
+      "recall@5": 0.9005,
+      "delta@5": 0.01100000000000001,
+      "wins@5": 13,
+      "losses@5": 0,
+      "ties@5": 487
+    },
+    {
+      "beta": 0.025,
+      "recall@2": 0.7315,
+      "delta@2": 0.030000000000000027,
+      "wins@2": 34,
+      "losses@2": 4,
+      "ties@2": 462,
+      "recall@5": 0.9125,
+      "delta@5": 0.02300000000000002,
+      "wins@5": 31,
+      "losses@5": 0,
+      "ties@5": 469
+    },
+    {
+      "beta": 0.05,
+      "recall@2": 0.7545,
+      "delta@2": 0.052999999999999936,
+      "wins@2": 63,
+      "losses@2": 11,
+      "ties@2": 426,
+      "recall@5": 0.931,
+      "delta@5": 0.04150000000000009,
+      "wins@5": 56,
+      "losses@5": 0,
+      "ties@5": 444
+    },
+    {
+      "beta": 0.075,
+      "recall@2": 0.7705,
+      "delta@2": 0.06899999999999995,
+      "wins@2": 84,
+      "losses@2": 17,
+      "ties@2": 399,
+      "recall@5": 0.945,
+      "delta@5": 0.055499999999999994,
+      "wins@5": 75,
+      "losses@5": 0,
+      "ties@5": 425
+    },
+    {
+      "beta": 0.1,
+      "recall@2": 0.7835,
+      "delta@2": 0.08199999999999996,
+      "wins@2": 101,
+      "losses@2": 19,
+      "ties@2": 380,
+      "recall@5": 0.953,
+      "delta@5": 0.0635,
+      "wins@5": 84,
+      "losses@5": 0,
+      "ties@5": 416
+    },
+    {
+      "beta": 0.15,
+      "recall@2": 0.789,
+      "delta@2": 0.08750000000000002,
+      "wins@2": 116,
+      "losses@2": 28,
+      "ties@2": 356,
+      "recall@5": 0.9645,
+      "delta@5": 0.07500000000000007,
+      "wins@5": 97,
+      "losses@5": 1,
+      "ties@5": 402
+    },
+    {
+      "beta": 0.2,
+      "recall@2": 0.7915,
+      "delta@2": 0.08999999999999997,
+      "wins@2": 123,
+      "losses@2": 30,
+      "ties@2": 347,
+      "recall@5": 0.969,
+      "delta@5": 0.07950000000000002,
+      "wins@5": 100,
+      "losses@5": 1,
+      "ties@5": 399
+    },
+    {
+      "beta": 0.3,
+      "recall@2": 0.7945,
+      "delta@2": 0.09299999999999997,
+      "wins@2": 127,
+      "losses@2": 31,
+      "ties@2": 342,
+      "recall@5": 0.969,
+      "delta@5": 0.07950000000000002,
+      "wins@5": 100,
+      "losses@5": 1,
+      "ties@5": 399
+    },
+    {
+      "beta": 0.5,
+      "recall@2": 0.7945,
+      "delta@2": 0.09299999999999997,
+      "wins@2": 127,
+      "losses@2": 31,
+      "ties@2": 342,
+      "recall@5": 0.969,
+      "delta@5": 0.07950000000000002,
+      "wins@5": 100,
+      "losses@5": 1,
+      "ties@5": 399
+    }
+  ]
+}
