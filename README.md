@@ -56,6 +56,23 @@ uv run python src/compute_relik.py \
   --dataset-name hotpotqa --num-results 1000 --device cuda
 ```
 
+The ReLiK annotation cache is resumed by example ID. An entry is reused only
+when it has `query_entities` and document entities for every candidate title;
+new annotations are atomically checkpointed (every example by default).
+`--checkpoint-interval` controls checkpoint frequency, and per-run resource
+timings are appended to `<annotation-output-stem>_timing.json` (override with
+`--timing-out`). Audit a cache without loading ReLiK or modifying files with:
+
+```bash
+uv run python src/compute_relik.py \
+  --dataset-name 2wiki --num-results 1000 --inspect-cache
+```
+
+To resume the 2Wiki GPU annotation job on Slurm, submit
+`sbatch scripts/resume_2wiki_relik.sbatch` from the repository root.
+`DATASET_NAME`, `NUM_RESULTS`, `DEVICE`, `CHECKPOINT_INTERVAL`, and `MODEL`
+may be set in the submission environment.
+
 The stages communicate through
 `data/hotpotqa_validation_1000.json`,
 `data/hotpotqa_embeddings_1000.json`, and
