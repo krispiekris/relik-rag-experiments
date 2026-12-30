@@ -1,0 +1,2428 @@
+{
+  "configuration": {
+    "beta": 0.15,
+    "top_k_values": [
+      2,
+      5
+    ],
+    "normalization": "' '.join(str(x).casefold().split())",
+    "tie_breaking": "original semantic_ranking order",
+    "mechanism_seed_k_values": [
+      1,
+      2,
+      3
+    ],
+    "mask_fractions": [
+      0.0,
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "mask_seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "masking_std": "population standard deviation (ddof=0)",
+    "suffix_variant": "Strip trailing parenthetical from candidate titles before norm; query_entities and bridge_entities use exact norm.",
+    "inputs": {
+      "hotpotqa_retrieval": "results/retrieval_1000.json",
+      "hotpotqa_annotations": "data/relik_annotations_1000.json",
+      "2wiki_retrieval": "results/2wiki_retrieval_dev500_alpha_0.10.json",
+      "2wiki_annotations": "data/2wiki_relik_annotations_1000.json"
+    }
+  },
+  "regression_assertions": {
+    "2wiki.dev_500": {
+      "recall@2": 0.8165,
+      "wins_losses_ties@2": [
+        136,
+        19,
+        345
+      ],
+      "passed": true
+    },
+    "hotpotqa.full_1000": {
+      "recall@2": 0.825,
+      "wins_losses_ties@2": [
+        211,
+        59,
+        730
+      ],
+      "passed": true
+    }
+  },
+  "splits": {
+    "hotpotqa.val_500": {
+      "num_examples": 500,
+      "mechanism_seed_k_ablation": {
+        "bge_baseline": {
+          "recall@2": 0.741,
+          "delta@2": 0.0,
+          "wins@2": 0,
+          "losses@2": 0,
+          "ties@2": 500,
+          "recall@5": 0.92,
+          "delta@5": 0.0,
+          "wins@5": 0,
+          "losses@5": 0,
+          "ties@5": 500
+        },
+        "rows": [
+          {
+            "mode": "bge_only",
+            "seed_k": null,
+            "recall@2": 0.741,
+            "delta@2": 0.0,
+            "wins@2": 0,
+            "losses@2": 0,
+            "ties@2": 500,
+            "recall@5": 0.92,
+            "delta@5": 0.0,
+            "wins@5": 0,
+            "losses@5": 0,
+            "ties@5": 500
+          },
+          {
+            "mode": "title_only",
+            "seed_k": null,
+            "recall@2": 0.749,
+            "delta@2": 0.008000000000000007,
+            "wins@2": 14,
+            "losses@2": 7,
+            "ties@2": 479,
+            "recall@5": 0.92,
+            "delta@5": 0.0,
+            "wins@5": 2,
+            "losses@5": 2,
+            "ties@5": 496
+          },
+          {
+            "mode": "bridge_only",
+            "seed_k": 1,
+            "recall@2": 0.803,
+            "delta@2": 0.062000000000000055,
+            "wins@2": 92,
+            "losses@2": 28,
+            "ties@2": 380,
+            "recall@5": 0.95,
+            "delta@5": 0.029999999999999916,
+            "wins@5": 32,
+            "losses@5": 2,
+            "ties@5": 466
+          },
+          {
+            "mode": "bridge_only",
+            "seed_k": 2,
+            "recall@2": 0.805,
+            "delta@2": 0.06400000000000006,
+            "wins@2": 103,
+            "losses@2": 36,
+            "ties@2": 361,
+            "recall@5": 0.958,
+            "delta@5": 0.03799999999999992,
+            "wins@5": 40,
+            "losses@5": 2,
+            "ties@5": 458
+          },
+          {
+            "mode": "bridge_only",
+            "seed_k": 3,
+            "recall@2": 0.776,
+            "delta@2": 0.03500000000000003,
+            "wins@2": 70,
+            "losses@2": 31,
+            "ties@2": 399,
+            "recall@5": 0.959,
+            "delta@5": 0.038999999999999924,
+            "wins@5": 41,
+            "losses@5": 2,
+            "ties@5": 457
+          },
+          {
+            "mode": "combined",
+            "seed_k": 1,
+            "recall@2": 0.825,
+            "delta@2": 0.08399999999999996,
+            "wins@2": 98,
+            "losses@2": 15,
+            "ties@2": 387,
+            "recall@5": 0.95,
+            "delta@5": 0.029999999999999916,
+            "wins@5": 32,
+            "losses@5": 2,
+            "ties@5": 466
+          },
+          {
+            "mode": "combined",
+            "seed_k": 2,
+            "recall@2": 0.827,
+            "delta@2": 0.08599999999999997,
+            "wins@2": 108,
+            "losses@2": 23,
+            "ties@2": 369,
+            "recall@5": 0.958,
+            "delta@5": 0.03799999999999992,
+            "wins@5": 40,
+            "losses@5": 2,
+            "ties@5": 458
+          },
+          {
+            "mode": "combined",
+            "seed_k": 3,
+            "recall@2": 0.796,
+            "delta@2": 0.05500000000000005,
+            "wins@2": 75,
+            "losses@2": 20,
+            "ties@2": 405,
+            "recall@5": 0.959,
+            "delta@5": 0.038999999999999924,
+            "wins@5": 41,
+            "losses@5": 2,
+            "ties@5": 457
+          }
+        ]
+      },
+      "disambiguation_suffix_audit": {
+        "mode": "combined",
+        "seed_k": 2,
+        "beta": 0.15,
+        "candidate_documents": 4963,
+        "candidate_titles_with_trailing_parenthetical": 759,
+        "newly_triggered_matches_after_candidate_title_stripping": {
+          "is_title_1hop": {
+            "gold_docs": 11,
+            "distractor_docs": 28
+          },
+          "is_bridge": {
+            "gold_docs": 2,
+            "distractor_docs": 22
+          }
+        },
+        "exact_norm_title": {
+          "recall@2": 0.827,
+          "recall@5": 0.958
+        },
+        "strip_trailing_parenthetical_from_candidate_titles": {
+          "recall@2": 0.809,
+          "recall@5": 0.953,
+          "delta_vs_exact@2": -0.017999999999999905,
+          "delta_vs_exact@5": -0.0050000000000000044
+        }
+      },
+      "title_masking_stress_test": {
+        "mode": "combined",
+        "seed_k": 2,
+        "beta": 0.15,
+        "masking_behavior": "Masked titles are unavailable for title/bridge candidate matching; document_entities remains available for seed documents and gold_titles are unchanged.",
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "bge_baseline": {
+          "recall@2": 0.741,
+          "delta@2": 0.0,
+          "wins@2": 0,
+          "losses@2": 0,
+          "ties@2": 500,
+          "recall@5": 0.92,
+          "delta@5": 0.0,
+          "wins@5": 0,
+          "losses@5": 0,
+          "ties@5": 500
+        },
+        "rows": [
+          {
+            "masked_fraction": 0.0,
+            "seed_results": [
+              {
+                "seed": 0,
+                "recall@2": 0.827,
+                "delta@2": 0.08599999999999997,
+                "wins@2": 108,
+                "losses@2": 23,
+                "ties@2": 369,
+                "recall@5": 0.958,
+                "delta@5": 0.03799999999999992,
+                "wins@5": 40,
+                "losses@5": 2,
+                "ties@5": 458
+              },
+              {
+                "seed": 1,
+                "recall@2": 0.827,
+                "delta@2": 0.08599999999999997,
+                "wins@2": 108,
+                "losses@2": 23,
+                "ties@2": 369,
+                "recall@5": 0.958,
+                "delta@5": 0.03799999999999992,
+                "wins@5": 40,
+                "losses@5": 2,
+                "ties@5": 458
+              },
+              {
+                "seed": 2,
+                "recall@2": 0.827,
+                "delta@2": 0.08599999999999997,
+                "wins@2": 108,
+                "losses@2": 23,
+                "ties@2": 369,
+                "recall@5": 0.958,
+                "delta@5": 0.03799999999999992,
+                "wins@5": 40,
+                "losses@5": 2,
+                "ties@5": 458
+              },
+              {
+                "seed": 3,
+                "recall@2": 0.827,
+                "delta@2": 0.08599999999999997,
+                "wins@2": 108,
+                "losses@2": 23,
+                "ties@2": 369,
+                "recall@5": 0.958,
+                "delta@5": 0.03799999999999992,
+                "wins@5": 40,
+                "losses@5": 2,
+                "ties@5": 458
+              },
+              {
+                "seed": 4,
+                "recall@2": 0.827,
+                "delta@2": 0.08599999999999997,
+                "wins@2": 108,
+                "losses@2": 23,
+                "ties@2": 369,
+                "recall@5": 0.958,
+                "delta@5": 0.03799999999999992,
+                "wins@5": 40,
+                "losses@5": 2,
+                "ties@5": 458
+              }
+            ],
+            "summary": {
+              "std_definition": "population standard deviation (ddof=0)",
+              "mean_recall@2": 0.827,
+              "population_std_recall@2": 0.0,
+              "delta_vs_bge@2": 0.08599999999999997,
+              "mean_recall@5": 0.958,
+              "population_std_recall@5": 0.0,
+              "delta_vs_bge@5": 0.03799999999999992
+            }
+          },
+          {
+            "masked_fraction": 0.25,
+            "seed_results": [
+              {
+                "seed": 0,
+                "recall@2": 0.801,
+                "delta@2": 0.06000000000000005,
+                "wins@2": 85,
+                "losses@2": 25,
+                "ties@2": 390,
+                "recall@5": 0.952,
+                "delta@5": 0.03199999999999992,
+                "wins@5": 34,
+                "losses@5": 2,
+                "ties@5": 464
+              },
+              {
+                "seed": 1,
+                "recall@2": 0.808,
+                "delta@2": 0.06700000000000006,
+                "wins@2": 88,
+                "losses@2": 22,
+                "ties@2": 390,
+                "recall@5": 0.952,
+                "delta@5": 0.03199999999999992,
+                "wins@5": 34,
+                "losses@5": 2,
+                "ties@5": 464
+              },
+              {
+                "seed": 2,
+                "recall@2": 0.808,
+                "delta@2": 0.06700000000000006,
+                "wins@2": 85,
+                "losses@2": 19,
+                "ties@2": 396,
+                "recall@5": 0.947,
+                "delta@5": 0.026999999999999913,
+                "wins@5": 29,
+                "losses@5": 2,
+                "ties@5": 469
+              },
+              {
+                "seed": 3,
+                "recall@2": 0.812,
+                "delta@2": 0.07100000000000006,
+                "wins@2": 94,
+                "losses@2": 23,
+                "ties@2": 383,
+                "recall@5": 0.951,
+                "delta@5": 0.030999999999999917,
+                "wins@5": 33,
+                "losses@5": 2,
+                "ties@5": 465
+              },
+              {
+                "seed": 4,
+                "recall@2": 0.809,
+                "delta@2": 0.06800000000000006,
+                "wins@2": 87,
+                "losses@2": 19,
+                "ties@2": 394,
+                "recall@5": 0.948,
+                "delta@5": 0.027999999999999914,
+                "wins@5": 30,
+                "losses@5": 2,
+                "ties@5": 468
+              }
+            ],
+            "summary": {
+              "std_definition": "population standard deviation (ddof=0)",
+              "mean_recall@2": 0.8076000000000001,
+              "population_std_recall@2": 0.003611094017053561,
+              "delta_vs_bge@2": 0.0666000000000001,
+              "mean_recall@5": 0.95,
+              "population_std_recall@5": 0.002097617696340305,
+              "delta_vs_bge@5": 0.029999999999999916
+            }
+          },
+          {
+            "masked_fraction": 0.5,
+            "seed_results": [
+              {
+                "seed": 0,
+                "recall@2": 0.781,
+                "delta@2": 0.040000000000000036,
+                "wins@2": 57,
+                "losses@2": 17,
+                "ties@2": 426,
+                "recall@5": 0.936,
+                "delta@5": 0.016000000000000014,
+                "wins@5": 18,
+                "losses@5": 2,
+                "ties@5": 480
+              },
+              {
+                "seed": 1,
+                "recall@2": 0.777,
+                "delta@2": 0.03600000000000003,
+                "wins@2": 55,
+                "losses@2": 19,
+                "ties@2": 426,
+                "recall@5": 0.938,
+                "delta@5": 0.017999999999999905,
+                "wins@5": 19,
+                "losses@5": 1,
+                "ties@5": 480
+              },
+              {
+                "seed": 2,
+                "recall@2": 0.779,
+                "delta@2": 0.038000000000000034,
+                "wins@2": 62,
+                "losses@2": 23,
+                "ties@2": 415,
+                "recall@5": 0.944,
+                "delta@5": 0.02399999999999991,
+                "wins@5": 25,
+                "losses@5": 1,
+                "ties@5": 474
+              },
+              {
+                "seed": 3,
+                "recall@2": 0.783,
+                "delta@2": 0.04200000000000004,
+                "wins@2": 55,
+                "losses@2": 14,
+                "ties@2": 431,
+                "recall@5": 0.94,
+                "delta@5": 0.019999999999999907,
+                "wins@5": 22,
+                "losses@5": 2,
+                "ties@5": 476
+              },
+              {
+                "seed": 4,
+                "recall@2": 0.78,
+                "delta@2": 0.039000000000000035,
+                "wins@2": 62,
+                "losses@2": 24,
+                "ties@2": 414,
+                "recall@5": 0.94,
+                "delta@5": 0.019999999999999907,
+                "wins@5": 21,
+                "losses@5": 1,
+                "ties@5": 478
+              }
+            ],
+            "summary": {
+              "std_definition": "population standard deviation (ddof=0)",
+              "mean_recall@2": 0.78,
+              "population_std_recall@2": 0.0020000000000000018,
+              "delta_vs_bge@2": 0.039000000000000035,
+              "mean_recall@5": 0.9396,
+              "population_std_recall@5": 0.0026532998322842923,
+              "delta_vs_bge@5": 0.01959999999999995
+            }
+          },
+          {
+            "masked_fraction": 0.75,
+            "seed_results": [
+              {
+                "seed": 0,
+                "recall@2": 0.755,
+                "delta@2": 0.014000000000000012,
+                "wins@2": 21,
+                "losses@2": 7,
+                "ties@2": 472,
+                "recall@5": 0.93,
+                "delta@5": 0.010000000000000009,
+                "wins@5": 10,
+                "losses@5": 0,
+                "ties@5": 490
+              },
+              {
+                "seed": 1,
+                "recall@2": 0.758,
+                "delta@2": 0.017000000000000015,
+                "wins@2": 27,
+                "losses@2": 10,
+                "ties@2": 463,
+                "recall@5": 0.927,
+                "delta@5": 0.007000000000000006,
+                "wins@5": 7,
+                "losses@5": 0,
+                "ties@5": 493
+              },
+              {
+                "seed": 2,
+                "recall@2": 0.757,
+                "delta@2": 0.016000000000000014,
+                "wins@2": 23,
+                "losses@2": 7,
+                "ties@2": 470,
+                "recall@5": 0.926,
+                "delta@5": 0.006000000000000005,
+                "wins@5": 6,
+                "losses@5": 0,
+                "ties@5": 494
+              },
+              {
+                "seed": 3,
+                "recall@2": 0.76,
+                "delta@2": 0.019000000000000017,
+                "wins@2": 28,
+                "losses@2": 9,
+                "ties@2": 463,
+                "recall@5": 0.932,
+                "delta@5": 0.01200000000000001,
+                "wins@5": 12,
+                "losses@5": 0,
+                "ties@5": 488
+              },
+              {
+                "seed": 4,
+                "recall@2": 0.753,
+                "delta@2": 0.01200000000000001,
+                "wins@2": 22,
+                "losses@2": 10,
+                "ties@2": 468,
+                "recall@5": 0.926,
+                "delta@5": 0.006000000000000005,
+                "wins@5": 6,
+                "losses@5": 0,
+                "ties@5": 494
+              }
+            ],
+            "summary": {
+              "std_definition": "population standard deviation (ddof=0)",
+              "mean_recall@2": 0.7566,
+              "population_std_recall@2": 0.0024166091947189165,
+              "delta_vs_bge@2": 0.015600000000000058,
+              "mean_recall@5": 0.9282,
+              "population_std_recall@5": 0.002400000000000002,
+              "delta_vs_bge@5": 0.008199999999999985
+            }
+          },
+          {
+            "masked_fraction": 1.0,
+            "seed_results": [
+              {
+                "seed": 0,
+                "recall@2": 0.741,
+                "delta@2": 0.0,
+                "wins@2": 0,
+                "losses@2": 0,
+                "ties@2": 500,
+                "recall@5": 0.92,
+                "delta@5": 0.0,
+                "wins@5": 0,
+                "losses@5": 0,
+                "ties@5": 500
+              },
+              {
+                "seed": 1,
+                "recall@2": 0.741,
+                "delta@2": 0.0,
+                "wins@2": 0,
+                "losses@2": 0,
+                "ties@2": 500,
+                "recall@5": 0.92,
+                "delta@5": 0.0,
+                "wins@5": 0,
+                "losses@5": 0,
+                "ties@5": 500
+              },
+              {
+                "seed": 2,
+                "recall@2": 0.741,
+                "delta@2": 0.0,
+                "wins@2": 0,
+                "losses@2": 0,
+                "ties@2": 500,
+                "recall@5": 0.92,
+                "delta@5": 0.0,
+                "wins@5": 0,
+                "losses@5": 0,
+                "ties@5": 500
+              },
+              {
+                "seed": 3,
+                "recall@2": 0.741,
+                "delta@2": 0.0,
+                "wins@2": 0,
+                "losses@2": 0,
+                "ties@2": 500,
+                "recall@5": 0.92,
+                "delta@5": 0.0,
+                "wins@5": 0,
+                "losses@5": 0,
+                "ties@5": 500
+              },
+              {
+                "seed": 4,
+                "recall@2": 0.741,
+                "delta@2": 0.0,
+                "wins@2": 0,
+                "losses@2": 0,
+                "ties@2": 500,
+                "recall@5": 0.92,
+                "delta@5": 0.0,
+                "wins@5": 0,
+                "losses@5": 0,
+                "ties@5": 500
+              }
+            ],
+            "summary": {
+              "std_definition": "population standard deviation (ddof=0)",
+              "mean_recall@2": 0.741,
+              "population_std_recall@2": 0.0,
+              "delta_vs_bge@2": 0.0,
+              "mean_recall@5": 0.92,
+              "population_std_recall@5": 0.0,
+              "delta_vs_bge@5": 0.0
+            }
+          }
+        ]
+      },
+      "bge_baseline": {
+        "recall@2": 0.741,
+        "delta@2": 0.0,
+        "wins@2": 0,
+        "losses@2": 0,
+        "ties@2": 500,
+        "recall@5": 0.92,
+        "delta@5": 0.0,
+        "wins@5": 0,
+        "losses@5": 0,
+        "ties@5": 500
+      }
+    },
+    "hotpotqa.heldout_500": {
+      "num_examples": 500,
+      "mechanism_seed_k_ablation": {
+        "bge_baseline": {
+          "recall@2": 0.756,
+          "delta@2": 0.0,
+          "wins@2": 0,
+          "losses@2": 0,
+          "ties@2": 500,
+          "recall@5": 0.928,
+          "delta@5": 0.0,
+          "wins@5": 0,
+          "losses@5": 0,
+          "ties@5": 500
+        },
+        "rows": [
+          {
+            "mode": "bge_only",
+            "seed_k": null,
+            "recall@2": 0.756,
+            "delta@2": 0.0,
+            "wins@2": 0,
+            "losses@2": 0,
+            "ties@2": 500,
+            "recall@5": 0.928,
+            "delta@5": 0.0,
+            "wins@5": 0,
+            "losses@5": 0,
+            "ties@5": 500
+          },
+          {
+            "mode": "title_only",
+            "seed_k": null,
+            "recall@2": 0.758,
+            "delta@2": 0.0020000000000000018,
+            "wins@2": 12,
+            "losses@2": 10,
+            "ties@2": 478,
+            "recall@5": 0.927,
+            "delta@5": -0.0010000000000000009,
+            "wins@5": 0,
+            "losses@5": 1,
+            "ties@5": 499
+          },
+          {
+            "mode": "bridge_only",
+            "seed_k": 1,
+            "recall@2": 0.823,
+            "delta@2": 0.06699999999999995,
+            "wins@2": 96,
+            "losses@2": 29,
+            "ties@2": 375,
+            "recall@5": 0.958,
+            "delta@5": 0.029999999999999916,
+            "wins@5": 31,
+            "losses@5": 1,
+            "ties@5": 468
+          },
+          {
+            "mode": "bridge_only",
+            "seed_k": 2,
+            "recall@2": 0.805,
+            "delta@2": 0.049000000000000044,
+            "wins@2": 99,
+            "losses@2": 47,
+            "ties@2": 354,
+            "recall@5": 0.959,
+            "delta@5": 0.030999999999999917,
+            "wins@5": 33,
+            "losses@5": 2,
+            "ties@5": 465
+          },
+          {
+            "mode": "bridge_only",
+            "seed_k": 3,
+            "recall@2": 0.776,
+            "delta@2": 0.020000000000000018,
+            "wins@2": 58,
+            "losses@2": 36,
+            "ties@2": 406,
+            "recall@5": 0.96,
+            "delta@5": 0.03199999999999992,
+            "wins@5": 34,
+            "losses@5": 2,
+            "ties@5": 464
+          },
+          {
+            "mode": "combined",
+            "seed_k": 1,
+            "recall@2": 0.833,
+            "delta@2": 0.07699999999999996,
+            "wins@2": 100,
+            "losses@2": 23,
+            "ties@2": 377,
+            "recall@5": 0.958,
+            "delta@5": 0.029999999999999916,
+            "wins@5": 31,
+            "losses@5": 1,
+            "ties@5": 468
+          },
+          {
+            "mode": "combined",
+            "seed_k": 2,
+            "recall@2": 0.823,
+            "delta@2": 0.06699999999999995,
+            "wins@2": 103,
+            "losses@2": 36,
+            "ties@2": 361,
+            "recall@5": 0.959,
+            "delta@5": 0.030999999999999917,
+            "wins@5": 33,
+            "losses@5": 2,
+            "ties@5": 465
+          },
+          {
+            "mode": "combined",
+            "seed_k": 3,
+            "recall@2": 0.792,
+            "delta@2": 0.03600000000000003,
+            "wins@2": 67,
+            "losses@2": 32,
+            "ties@2": 401,
+            "recall@5": 0.96,
+            "delta@5": 0.03199999999999992,
+            "wins@5": 34,
+            "losses@5": 2,
+            "ties@5": 464
+          }
+        ]
+      },
+      "disambiguation_suffix_audit": {
+        "mode": "combined",
+        "seed_k": 2,
+        "beta": 0.15,
+        "candidate_documents": 4964,
+        "candidate_titles_with_trailing_parenthetical": 755,
+        "newly_triggered_matches_after_candidate_title_stripping": {
+          "is_title_1hop": {
+            "gold_docs": 10,
+            "distractor_docs": 26
+          },
+          "is_bridge": {
+            "gold_docs": 0,
+            "distractor_docs": 31
+          }
+        },
+        "exact_norm_title": {
+          "recall@2": 0.823,
+          "recall@5": 0.959
+        },
+        "strip_trailing_parenthetical_from_candidate_titles": {
+          "recall@2": 0.81,
+          "recall@5": 0.955,
+          "delta_vs_exact@2": -0.0129999999999999,
+          "delta_vs_exact@5": -0.0040000000000000036
+        }
+      },
+      "title_masking_stress_test": {
+        "mode": "combined",
+        "seed_k": 2,
+        "beta": 0.15,
+        "masking_behavior": "Masked titles are unavailable for title/bridge candidate matching; document_entities remains available for seed documents and gold_titles are unchanged.",
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "bge_baseline": {
+          "recall@2": 0.756,
+          "delta@2": 0.0,
+          "wins@2": 0,
+          "losses@2": 0,
+          "ties@2": 500,
+          "recall@5": 0.928,
+          "delta@5": 0.0,
+          "wins@5": 0,
+          "losses@5": 0,
+          "ties@5": 500
+        },
+        "rows": [
+          {
+            "masked_fraction": 0.0,
+            "seed_results": [
+              {
+                "seed": 0,
+                "recall@2": 0.823,
+                "delta@2": 0.06699999999999995,
+                "wins@2": 103,
+                "losses@2": 36,
+                "ties@2": 361,
+                "recall@5": 0.959,
+                "delta@5": 0.030999999999999917,
+                "wins@5": 33,
+                "losses@5": 2,
+                "ties@5": 465
+              },
+              {
+                "seed": 1,
+                "recall@2": 0.823,
+                "delta@2": 0.06699999999999995,
+                "wins@2": 103,
+                "losses@2": 36,
+                "ties@2": 361,
+                "recall@5": 0.959,
+                "delta@5": 0.030999999999999917,
+                "wins@5": 33,
+                "losses@5": 2,
+                "ties@5": 465
+              },
+              {
+                "seed": 2,
+                "recall@2": 0.823,
+                "delta@2": 0.06699999999999995,
+                "wins@2": 103,
+                "losses@2": 36,
+                "ties@2": 361,
+                "recall@5": 0.959,
+                "delta@5": 0.030999999999999917,
+                "wins@5": 33,
+                "losses@5": 2,
+                "ties@5": 465
+              },
+              {
+                "seed": 3,
+                "recall@2": 0.823,
+                "delta@2": 0.06699999999999995,
+                "wins@2": 103,
+                "losses@2": 36,
+                "ties@2": 361,
+                "recall@5": 0.959,
+                "delta@5": 0.030999999999999917,
+                "wins@5": 33,
+                "losses@5": 2,
+                "ties@5": 465
+              },
+              {
+                "seed": 4,
+                "recall@2": 0.823,
+                "delta@2": 0.06699999999999995,
+                "wins@2": 103,
+                "losses@2": 36,
+                "ties@2": 361,
+                "recall@5": 0.959,
+                "delta@5": 0.030999999999999917,
+                "wins@5": 33,
+                "losses@5": 2,
+                "ties@5": 465
+              }
+            ],
+            "summary": {
+              "std_definition": "population standard deviation (ddof=0)",
+              "mean_recall@2": 0.823,
+              "population_std_recall@2": 0.0,
+              "delta_vs_bge@2": 0.06699999999999995,
+              "mean_recall@5": 0.959,
+              "population_std_recall@5": 0.0,
+              "delta_vs_bge@5": 0.030999999999999917
+            }
+          },
+          {
+            "masked_fraction": 0.25,
+            "seed_results": [
+              {
+                "seed": 0,
+                "recall@2": 0.815,
+                "delta@2": 0.05899999999999994,
+                "wins@2": 88,
+                "losses@2": 29,
+                "ties@2": 383,
+                "recall@5": 0.956,
+                "delta@5": 0.027999999999999914,
+                "wins@5": 30,
+                "losses@5": 2,
+                "ties@5": 468
+              },
+              {
+                "seed": 1,
+                "recall@2": 0.806,
+                "delta@2": 0.050000000000000044,
+                "wins@2": 87,
+                "losses@2": 35,
+                "ties@2": 378,
+                "recall@5": 0.958,
+                "delta@5": 0.029999999999999916,
+                "wins@5": 31,
+                "losses@5": 1,
+                "ties@5": 468
+              },
+              {
+                "seed": 2,
+                "recall@2": 0.809,
+                "delta@2": 0.05300000000000005,
+                "wins@2": 87,
+                "losses@2": 34,
+                "ties@2": 379,
+                "recall@5": 0.954,
+                "delta@5": 0.025999999999999912,
+                "wins@5": 27,
+                "losses@5": 1,
+                "ties@5": 472
+              },
+              {
+                "seed": 3,
+                "recall@2": 0.812,
+                "delta@2": 0.05600000000000005,
+                "wins@2": 87,
+                "losses@2": 31,
+                "ties@2": 382,
+                "recall@5": 0.954,
+                "delta@5": 0.025999999999999912,
+                "wins@5": 28,
+                "losses@5": 2,
+                "ties@5": 470
+              },
+              {
+                "seed": 4,
+                "recall@2": 0.802,
+                "delta@2": 0.04600000000000004,
+                "wins@2": 81,
+                "losses@2": 35,
+                "ties@2": 384,
+                "recall@5": 0.95,
+                "delta@5": 0.02199999999999991,
+                "wins@5": 25,
+                "losses@5": 3,
+                "ties@5": 472
+              }
+            ],
+            "summary": {
+              "std_definition": "population standard deviation (ddof=0)",
+              "mean_recall@2": 0.8088000000000001,
+              "population_std_recall@2": 0.004534313619501827,
+              "delta_vs_bge@2": 0.05280000000000007,
+              "mean_recall@5": 0.9543999999999999,
+              "population_std_recall@5": 0.002653299832284322,
+              "delta_vs_bge@5": 0.026399999999999868
+            }
+          },
+          {
+            "masked_fraction": 0.5,
+            "seed_results": [
+              {
+                "seed": 0,
+                "recall@2": 0.794,
+                "delta@2": 0.038000000000000034,
+                "wins@2": 60,
+                "losses@2": 22,
+                "ties@2": 418,
+                "recall@5": 0.943,
+                "delta@5": 0.014999999999999902,
+                "wins@5": 19,
+                "losses@5": 4,
+                "ties@5": 477
+              },
+              {
+                "seed": 1,
+                "recall@2": 0.777,
+                "delta@2": 0.02100000000000002,
+                "wins@2": 47,
+                "losses@2": 26,
+                "ties@2": 427,
+                "recall@5": 0.94,
+                "delta@5": 0.0119999999999999,
+                "wins@5": 13,
+                "losses@5": 1,
+                "ties@5": 486
+              },
+              {
+                "seed": 2,
+                "recall@2": 0.797,
+                "delta@2": 0.041000000000000036,
+                "wins@2": 64,
+                "losses@2": 23,
+                "ties@2": 413,
+                "recall@5": 0.945,
+                "delta@5": 0.016999999999999904,
+                "wins@5": 19,
+                "losses@5": 2,
+                "ties@5": 479
+              },
+              {
+                "seed": 3,
+                "recall@2": 0.795,
+                "delta@2": 0.039000000000000035,
+                "wins@2": 67,
+                "losses@2": 27,
+                "ties@2": 406,
+                "recall@5": 0.943,
+                "delta@5": 0.014999999999999902,
+                "wins@5": 17,
+                "losses@5": 2,
+                "ties@5": 481
+              },
+              {
+                "seed": 4,
+                "recall@2": 0.788,
+                "delta@2": 0.03200000000000003,
+                "wins@2": 57,
+                "losses@2": 24,
+                "ties@2": 419,
+                "recall@5": 0.943,
+                "delta@5": 0.014999999999999902,
+                "wins@5": 17,
+                "losses@5": 2,
+                "ties@5": 481
+              }
+            ],
+            "summary": {
+              "std_definition": "population standard deviation (ddof=0)",
+              "mean_recall@2": 0.7902,
+              "population_std_recall@2": 0.007249827584156749,
+              "delta_vs_bge@2": 0.03420000000000001,
+              "mean_recall@5": 0.9428,
+              "population_std_recall@5": 0.0016000000000000014,
+              "delta_vs_bge@5": 0.014799999999999924
+            }
+          },
+          {
+            "masked_fraction": 0.75,
+            "seed_results": [
+              {
+                "seed": 0,
+                "recall@2": 0.772,
+                "delta@2": 0.016000000000000014,
+                "wins@2": 26,
+                "losses@2": 10,
+                "ties@2": 464,
+                "recall@5": 0.932,
+                "delta@5": 0.0040000000000000036,
+                "wins@5": 6,
+                "losses@5": 2,
+                "ties@5": 492
+              },
+              {
+                "seed": 1,
+                "recall@2": 0.768,
+                "delta@2": 0.01200000000000001,
+                "wins@2": 24,
+                "losses@2": 11,
+                "ties@2": 465,
+                "recall@5": 0.936,
+                "delta@5": 0.008000000000000007,
+                "wins@5": 9,
+                "losses@5": 1,
+                "ties@5": 490
+              },
+              {
+                "seed": 2,
+                "recall@2": 0.766,
+                "delta@2": 0.010000000000000009,
+                "wins@2": 26,
+                "losses@2": 16,
+                "ties@2": 458,
+                "recall@5": 0.937,
+                "delta@5": 0.009000000000000008,
+                "wins@5": 10,
+                "losses@5": 1,
+                "ties@5": 489
+              },
+              {
+                "seed": 3,
+                "recall@2": 0.764,
+                "delta@2": 0.008000000000000007,
+                "wins@2": 19,
+                "losses@2": 11,
+                "ties@2": 470,
+                "recall@5": 0.932,
+                "delta@5": 0.0040000000000000036,
+                "wins@5": 5,
+                "losses@5": 1,
+                "ties@5": 494
+              },
+              {
+                "seed": 4,
+                "recall@2": 0.76,
+                "delta@2": 0.0040000000000000036,
+                "wins@2": 18,
+                "losses@2": 14,
+                "ties@2": 468,
+                "recall@5": 0.931,
+                "delta@5": 0.0030000000000000027,
+                "wins@5": 5,
+                "losses@5": 2,
+                "ties@5": 493
+              }
+            ],
+            "summary": {
+              "std_definition": "population standard deviation (ddof=0)",
+              "mean_recall@2": 0.766,
+              "population_std_recall@2": 0.0040000000000000036,
+              "delta_vs_bge@2": 0.010000000000000009,
+              "mean_recall@5": 0.9336000000000001,
+              "population_std_recall@5": 0.0024166091947189165,
+              "delta_vs_bge@5": 0.005600000000000049
+            }
+          },
+          {
+            "masked_fraction": 1.0,
+            "seed_results": [
+              {
+                "seed": 0,
+                "recall@2": 0.756,
+                "delta@2": 0.0,
+                "wins@2": 0,
+                "losses@2": 0,
+                "ties@2": 500,
+                "recall@5": 0.928,
+                "delta@5": 0.0,
+                "wins@5": 0,
+                "losses@5": 0,
+                "ties@5": 500
+              },
+              {
+                "seed": 1,
+                "recall@2": 0.756,
+                "delta@2": 0.0,
+                "wins@2": 0,
+                "losses@2": 0,
+                "ties@2": 500,
+                "recall@5": 0.928,
+                "delta@5": 0.0,
+                "wins@5": 0,
+                "losses@5": 0,
+                "ties@5": 500
+              },
+              {
+                "seed": 2,
+                "recall@2": 0.756,
+                "delta@2": 0.0,
+                "wins@2": 0,
+                "losses@2": 0,
+                "ties@2": 500,
+                "recall@5": 0.928,
+                "delta@5": 0.0,
+                "wins@5": 0,
+                "losses@5": 0,
+                "ties@5": 500
+              },
+              {
+                "seed": 3,
+                "recall@2": 0.756,
+                "delta@2": 0.0,
+                "wins@2": 0,
+                "losses@2": 0,
+                "ties@2": 500,
+                "recall@5": 0.928,
+                "delta@5": 0.0,
+                "wins@5": 0,
+                "losses@5": 0,
+                "ties@5": 500
+              },
+              {
+                "seed": 4,
+                "recall@2": 0.756,
+                "delta@2": 0.0,
+                "wins@2": 0,
+                "losses@2": 0,
+                "ties@2": 500,
+                "recall@5": 0.928,
+                "delta@5": 0.0,
+                "wins@5": 0,
+                "losses@5": 0,
+                "ties@5": 500
+              }
+            ],
+            "summary": {
+              "std_definition": "population standard deviation (ddof=0)",
+              "mean_recall@2": 0.756,
+              "population_std_recall@2": 0.0,
+              "delta_vs_bge@2": 0.0,
+              "mean_recall@5": 0.928,
+              "population_std_recall@5": 0.0,
+              "delta_vs_bge@5": 0.0
+            }
+          }
+        ]
+      },
+      "bge_baseline": {
+        "recall@2": 0.756,
+        "delta@2": 0.0,
+        "wins@2": 0,
+        "losses@2": 0,
+        "ties@2": 500,
+        "recall@5": 0.928,
+        "delta@5": 0.0,
+        "wins@5": 0,
+        "losses@5": 0,
+        "ties@5": 500
+      }
+    },
+    "hotpotqa.full_1000": {
+      "num_examples": 1000,
+      "mechanism_seed_k_ablation": {
+        "bge_baseline": {
+          "recall@2": 0.7485,
+          "delta@2": 0.0,
+          "wins@2": 0,
+          "losses@2": 0,
+          "ties@2": 1000,
+          "recall@5": 0.924,
+          "delta@5": 0.0,
+          "wins@5": 0,
+          "losses@5": 0,
+          "ties@5": 1000
+        },
+        "rows": [
+          {
+            "mode": "bge_only",
+            "seed_k": null,
+            "recall@2": 0.7485,
+            "delta@2": 0.0,
+            "wins@2": 0,
+            "losses@2": 0,
+            "ties@2": 1000,
+            "recall@5": 0.924,
+            "delta@5": 0.0,
+            "wins@5": 0,
+            "losses@5": 0,
+            "ties@5": 1000
+          },
+          {
+            "mode": "title_only",
+            "seed_k": null,
+            "recall@2": 0.7535,
+            "delta@2": 0.004999999999999893,
+            "wins@2": 26,
+            "losses@2": 17,
+            "ties@2": 957,
+            "recall@5": 0.9235,
+            "delta@5": -0.000500000000000056,
+            "wins@5": 2,
+            "losses@5": 3,
+            "ties@5": 995
+          },
+          {
+            "mode": "bridge_only",
+            "seed_k": 1,
+            "recall@2": 0.813,
+            "delta@2": 0.06449999999999989,
+            "wins@2": 188,
+            "losses@2": 57,
+            "ties@2": 755,
+            "recall@5": 0.954,
+            "delta@5": 0.029999999999999916,
+            "wins@5": 63,
+            "losses@5": 3,
+            "ties@5": 934
+          },
+          {
+            "mode": "bridge_only",
+            "seed_k": 2,
+            "recall@2": 0.805,
+            "delta@2": 0.056499999999999995,
+            "wins@2": 202,
+            "losses@2": 83,
+            "ties@2": 715,
+            "recall@5": 0.9585,
+            "delta@5": 0.034499999999999975,
+            "wins@5": 73,
+            "losses@5": 4,
+            "ties@5": 923
+          },
+          {
+            "mode": "bridge_only",
+            "seed_k": 3,
+            "recall@2": 0.776,
+            "delta@2": 0.02749999999999997,
+            "wins@2": 128,
+            "losses@2": 67,
+            "ties@2": 805,
+            "recall@5": 0.9595,
+            "delta@5": 0.035499999999999976,
+            "wins@5": 75,
+            "losses@5": 4,
+            "ties@5": 921
+          },
+          {
+            "mode": "combined",
+            "seed_k": 1,
+            "recall@2": 0.829,
+            "delta@2": 0.0804999999999999,
+            "wins@2": 198,
+            "losses@2": 38,
+            "ties@2": 764,
+            "recall@5": 0.954,
+            "delta@5": 0.029999999999999916,
+            "wins@5": 63,
+            "losses@5": 3,
+            "ties@5": 934
+          },
+          {
+            "mode": "combined",
+            "seed_k": 2,
+            "recall@2": 0.825,
+            "delta@2": 0.0764999999999999,
+            "wins@2": 211,
+            "losses@2": 59,
+            "ties@2": 730,
+            "recall@5": 0.9585,
+            "delta@5": 0.034499999999999975,
+            "wins@5": 73,
+            "losses@5": 4,
+            "ties@5": 923
+          },
+          {
+            "mode": "combined",
+            "seed_k": 3,
+            "recall@2": 0.794,
+            "delta@2": 0.045499999999999985,
+            "wins@2": 142,
+            "losses@2": 52,
+            "ties@2": 806,
+            "recall@5": 0.9595,
+            "delta@5": 0.035499999999999976,
+            "wins@5": 75,
+            "losses@5": 4,
+            "ties@5": 921
+          }
+        ]
+      },
+      "disambiguation_suffix_audit": {
+        "mode": "combined",
+        "seed_k": 2,
+        "beta": 0.15,
+        "candidate_documents": 9927,
+        "candidate_titles_with_trailing_parenthetical": 1514,
+        "newly_triggered_matches_after_candidate_title_stripping": {
+          "is_title_1hop": {
+            "gold_docs": 21,
+            "distractor_docs": 54
+          },
+          "is_bridge": {
+            "gold_docs": 2,
+            "distractor_docs": 53
+          }
+        },
+        "exact_norm_title": {
+          "recall@2": 0.825,
+          "recall@5": 0.9585
+        },
+        "strip_trailing_parenthetical_from_candidate_titles": {
+          "recall@2": 0.8095,
+          "recall@5": 0.954,
+          "delta_vs_exact@2": -0.015499999999999958,
+          "delta_vs_exact@5": -0.0045000000000000595
+        }
+      },
+      "title_masking_stress_test": {
+        "mode": "combined",
+        "seed_k": 2,
+        "beta": 0.15,
+        "masking_behavior": "Masked titles are unavailable for title/bridge candidate matching; document_entities remains available for seed documents and gold_titles are unchanged.",
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "bge_baseline": {
+          "recall@2": 0.7485,
+          "delta@2": 0.0,
+          "wins@2": 0,
+          "losses@2": 0,
+          "ties@2": 1000,
+          "recall@5": 0.924,
+          "delta@5": 0.0,
+          "wins@5": 0,
+          "losses@5": 0,
+          "ties@5": 1000
+        },
+        "rows": [
+          {
+            "masked_fraction": 0.0,
+            "seed_results": [
+              {
+                "seed": 0,
+                "recall@2": 0.825,
+                "delta@2": 0.0764999999999999,
+                "wins@2": 211,
+                "losses@2": 59,
+                "ties@2": 730,
+                "recall@5": 0.9585,
+                "delta@5": 0.034499999999999975,
+                "wins@5": 73,
+                "losses@5": 4,
+                "ties@5": 923
+              },
+              {
+                "seed": 1,
+                "recall@2": 0.825,
+                "delta@2": 0.0764999999999999,
+                "wins@2": 211,
+                "losses@2": 59,
+                "ties@2": 730,
+                "recall@5": 0.9585,
+                "delta@5": 0.034499999999999975,
+                "wins@5": 73,
+                "losses@5": 4,
+                "ties@5": 923
+              },
+              {
+                "seed": 2,
+                "recall@2": 0.825,
+                "delta@2": 0.0764999999999999,
+                "wins@2": 211,
+                "losses@2": 59,
+                "ties@2": 730,
+                "recall@5": 0.9585,
+                "delta@5": 0.034499999999999975,
+                "wins@5": 73,
+                "losses@5": 4,
+                "ties@5": 923
+              },
+              {
+                "seed": 3,
+                "recall@2": 0.825,
+                "delta@2": 0.0764999999999999,
+                "wins@2": 211,
+                "losses@2": 59,
+                "ties@2": 730,
+                "recall@5": 0.9585,
+                "delta@5": 0.034499999999999975,
+                "wins@5": 73,
+                "losses@5": 4,
+                "ties@5": 923
+              },
+              {
+                "seed": 4,
+                "recall@2": 0.825,
+                "delta@2": 0.0764999999999999,
+                "wins@2": 211,
+                "losses@2": 59,
+                "ties@2": 730,
+                "recall@5": 0.9585,
+                "delta@5": 0.034499999999999975,
+                "wins@5": 73,
+                "losses@5": 4,
+                "ties@5": 923
+              }
+            ],
+            "summary": {
+              "std_definition": "population standard deviation (ddof=0)",
+              "mean_recall@2": 0.825,
+              "population_std_recall@2": 0.0,
+              "delta_vs_bge@2": 0.0764999999999999,
+              "mean_recall@5": 0.9585,
+              "population_std_recall@5": 0.0,
+              "delta_vs_bge@5": 0.034499999999999975
+            }
+          },
+          {
+            "masked_fraction": 0.25,
+            "seed_results": [
+              {
+                "seed": 0,
+                "recall@2": 0.8025,
+                "delta@2": 0.05399999999999994,
+                "wins@2": 167,
+                "losses@2": 59,
+                "ties@2": 774,
+                "recall@5": 0.9515,
+                "delta@5": 0.02749999999999997,
+                "wins@5": 60,
+                "losses@5": 5,
+                "ties@5": 935
+              },
+              {
+                "seed": 1,
+                "recall@2": 0.813,
+                "delta@2": 0.06449999999999989,
+                "wins@2": 182,
+                "losses@2": 54,
+                "ties@2": 764,
+                "recall@5": 0.954,
+                "delta@5": 0.029999999999999916,
+                "wins@5": 64,
+                "losses@5": 4,
+                "ties@5": 932
+              },
+              {
+                "seed": 2,
+                "recall@2": 0.8075,
+                "delta@2": 0.05899999999999994,
+                "wins@2": 167,
+                "losses@2": 50,
+                "ties@2": 783,
+                "recall@5": 0.949,
+                "delta@5": 0.02499999999999991,
+                "wins@5": 54,
+                "losses@5": 4,
+                "ties@5": 942
+              },
+              {
+                "seed": 3,
+                "recall@2": 0.8125,
+                "delta@2": 0.06399999999999995,
+                "wins@2": 183,
+                "losses@2": 54,
+                "ties@2": 763,
+                "recall@5": 0.9515,
+                "delta@5": 0.02749999999999997,
+                "wins@5": 59,
+                "losses@5": 4,
+                "ties@5": 937
+              },
+              {
+                "seed": 4,
+                "recall@2": 0.809,
+                "delta@2": 0.0605,
+                "wins@2": 170,
+                "losses@2": 49,
+                "ties@2": 781,
+                "recall@5": 0.952,
+                "delta@5": 0.027999999999999914,
+                "wins@5": 60,
+                "losses@5": 4,
+                "ties@5": 936
+              }
+            ],
+            "summary": {
+              "std_definition": "population standard deviation (ddof=0)",
+              "mean_recall@2": 0.8089,
+              "population_std_recall@2": 0.0038131351929875153,
+              "delta_vs_bge@2": 0.0603999999999999,
+              "mean_recall@5": 0.9516,
+              "population_std_recall@5": 0.0015937377450509227,
+              "delta_vs_bge@5": 0.027599999999999958
+            }
+          },
+          {
+            "masked_fraction": 0.5,
+            "seed_results": [
+              {
+                "seed": 0,
+                "recall@2": 0.79,
+                "delta@2": 0.04149999999999998,
+                "wins@2": 121,
+                "losses@2": 38,
+                "ties@2": 841,
+                "recall@5": 0.94,
+                "delta@5": 0.015999999999999903,
+                "wins@5": 37,
+                "losses@5": 5,
+                "ties@5": 958
+              },
+              {
+                "seed": 1,
+                "recall@2": 0.778,
+                "delta@2": 0.02949999999999997,
+                "wins@2": 103,
+                "losses@2": 44,
+                "ties@2": 853,
+                "recall@5": 0.9385,
+                "delta@5": 0.014499999999999957,
+                "wins@5": 32,
+                "losses@5": 3,
+                "ties@5": 965
+              },
+              {
+                "seed": 2,
+                "recall@2": 0.787,
+                "delta@2": 0.03849999999999998,
+                "wins@2": 119,
+                "losses@2": 41,
+                "ties@2": 840,
+                "recall@5": 0.9435,
+                "delta@5": 0.019499999999999962,
+                "wins@5": 41,
+                "losses@5": 2,
+                "ties@5": 957
+              },
+              {
+                "seed": 3,
+                "recall@2": 0.782,
+                "delta@2": 0.033499999999999974,
+                "wins@2": 107,
+                "losses@2": 41,
+                "ties@2": 852,
+                "recall@5": 0.9415,
+                "delta@5": 0.01749999999999996,
+                "wins@5": 38,
+                "losses@5": 3,
+                "ties@5": 959
+              },
+              {
+                "seed": 4,
+                "recall@2": 0.7775,
+                "delta@2": 0.028999999999999915,
+                "wins@2": 112,
+                "losses@2": 55,
+                "ties@2": 833,
+                "recall@5": 0.9395,
+                "delta@5": 0.015499999999999958,
+                "wins@5": 34,
+                "losses@5": 3,
+                "ties@5": 963
+              }
+            ],
+            "summary": {
+              "std_definition": "population standard deviation (ddof=0)",
+              "mean_recall@2": 0.7829,
+              "population_std_recall@2": 0.004923413450036485,
+              "delta_vs_bge@2": 0.034399999999999986,
+              "mean_recall@5": 0.9406,
+              "population_std_recall@5": 0.0017435595774162747,
+              "delta_vs_bge@5": 0.016599999999999948
+            }
+          },
+          {
+            "masked_fraction": 0.75,
+            "seed_results": [
+              {
+                "seed": 0,
+                "recall@2": 0.7645,
+                "delta@2": 0.015999999999999903,
+                "wins@2": 48,
+                "losses@2": 16,
+                "ties@2": 936,
+                "recall@5": 0.934,
+                "delta@5": 0.010000000000000009,
+                "wins@5": 22,
+                "losses@5": 2,
+                "ties@5": 976
+              },
+              {
+                "seed": 1,
+                "recall@2": 0.7605,
+                "delta@2": 0.0119999999999999,
+                "wins@2": 48,
+                "losses@2": 24,
+                "ties@2": 928,
+                "recall@5": 0.9305,
+                "delta@5": 0.00649999999999995,
+                "wins@5": 13,
+                "losses@5": 0,
+                "ties@5": 987
+              },
+              {
+                "seed": 2,
+                "recall@2": 0.7605,
+                "delta@2": 0.0119999999999999,
+                "wins@2": 40,
+                "losses@2": 16,
+                "ties@2": 944,
+                "recall@5": 0.9285,
+                "delta@5": 0.0044999999999999485,
+                "wins@5": 9,
+                "losses@5": 0,
+                "ties@5": 991
+              },
+              {
+                "seed": 3,
+                "recall@2": 0.7625,
+                "delta@2": 0.013999999999999901,
+                "wins@2": 51,
+                "losses@2": 22,
+                "ties@2": 927,
+                "recall@5": 0.9335,
+                "delta@5": 0.009499999999999953,
+                "wins@5": 20,
+                "losses@5": 1,
+                "ties@5": 979
+              },
+              {
+                "seed": 4,
+                "recall@2": 0.758,
+                "delta@2": 0.009499999999999953,
+                "wins@2": 42,
+                "losses@2": 23,
+                "ties@2": 935,
+                "recall@5": 0.929,
+                "delta@5": 0.0050000000000000044,
+                "wins@5": 12,
+                "losses@5": 2,
+                "ties@5": 986
+              }
+            ],
+            "summary": {
+              "std_definition": "population standard deviation (ddof=0)",
+              "mean_recall@2": 0.7612,
+              "population_std_recall@2": 0.0021817424229271286,
+              "delta_vs_bge@2": 0.012699999999999934,
+              "mean_recall@5": 0.9311,
+              "population_std_recall@5": 0.0022671568097509327,
+              "delta_vs_bge@5": 0.007099999999999995
+            }
+          },
+          {
+            "masked_fraction": 1.0,
+            "seed_results": [
+              {
+                "seed": 0,
+                "recall@2": 0.7485,
+                "delta@2": 0.0,
+                "wins@2": 0,
+                "losses@2": 0,
+                "ties@2": 1000,
+                "recall@5": 0.924,
+                "delta@5": 0.0,
+                "wins@5": 0,
+                "losses@5": 0,
+                "ties@5": 1000
+              },
+              {
+                "seed": 1,
+                "recall@2": 0.7485,
+                "delta@2": 0.0,
+                "wins@2": 0,
+                "losses@2": 0,
+                "ties@2": 1000,
+                "recall@5": 0.924,
+                "delta@5": 0.0,
+                "wins@5": 0,
+                "losses@5": 0,
+                "ties@5": 1000
+              },
+              {
+                "seed": 2,
+                "recall@2": 0.7485,
+                "delta@2": 0.0,
+                "wins@2": 0,
+                "losses@2": 0,
+                "ties@2": 1000,
+                "recall@5": 0.924,
+                "delta@5": 0.0,
+                "wins@5": 0,
+                "losses@5": 0,
+                "ties@5": 1000
+              },
+              {
+                "seed": 3,
+                "recall@2": 0.7485,
+                "delta@2": 0.0,
+                "wins@2": 0,
+                "losses@2": 0,
+                "ties@2": 1000,
+                "recall@5": 0.924,
+                "delta@5": 0.0,
+                "wins@5": 0,
+                "losses@5": 0,
+                "ties@5": 1000
+              },
+              {
+                "seed": 4,
+                "recall@2": 0.7485,
+                "delta@2": 0.0,
+                "wins@2": 0,
+                "losses@2": 0,
+                "ties@2": 1000,
+                "recall@5": 0.924,
+                "delta@5": 0.0,
+                "wins@5": 0,
+                "losses@5": 0,
+                "ties@5": 1000
+              }
+            ],
+            "summary": {
+              "std_definition": "population standard deviation (ddof=0)",
+              "mean_recall@2": 0.7485,
+              "population_std_recall@2": 0.0,
+              "delta_vs_bge@2": 0.0,
+              "mean_recall@5": 0.924,
+              "population_std_recall@5": 0.0,
+              "delta_vs_bge@5": 0.0
+            }
+          }
+        ]
+      },
+      "bge_baseline": {
+        "recall@2": 0.7485,
+        "delta@2": 0.0,
+        "wins@2": 0,
+        "losses@2": 0,
+        "ties@2": 1000,
+        "recall@5": 0.924,
+        "delta@5": 0.0,
+        "wins@5": 0,
+        "losses@5": 0,
+        "ties@5": 1000
+      }
+    },
+    "2wiki.dev_500": {
+      "num_examples": 500,
+      "mechanism_seed_k_ablation": {
+        "bge_baseline": {
+          "recall@2": 0.7015,
+          "delta@2": 0.0,
+          "wins@2": 0,
+          "losses@2": 0,
+          "ties@2": 500,
+          "recall@5": 0.8895,
+          "delta@5": 0.0,
+          "wins@5": 0,
+          "losses@5": 0,
+          "ties@5": 500
+        },
+        "rows": [
+          {
+            "mode": "bge_only",
+            "seed_k": null,
+            "recall@2": 0.7015,
+            "delta@2": 0.0,
+            "wins@2": 0,
+            "losses@2": 0,
+            "ties@2": 500,
+            "recall@5": 0.8895,
+            "delta@5": 0.0,
+            "wins@5": 0,
+            "losses@5": 0,
+            "ties@5": 500
+          },
+          {
+            "mode": "title_only",
+            "seed_k": null,
+            "recall@2": 0.721,
+            "delta@2": 0.019499999999999962,
+            "wins@2": 25,
+            "losses@2": 0,
+            "ties@2": 475,
+            "recall@5": 0.8915,
+            "delta@5": 0.0020000000000000018,
+            "wins@5": 2,
+            "losses@5": 0,
+            "ties@5": 498
+          },
+          {
+            "mode": "bridge_only",
+            "seed_k": 1,
+            "recall@2": 0.794,
+            "delta@2": 0.09250000000000003,
+            "wins@2": 111,
+            "losses@2": 20,
+            "ties@2": 369,
+            "recall@5": 0.9465,
+            "delta@5": 0.05700000000000005,
+            "wins@5": 73,
+            "losses@5": 1,
+            "ties@5": 426
+          },
+          {
+            "mode": "bridge_only",
+            "seed_k": 2,
+            "recall@2": 0.789,
+            "delta@2": 0.08750000000000002,
+            "wins@2": 116,
+            "losses@2": 28,
+            "ties@2": 356,
+            "recall@5": 0.9645,
+            "delta@5": 0.07500000000000007,
+            "wins@5": 97,
+            "losses@5": 1,
+            "ties@5": 402
+          },
+          {
+            "mode": "bridge_only",
+            "seed_k": 3,
+            "recall@2": 0.761,
+            "delta@2": 0.0595,
+            "wins@2": 80,
+            "losses@2": 20,
+            "ties@2": 400,
+            "recall@5": 0.9665,
+            "delta@5": 0.07700000000000007,
+            "wins@5": 103,
+            "losses@5": 2,
+            "ties@5": 395
+          },
+          {
+            "mode": "combined",
+            "seed_k": 1,
+            "recall@2": 0.8205,
+            "delta@2": 0.119,
+            "wins@2": 130,
+            "losses@2": 9,
+            "ties@2": 361,
+            "recall@5": 0.9485,
+            "delta@5": 0.05900000000000005,
+            "wins@5": 75,
+            "losses@5": 1,
+            "ties@5": 424
+          },
+          {
+            "mode": "combined",
+            "seed_k": 2,
+            "recall@2": 0.8165,
+            "delta@2": 0.11499999999999999,
+            "wins@2": 136,
+            "losses@2": 19,
+            "ties@2": 345,
+            "recall@5": 0.9665,
+            "delta@5": 0.07700000000000007,
+            "wins@5": 99,
+            "losses@5": 1,
+            "ties@5": 400
+          },
+          {
+            "mode": "combined",
+            "seed_k": 3,
+            "recall@2": 0.787,
+            "delta@2": 0.08550000000000002,
+            "wins@2": 99,
+            "losses@2": 13,
+            "ties@2": 388,
+            "recall@5": 0.9685,
+            "delta@5": 0.07900000000000007,
+            "wins@5": 105,
+            "losses@5": 2,
+            "ties@5": 393
+          }
+        ]
+      },
+      "disambiguation_suffix_audit": {
+        "mode": "combined",
+        "seed_k": 2,
+        "beta": 0.15,
+        "candidate_documents": 5000,
+        "candidate_titles_with_trailing_parenthetical": 872,
+        "newly_triggered_matches_after_candidate_title_stripping": {
+          "is_title_1hop": {
+            "gold_docs": 4,
+            "distractor_docs": 14
+          },
+          "is_bridge": {
+            "gold_docs": 3,
+            "distractor_docs": 14
+          }
+        },
+        "exact_norm_title": {
+          "recall@2": 0.8165,
+          "recall@5": 0.9665
+        },
+        "strip_trailing_parenthetical_from_candidate_titles": {
+          "recall@2": 0.807,
+          "recall@5": 0.9625,
+          "delta_vs_exact@2": -0.009499999999999953,
+          "delta_vs_exact@5": -0.0040000000000000036
+        }
+      },
+      "title_masking_stress_test": {
+        "mode": "combined",
+        "seed_k": 2,
+        "beta": 0.15,
+        "masking_behavior": "Masked titles are unavailable for title/bridge candidate matching; document_entities remains available for seed documents and gold_titles are unchanged.",
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "bge_baseline": {
+          "recall@2": 0.7015,
+          "delta@2": 0.0,
+          "wins@2": 0,
+          "losses@2": 0,
+          "ties@2": 500,
+          "recall@5": 0.8895,
+          "delta@5": 0.0,
+          "wins@5": 0,
+          "losses@5": 0,
+          "ties@5": 500
+        },
+        "rows": [
+          {
+            "masked_fraction": 0.0,
+            "seed_results": [
+              {
+                "seed": 0,
+                "recall@2": 0.8165,
+                "delta@2": 0.11499999999999999,
+                "wins@2": 136,
+                "losses@2": 19,
+                "ties@2": 345,
+                "recall@5": 0.9665,
+                "delta@5": 0.07700000000000007,
+                "wins@5": 99,
+                "losses@5": 1,
+                "ties@5": 400
+              },
+              {
+                "seed": 1,
+                "recall@2": 0.8165,
+                "delta@2": 0.11499999999999999,
+                "wins@2": 136,
+                "losses@2": 19,
+                "ties@2": 345,
+                "recall@5": 0.9665,
+                "delta@5": 0.07700000000000007,
+                "wins@5": 99,
+                "losses@5": 1,
+                "ties@5": 400
+              },
+              {
+                "seed": 2,
+                "recall@2": 0.8165,
+                "delta@2": 0.11499999999999999,
+                "wins@2": 136,
+                "losses@2": 19,
+                "ties@2": 345,
+                "recall@5": 0.9665,
+                "delta@5": 0.07700000000000007,
+                "wins@5": 99,
+                "losses@5": 1,
+                "ties@5": 400
+              },
+              {
+                "seed": 3,
+                "recall@2": 0.8165,
+                "delta@2": 0.11499999999999999,
+                "wins@2": 136,
+                "losses@2": 19,
+                "ties@2": 345,
+                "recall@5": 0.9665,
+                "delta@5": 0.07700000000000007,
+                "wins@5": 99,
+                "losses@5": 1,
+                "ties@5": 400
+              },
+              {
+                "seed": 4,
+                "recall@2": 0.8165,
+                "delta@2": 0.11499999999999999,
+                "wins@2": 136,
+                "losses@2": 19,
+                "ties@2": 345,
+                "recall@5": 0.9665,
+                "delta@5": 0.07700000000000007,
+                "wins@5": 99,
+                "losses@5": 1,
+                "ties@5": 400
+              }
+            ],
+            "summary": {
+              "std_definition": "population standard deviation (ddof=0)",
+              "mean_recall@2": 0.8165,
+              "population_std_recall@2": 0.0,
+              "delta_vs_bge@2": 0.11499999999999999,
+              "mean_recall@5": 0.9665,
+              "population_std_recall@5": 0.0,
+              "delta_vs_bge@5": 0.07700000000000007
+            }
+          },
+          {
+            "masked_fraction": 0.25,
+            "seed_results": [
+              {
+                "seed": 0,
+                "recall@2": 0.7935,
+                "delta@2": 0.09199999999999997,
+                "wins@2": 113,
+                "losses@2": 20,
+                "ties@2": 367,
+                "recall@5": 0.948,
+                "delta@5": 0.058499999999999996,
+                "wins@5": 78,
+                "losses@5": 2,
+                "ties@5": 420
+              },
+              {
+                "seed": 1,
+                "recall@2": 0.7855,
+                "delta@2": 0.08399999999999996,
+                "wins@2": 107,
+                "losses@2": 20,
+                "ties@2": 373,
+                "recall@5": 0.9515,
+                "delta@5": 0.062000000000000055,
+                "wins@5": 80,
+                "losses@5": 0,
+                "ties@5": 420
+              },
+              {
+                "seed": 2,
+                "recall@2": 0.784,
+                "delta@2": 0.08250000000000002,
+                "wins@2": 102,
+                "losses@2": 16,
+                "ties@2": 382,
+                "recall@5": 0.948,
+                "delta@5": 0.058499999999999996,
+                "wins@5": 79,
+                "losses@5": 1,
+                "ties@5": 420
+              },
+              {
+                "seed": 3,
+                "recall@2": 0.7935,
+                "delta@2": 0.09199999999999997,
+                "wins@2": 111,
+                "losses@2": 18,
+                "ties@2": 371,
+                "recall@5": 0.947,
+                "delta@5": 0.057499999999999996,
+                "wins@5": 75,
+                "losses@5": 0,
+                "ties@5": 425
+              },
+              {
+                "seed": 4,
+                "recall@2": 0.791,
+                "delta@2": 0.08950000000000002,
+                "wins@2": 112,
+                "losses@2": 21,
+                "ties@2": 367,
+                "recall@5": 0.952,
+                "delta@5": 0.0625,
+                "wins@5": 83,
+                "losses@5": 2,
+                "ties@5": 415
+              }
+            ],
+            "summary": {
+              "std_definition": "population standard deviation (ddof=0)",
+              "mean_recall@2": 0.7895,
+              "population_std_recall@2": 0.004012480529547768,
+              "delta_vs_bge@2": 0.08799999999999997,
+              "mean_recall@5": 0.9492999999999999,
+              "population_std_recall@5": 0.0020396078054371277,
+              "delta_vs_bge@5": 0.059799999999999964
+            }
+          },
+          {
+            "masked_fraction": 0.5,
+            "seed_results": [
+              {
+                "seed": 0,
+                "recall@2": 0.754,
+                "delta@2": 0.05249999999999999,
+                "wins@2": 71,
+                "losses@2": 17,
+                "ties@2": 412,
+                "recall@5": 0.929,
+                "delta@5": 0.03950000000000009,
+                "wins@5": 52,
+                "losses@5": 1,
+                "ties@5": 447
+              },
+              {
+                "seed": 1,
+                "recall@2": 0.758,
+                "delta@2": 0.056499999999999995,
+                "wins@2": 71,
+                "losses@2": 14,
+                "ties@2": 415,
+                "recall@5": 0.9265,
+                "delta@5": 0.03700000000000003,
+                "wins@5": 52,
+                "losses@5": 1,
+                "ties@5": 447
+              },
+              {
+                "seed": 2,
+                "recall@2": 0.7605,
+                "delta@2": 0.05899999999999994,
+                "wins@2": 74,
+                "losses@2": 13,
+                "ties@2": 413,
+                "recall@5": 0.927,
+                "delta@5": 0.03750000000000009,
+                "wins@5": 51,
+                "losses@5": 1,
+                "ties@5": 448
+              },
+              {
+                "seed": 3,
+                "recall@2": 0.7575,
+                "delta@2": 0.05599999999999994,
+                "wins@2": 69,
+                "losses@2": 12,
+                "ties@2": 419,
+                "recall@5": 0.932,
+                "delta@5": 0.04250000000000009,
+                "wins@5": 60,
+                "losses@5": 3,
+                "ties@5": 437
+              },
+              {
+                "seed": 4,
+                "recall@2": 0.7565,
+                "delta@2": 0.05499999999999994,
+                "wins@2": 69,
+                "losses@2": 12,
+                "ties@2": 419,
+                "recall@5": 0.9305,
+                "delta@5": 0.041000000000000036,
+                "wins@5": 54,
+                "losses@5": 2,
+                "ties@5": 444
+              }
+            ],
+            "summary": {
+              "std_definition": "population standard deviation (ddof=0)",
+              "mean_recall@2": 0.7573,
+              "population_std_recall@2": 0.0021118712081942756,
+              "delta_vs_bge@2": 0.05579999999999996,
+              "mean_recall@5": 0.929,
+              "population_std_recall@5": 0.002073644135332779,
+              "delta_vs_bge@5": 0.03950000000000009
+            }
+          },
+          {
+            "masked_fraction": 0.75,
+            "seed_results": [
+              {
+                "seed": 0,
+                "recall@2": 0.7245,
+                "delta@2": 0.02300000000000002,
+                "wins@2": 26,
+                "losses@2": 3,
+                "ties@2": 471,
+                "recall@5": 0.906,
+                "delta@5": 0.01650000000000007,
+                "wins@5": 26,
+                "losses@5": 2,
+                "ties@5": 472
+              },
+              {
+                "seed": 1,
+                "recall@2": 0.723,
+                "delta@2": 0.021499999999999964,
+                "wins@2": 27,
+                "losses@2": 6,
+                "ties@2": 467,
+                "recall@5": 0.8995,
+                "delta@5": 0.010000000000000009,
+                "wins@5": 15,
+                "losses@5": 2,
+                "ties@5": 483
+              },
+              {
+                "seed": 2,
+                "recall@2": 0.722,
+                "delta@2": 0.020499999999999963,
+                "wins@2": 26,
+                "losses@2": 5,
+                "ties@2": 469,
+                "recall@5": 0.896,
+                "delta@5": 0.006500000000000061,
+                "wins@5": 11,
+                "losses@5": 0,
+                "ties@5": 489
+              },
+              {
+                "seed": 3,
+                "recall@2": 0.727,
+                "delta@2": 0.025499999999999967,
+                "wins@2": 30,
+                "losses@2": 4,
+                "ties@2": 466,
+                "recall@5": 0.907,
+                "delta@5": 0.01750000000000007,
+                "wins@5": 21,
+                "losses@5": 0,
+                "ties@5": 479
+              },
+              {
+                "seed": 4,
+                "recall@2": 0.717,
+                "delta@2": 0.015499999999999958,
+                "wins@2": 24,
+                "losses@2": 7,
+                "ties@2": 469,
+                "recall@5": 0.905,
+                "delta@5": 0.01550000000000007,
+                "wins@5": 22,
+                "losses@5": 0,
+                "ties@5": 478
+              }
+            ],
+            "summary": {
+              "std_definition": "population standard deviation (ddof=0)",
+              "mean_recall@2": 0.7227,
+              "population_std_recall@2": 0.0033105890714493786,
+              "delta_vs_bge@2": 0.021199999999999997,
+              "mean_recall@5": 0.9027000000000001,
+              "population_std_recall@5": 0.00423792402008343,
+              "delta_vs_bge@5": 0.0132000000000001
+            }
+          },
+          {
+            "masked_fraction": 1.0,
+            "seed_results": [
+              {
+                "seed": 0,
+                "recall@2": 0.7015,
+                "delta@2": 0.0,
+                "wins@2": 0,
+                "losses@2": 0,
+                "ties@2": 500,
+                "recall@5": 0.8895,
+                "delta@5": 0.0,
+                "wins@5": 0,
+                "losses@5": 0,
+                "ties@5": 500
+              },
+              {
+                "seed": 1,
+                "recall@2": 0.7015,
+                "delta@2": 0.0,
+                "wins@2": 0,
+                "losses@2": 0,
+                "ties@2": 500,
+                "recall@5": 0.8895,
+                "delta@5": 0.0,
+                "wins@5": 0,
+                "losses@5": 0,
+                "ties@5": 500
+              },
+              {
+                "seed": 2,
+                "recall@2": 0.7015,
+                "delta@2": 0.0,
+                "wins@2": 0,
+                "losses@2": 0,
+                "ties@2": 500,
+                "recall@5": 0.8895,
+                "delta@5": 0.0,
+                "wins@5": 0,
+                "losses@5": 0,
+                "ties@5": 500
+              },
+              {
+                "seed": 3,
+                "recall@2": 0.7015,
+                "delta@2": 0.0,
+                "wins@2": 0,
+                "losses@2": 0,
+                "ties@2": 500,
+                "recall@5": 0.8895,
+                "delta@5": 0.0,
+                "wins@5": 0,
+                "losses@5": 0,
+                "ties@5": 500
+              },
+              {
+                "seed": 4,
+                "recall@2": 0.7015,
+                "delta@2": 0.0,
+                "wins@2": 0,
+                "losses@2": 0,
+                "ties@2": 500,
+                "recall@5": 0.8895,
+                "delta@5": 0.0,
+                "wins@5": 0,
+                "losses@5": 0,
+                "ties@5": 500
+              }
+            ],
+            "summary": {
+              "std_definition": "population standard deviation (ddof=0)",
+              "mean_recall@2": 0.7015,
+              "population_std_recall@2": 0.0,
+              "delta_vs_bge@2": 0.0,
+              "mean_recall@5": 0.8895,
+              "population_std_recall@5": 0.0,
+              "delta_vs_bge@5": 0.0
+            }
+          }
+        ]
+      },
+      "bge_baseline": {
+        "recall@2": 0.7015,
+        "delta@2": 0.0,
+        "wins@2": 0,
+        "losses@2": 0,
+        "ties@2": 500,
+        "recall@5": 0.8895,
+        "delta@5": 0.0,
+        "wins@5": 0,
+        "losses@5": 0,
+        "ties@5": 500
+      }
+    }
+  }
+}

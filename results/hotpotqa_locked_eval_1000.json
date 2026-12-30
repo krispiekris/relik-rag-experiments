@@ -1,0 +1,180 @@
+{
+  "configuration": {
+    "dataset_name": "hotpotqa",
+    "retrieval_results": "results/retrieval_1000.json",
+    "relik_annotations": "data/relik_annotations_1000.json",
+    "mode": "combined",
+    "seed_k": 2,
+    "beta": 0.15,
+    "top_k_values": [
+      2,
+      5
+    ],
+    "normalization": "' '.join(str(x).casefold().split())",
+    "tie_breaking": "original semantic_ranking order"
+  },
+  "two_wiki_dev500_assertion": {
+    "validated": true,
+    "num_examples": 500,
+    "recall@2": 0.8165,
+    "wins_losses_ties@2": [
+      136,
+      19,
+      345
+    ]
+  },
+  "hotpotqa_saved_sweep_validation": {
+    "validated_against_saved_500_query_sweep": true,
+    "validation_split": "val_500",
+    "saved_sweep": "results/hotpotqa_combined_seed2_validation500.json",
+    "r2_recall": 0.827,
+    "r2_wins_losses_ties": [
+      108,
+      23,
+      369
+    ],
+    "saved_sweep_r2_recall": 0.827,
+    "saved_sweep_r2_wins_losses_ties": [
+      108,
+      23,
+      369
+    ]
+  },
+  "splits": {
+    "val_500": {
+      "num_examples": 500,
+      "methods": {
+        "bge": {
+          "recall@2": 0.741,
+          "delta@2": 0.0,
+          "wins@2": 0,
+          "losses@2": 0,
+          "ties@2": 500,
+          "recall@5": 0.92,
+          "delta@5": 0.0,
+          "wins@5": 0,
+          "losses@5": 0,
+          "ties@5": 500
+        },
+        "one_hop_alpha_0.10": {
+          "recall@2": 0.702,
+          "delta@2": -0.039000000000000035,
+          "wins@2": 16,
+          "losses@2": 52,
+          "ties@2": 432,
+          "recall@5": 0.898,
+          "delta@5": -0.02200000000000002,
+          "wins@5": 9,
+          "losses@5": 31,
+          "ties@5": 460
+        },
+        "two_hop_combined_seed2_beta0.150": {
+          "recall@2": 0.827,
+          "delta@2": 0.08599999999999997,
+          "wins@2": 108,
+          "losses@2": 23,
+          "ties@2": 369,
+          "recall@5": 0.958,
+          "delta@5": 0.03799999999999992,
+          "wins@5": 40,
+          "losses@5": 2,
+          "ties@5": 458
+        }
+      },
+      "indices": [
+        0,
+        500
+      ]
+    },
+    "heldout_500": {
+      "num_examples": 500,
+      "methods": {
+        "bge": {
+          "recall@2": 0.756,
+          "delta@2": 0.0,
+          "wins@2": 0,
+          "losses@2": 0,
+          "ties@2": 500,
+          "recall@5": 0.928,
+          "delta@5": 0.0,
+          "wins@5": 0,
+          "losses@5": 0,
+          "ties@5": 500
+        },
+        "one_hop_alpha_0.10": {
+          "recall@2": 0.722,
+          "delta@2": -0.03400000000000003,
+          "wins@2": 8,
+          "losses@2": 42,
+          "ties@2": 450,
+          "recall@5": 0.914,
+          "delta@5": -0.014000000000000012,
+          "wins@5": 7,
+          "losses@5": 21,
+          "ties@5": 472
+        },
+        "two_hop_combined_seed2_beta0.150": {
+          "recall@2": 0.823,
+          "delta@2": 0.06699999999999995,
+          "wins@2": 103,
+          "losses@2": 36,
+          "ties@2": 361,
+          "recall@5": 0.959,
+          "delta@5": 0.030999999999999917,
+          "wins@5": 33,
+          "losses@5": 2,
+          "ties@5": 465
+        }
+      },
+      "indices": [
+        500,
+        1000
+      ]
+    },
+    "full_1000": {
+      "num_examples": 1000,
+      "methods": {
+        "bge": {
+          "recall@2": 0.7485,
+          "delta@2": 0.0,
+          "wins@2": 0,
+          "losses@2": 0,
+          "ties@2": 1000,
+          "recall@5": 0.924,
+          "delta@5": 0.0,
+          "wins@5": 0,
+          "losses@5": 0,
+          "ties@5": 1000
+        },
+        "one_hop_alpha_0.10": {
+          "recall@2": 0.712,
+          "delta@2": -0.03650000000000009,
+          "wins@2": 24,
+          "losses@2": 94,
+          "ties@2": 882,
+          "recall@5": 0.906,
+          "delta@5": -0.018000000000000016,
+          "wins@5": 16,
+          "losses@5": 52,
+          "ties@5": 932
+        },
+        "two_hop_combined_seed2_beta0.150": {
+          "recall@2": 0.825,
+          "delta@2": 0.0764999999999999,
+          "wins@2": 211,
+          "losses@2": 59,
+          "ties@2": 730,
+          "recall@5": 0.9585,
+          "delta@5": 0.034499999999999975,
+          "wins@5": 73,
+          "losses@5": 4,
+          "ties@5": 923
+        }
+      },
+      "indices": [
+        0,
+        1000
+      ]
+    }
+  }
+}

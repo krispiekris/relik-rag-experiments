@@ -1154,5 +1154,767 @@
         ]
       }
     ]
+  },
+  "hotpotqa_two_hop_rescue": {
+    "source_sweep": "results/hotpotqa_combined_seed2_validation500.json",
+    "mode": "combined",
+    "seed_k": 2,
+    "beta": 0.15,
+    "per_query_ranking_reconstructed": true,
+    "reconstruction_validation": {
+      "validated_against_saved_500_query_sweep": true,
+      "validation_split": "val_500",
+      "saved_sweep": "results/hotpotqa_combined_seed2_validation500.json",
+      "r2_recall": 0.827,
+      "r2_wins_losses_ties": [
+        108,
+        23,
+        369
+      ],
+      "saved_sweep_r2_recall": 0.827,
+      "saved_sweep_r2_wins_losses_ties": [
+        108,
+        23,
+        369
+      ]
+    },
+    "sweep_validation_note": "The saved HotpotQA combined seed2 beta 0.150 sweep validates val_500 only. No saved heldout_500 or full_1000 HotpotQA sweep was present; those splits and the 1000-query rescue results are reconstructed from per-query rankings.",
+    "one_hop_r2_loss_queries": 55,
+    "rescued_to_at_least_bge": 49,
+    "strictly_improved_over_one_hop": 49,
+    "by_cause": {
+      "unlinked_or_mismatched_gold_entities": {
+        "rescued": 6,
+        "losses": 7,
+        "strictly_improved": 6
+      },
+      "matched_distractor_displacement": {
+        "rescued": 19,
+        "losses": 21,
+        "strictly_improved": 19
+      },
+      "tie_break_or_small_score_margin": {
+        "rescued": 24,
+        "losses": 27,
+        "strictly_improved": 24
+      }
+    },
+    "loss_queries": [
+      {
+        "id": "5a8b57f25542995d1e6f1371",
+        "cause": "matched_distractor_displacement",
+        "bge_recall_at_2": 1.0,
+        "one_hop_recall_at_2": 0.5,
+        "two_hop_recall_at_2": 0.5,
+        "rescued_to_at_least_bge": false,
+        "strictly_improved_over_one_hop": false,
+        "two_hop_top2": [
+          "Scott Derrickson",
+          "Ed Wood (film)"
+        ]
+      },
+      {
+        "id": "5a877e5d5542993e715abf7d",
+        "cause": "tie_break_or_small_score_margin",
+        "bge_recall_at_2": 1.0,
+        "one_hop_recall_at_2": 0.5,
+        "two_hop_recall_at_2": 1.0,
+        "rescued_to_at_least_bge": true,
+        "strictly_improved_over_one_hop": true,
+        "two_hop_top2": [
+          "The Family Man",
+          "David Weissman"
+        ]
+      },
+      {
+        "id": "5ab29c24554299449642c932",
+        "cause": "unlinked_or_mismatched_gold_entities",
+        "bge_recall_at_2": 1.0,
+        "one_hop_recall_at_2": 0.0,
+        "two_hop_recall_at_2": 1.0,
+        "rescued_to_at_least_bge": true,
+        "strictly_improved_over_one_hop": true,
+        "two_hop_top2": [
+          "Ambroise Thomas",
+          "Giuseppe Verdi"
+        ]
+      },
+      {
+        "id": "5ae4a3265542995ad6573de5",
+        "cause": "tie_break_or_small_score_margin",
+        "bge_recall_at_2": 1.0,
+        "one_hop_recall_at_2": 0.5,
+        "two_hop_recall_at_2": 0.5,
+        "rescued_to_at_least_bge": false,
+        "strictly_improved_over_one_hop": false,
+        "two_hop_top2": [
+          "Buck-Tick",
+          "Atsushi Sakurai"
+        ]
+      },
+      {
+        "id": "5a7be2595542997c3ec972ac",
+        "cause": "matched_distractor_displacement",
+        "bge_recall_at_2": 1.0,
+        "one_hop_recall_at_2": 0.5,
+        "two_hop_recall_at_2": 1.0,
+        "rescued_to_at_least_bge": true,
+        "strictly_improved_over_one_hop": true,
+        "two_hop_top2": [
+          "Emma Bull",
+          "Virginia Woolf"
+        ]
+      },
+      {
+        "id": "5a8f4c8d554299458435d5a3",
+        "cause": "tie_break_or_small_score_margin",
+        "bge_recall_at_2": 1.0,
+        "one_hop_recall_at_2": 0.5,
+        "two_hop_recall_at_2": 1.0,
+        "rescued_to_at_least_bge": true,
+        "strictly_improved_over_one_hop": true,
+        "two_hop_top2": [
+          "Scott Parkin",
+          "Halliburton"
+        ]
+      },
+      {
+        "id": "5a84c4135542994c784dda31",
+        "cause": "tie_break_or_small_score_margin",
+        "bge_recall_at_2": 1.0,
+        "one_hop_recall_at_2": 0.5,
+        "two_hop_recall_at_2": 1.0,
+        "rescued_to_at_least_bge": true,
+        "strictly_improved_over_one_hop": true,
+        "two_hop_top2": [
+          "Yingkou",
+          "Fuding"
+        ]
+      },
+      {
+        "id": "5a8c5569554299240d9c2126",
+        "cause": "matched_distractor_displacement",
+        "bge_recall_at_2": 1.0,
+        "one_hop_recall_at_2": 0.5,
+        "two_hop_recall_at_2": 1.0,
+        "rescued_to_at_least_bge": true,
+        "strictly_improved_over_one_hop": true,
+        "two_hop_top2": [
+          "Gerry Marsden",
+          "Daryl Hall"
+        ]
+      },
+      {
+        "id": "5ab7c1a955429928e1fe38c8",
+        "cause": "tie_break_or_small_score_margin",
+        "bge_recall_at_2": 1.0,
+        "one_hop_recall_at_2": 0.5,
+        "two_hop_recall_at_2": 1.0,
+        "rescued_to_at_least_bge": true,
+        "strictly_improved_over_one_hop": true,
+        "two_hop_top2": [
+          "The Bye Bye Man",
+          "Cressida Bonas"
+        ]
+      },
+      {
+        "id": "5ab69c25554299110f219a39",
+        "cause": "matched_distractor_displacement",
+        "bge_recall_at_2": 1.0,
+        "one_hop_recall_at_2": 0.5,
+        "two_hop_recall_at_2": 1.0,
+        "rescued_to_at_least_bge": true,
+        "strictly_improved_over_one_hop": true,
+        "two_hop_top2": [
+          "Owsley Stanley",
+          "Old and in the Way (album)"
+        ]
+      },
+      {
+        "id": "5a8574945542997b5ce3fffb",
+        "cause": "tie_break_or_small_score_margin",
+        "bge_recall_at_2": 1.0,
+        "one_hop_recall_at_2": 0.5,
+        "two_hop_recall_at_2": 0.5,
+        "rescued_to_at_least_bge": false,
+        "strictly_improved_over_one_hop": false,
+        "two_hop_top2": [
+          "Gimme Shelter (1970 film)",
+          "Gimme Shelter"
+        ]
+      },
+      {
+        "id": "5a7c960655429935c91b5244",
+        "cause": "tie_break_or_small_score_margin",
+        "bge_recall_at_2": 1.0,
+        "one_hop_recall_at_2": 0.5,
+        "two_hop_recall_at_2": 1.0,
+        "rescued_to_at_least_bge": true,
+        "strictly_improved_over_one_hop": true,
+        "two_hop_top2": [
+          "Texas Tech University",
+          "1974 Texas Tech Red Raiders football team"
+        ]
+      },
+      {
+        "id": "5ac298f9554299657fa28fc9",
+        "cause": "matched_distractor_displacement",
+        "bge_recall_at_2": 1.0,
+        "one_hop_recall_at_2": 0.5,
+        "two_hop_recall_at_2": 1.0,
+        "rescued_to_at_least_bge": true,
+        "strictly_improved_over_one_hop": true,
+        "two_hop_top2": [
+          "Josey Scott",
+          "Ian Watkins (Lostprophets)"
+        ]
+      },
+      {
+        "id": "5a7633ad5542992db9473741",
+        "cause": "matched_distractor_displacement",
+        "bge_recall_at_2": 1.0,
+        "one_hop_recall_at_2": 0.5,
+        "two_hop_recall_at_2": 1.0,
+        "rescued_to_at_least_bge": true,
+        "strictly_improved_over_one_hop": true,
+        "two_hop_top2": [
+          "Seven Days Battles",
+          "Battle of Manila (1945)"
+        ]
+      },
+      {
+        "id": "5ae0aaf455429945ae959401",
+        "cause": "matched_distractor_displacement",
+        "bge_recall_at_2": 0.5,
+        "one_hop_recall_at_2": 0.0,
+        "two_hop_recall_at_2": 0.5,
+        "rescued_to_at_least_bge": true,
+        "strictly_improved_over_one_hop": true,
+        "two_hop_top2": [
+          "Chris Williams (English footballer)",
+          "National League North"
+        ]
+      },
+      {
+        "id": "5a717d4c5542994082a3e854",
+        "cause": "unlinked_or_mismatched_gold_entities",
+        "bge_recall_at_2": 1.0,
+        "one_hop_recall_at_2": 0.5,
+        "two_hop_recall_at_2": 1.0,
+        "rescued_to_at_least_bge": true,
+        "strictly_improved_over_one_hop": true,
+        "two_hop_top2": [
+          "Pavel Alexandrov",
+          "Semyon Aranovich Gershgorin"
+        ]
+      },
+      {
+        "id": "5ab41d855542996a3a969f4b",
+        "cause": "tie_break_or_small_score_margin",
+        "bge_recall_at_2": 1.0,
+        "one_hop_recall_at_2": 0.5,
+        "two_hop_recall_at_2": 1.0,
+        "rescued_to_at_least_bge": true,
+        "strictly_improved_over_one_hop": true,
+        "two_hop_top2": [
+          "Kent County Cricket Club in 2011",
+          "Wahab Riaz"
+        ]
+      },
+      {
+        "id": "5a7b7ff75542995eb53be93d",
+        "cause": "matched_distractor_displacement",
+        "bge_recall_at_2": 1.0,
+        "one_hop_recall_at_2": 0.5,
+        "two_hop_recall_at_2": 1.0,
+        "rescued_to_at_least_bge": true,
+        "strictly_improved_over_one_hop": true,
+        "two_hop_top2": [
+          "Penelope Lively",
+          "Arthur Conan Doyle"
+        ]
+      },
+      {
+        "id": "5ac289ff5542996366519a02",
+        "cause": "tie_break_or_small_score_margin",
+        "bge_recall_at_2": 1.0,
+        "one_hop_recall_at_2": 0.5,
+        "two_hop_recall_at_2": 1.0,
+        "rescued_to_at_least_bge": true,
+        "strictly_improved_over_one_hop": true,
+        "two_hop_top2": [
+          "Marsilea",
+          "Brabejum"
+        ]
+      },
+      {
+        "id": "5ab8688b55429934fafe6daa",
+        "cause": "tie_break_or_small_score_margin",
+        "bge_recall_at_2": 1.0,
+        "one_hop_recall_at_2": 0.5,
+        "two_hop_recall_at_2": 1.0,
+        "rescued_to_at_least_bge": true,
+        "strictly_improved_over_one_hop": true,
+        "two_hop_top2": [
+          "Starlite",
+          "Maurice Ward"
+        ]
+      },
+      {
+        "id": "5ac2659b55429963665199a1",
+        "cause": "tie_break_or_small_score_margin",
+        "bge_recall_at_2": 1.0,
+        "one_hop_recall_at_2": 0.5,
+        "two_hop_recall_at_2": 1.0,
+        "rescued_to_at_least_bge": true,
+        "strictly_improved_over_one_hop": true,
+        "two_hop_top2": [
+          "Harry Prowell",
+          "10,000 metres"
+        ]
+      },
+      {
+        "id": "5ae497f15542995ad6573db8",
+        "cause": "unlinked_or_mismatched_gold_entities",
+        "bge_recall_at_2": 0.5,
+        "one_hop_recall_at_2": 0.0,
+        "two_hop_recall_at_2": 0.0,
+        "rescued_to_at_least_bge": false,
+        "strictly_improved_over_one_hop": false,
+        "two_hop_top2": [
+          "NIFL Premier Intermediate League",
+          "Northern Ireland Football League"
+        ]
+      },
+      {
+        "id": "5a8d93ad554299653c1aa13d",
+        "cause": "tie_break_or_small_score_margin",
+        "bge_recall_at_2": 1.0,
+        "one_hop_recall_at_2": 0.5,
+        "two_hop_recall_at_2": 1.0,
+        "rescued_to_at_least_bge": true,
+        "strictly_improved_over_one_hop": true,
+        "two_hop_top2": [
+          "John Fogerty",
+          "Serri (singer)"
+        ]
+      },
+      {
+        "id": "5a78b209554299148911f93e",
+        "cause": "tie_break_or_small_score_margin",
+        "bge_recall_at_2": 1.0,
+        "one_hop_recall_at_2": 0.5,
+        "two_hop_recall_at_2": 1.0,
+        "rescued_to_at_least_bge": true,
+        "strictly_improved_over_one_hop": true,
+        "two_hop_top2": [
+          "Edward Albee",
+          "J. M. Barrie"
+        ]
+      },
+      {
+        "id": "5ab8f57b5542991b5579f097",
+        "cause": "unlinked_or_mismatched_gold_entities",
+        "bge_recall_at_2": 1.0,
+        "one_hop_recall_at_2": 0.0,
+        "two_hop_recall_at_2": 1.0,
+        "rescued_to_at_least_bge": true,
+        "strictly_improved_over_one_hop": true,
+        "two_hop_top2": [
+          "Thomas H. Ince",
+          "Joseph McGrath (film director)"
+        ]
+      },
+      {
+        "id": "5abc8620554299700f9d78e2",
+        "cause": "tie_break_or_small_score_margin",
+        "bge_recall_at_2": 1.0,
+        "one_hop_recall_at_2": 0.5,
+        "two_hop_recall_at_2": 1.0,
+        "rescued_to_at_least_bge": true,
+        "strictly_improved_over_one_hop": true,
+        "two_hop_top2": [
+          "Bitter Jester",
+          "Sicko"
+        ]
+      },
+      {
+        "id": "5a837d9a554299123d8c213e",
+        "cause": "matched_distractor_displacement",
+        "bge_recall_at_2": 0.5,
+        "one_hop_recall_at_2": 0.0,
+        "two_hop_recall_at_2": 0.5,
+        "rescued_to_at_least_bge": true,
+        "strictly_improved_over_one_hop": true,
+        "two_hop_top2": [
+          "Alice Upside Down",
+          "Switched at Birth (TV series)"
+        ]
+      },
+      {
+        "id": "5a78daf855429970f5fffdae",
+        "cause": "matched_distractor_displacement",
+        "bge_recall_at_2": 1.0,
+        "one_hop_recall_at_2": 0.5,
+        "two_hop_recall_at_2": 1.0,
+        "rescued_to_at_least_bge": true,
+        "strictly_improved_over_one_hop": true,
+        "two_hop_top2": [
+          "Kill Doctor Lucky",
+          "Icehouse pieces"
+        ]
+      },
+      {
+        "id": "5a90605d5542995651fb514d",
+        "cause": "unlinked_or_mismatched_gold_entities",
+        "bge_recall_at_2": 1.0,
+        "one_hop_recall_at_2": 0.0,
+        "two_hop_recall_at_2": 1.0,
+        "rescued_to_at_least_bge": true,
+        "strictly_improved_over_one_hop": true,
+        "two_hop_top2": [
+          "Jason Gilbert",
+          "Bad Meets Evil"
+        ]
+      },
+      {
+        "id": "5ae0d52e554299603e418469",
+        "cause": "matched_distractor_displacement",
+        "bge_recall_at_2": 1.0,
+        "one_hop_recall_at_2": 0.5,
+        "two_hop_recall_at_2": 1.0,
+        "rescued_to_at_least_bge": true,
+        "strictly_improved_over_one_hop": true,
+        "two_hop_top2": [
+          "Barbara Niven",
+          "Dead at 17"
+        ]
+      },
+      {
+        "id": "5a79c1335542994bb9457066",
+        "cause": "matched_distractor_displacement",
+        "bge_recall_at_2": 1.0,
+        "one_hop_recall_at_2": 0.5,
+        "two_hop_recall_at_2": 1.0,
+        "rescued_to_at_least_bge": true,
+        "strictly_improved_over_one_hop": true,
+        "two_hop_top2": [
+          "Eric Ambler",
+          "Carol Shields"
+        ]
+      },
+      {
+        "id": "5a8ba59a554299240d9c2058",
+        "cause": "unlinked_or_mismatched_gold_entities",
+        "bge_recall_at_2": 1.0,
+        "one_hop_recall_at_2": 0.5,
+        "two_hop_recall_at_2": 1.0,
+        "rescued_to_at_least_bge": true,
+        "strictly_improved_over_one_hop": true,
+        "two_hop_top2": [
+          "The Duke Steps Out",
+          "Joan Crawford"
+        ]
+      },
+      {
+        "id": "5ae54eea5542993aec5ec19d",
+        "cause": "tie_break_or_small_score_margin",
+        "bge_recall_at_2": 1.0,
+        "one_hop_recall_at_2": 0.5,
+        "two_hop_recall_at_2": 1.0,
+        "rescued_to_at_least_bge": true,
+        "strictly_improved_over_one_hop": true,
+        "two_hop_top2": [
+          "Wavves",
+          "Social Code"
+        ]
+      },
+      {
+        "id": "5adfc50355429942ec259b43",
+        "cause": "tie_break_or_small_score_margin",
+        "bge_recall_at_2": 1.0,
+        "one_hop_recall_at_2": 0.5,
+        "two_hop_recall_at_2": 1.0,
+        "rescued_to_at_least_bge": true,
+        "strictly_improved_over_one_hop": true,
+        "two_hop_top2": [
+          "Will Brodie",
+          "Traeger Park"
+        ]
+      },
+      {
+        "id": "5ac1a04e5542991316484b63",
+        "cause": "tie_break_or_small_score_margin",
+        "bge_recall_at_2": 1.0,
+        "one_hop_recall_at_2": 0.5,
+        "two_hop_recall_at_2": 1.0,
+        "rescued_to_at_least_bge": true,
+        "strictly_improved_over_one_hop": true,
+        "two_hop_top2": [
+          "Neil Jordan",
+          "Jim McBride"
+        ]
+      },
+      {
+        "id": "5a77c74155429967ab105291",
+        "cause": "tie_break_or_small_score_margin",
+        "bge_recall_at_2": 1.0,
+        "one_hop_recall_at_2": 0.5,
+        "two_hop_recall_at_2": 1.0,
+        "rescued_to_at_least_bge": true,
+        "strictly_improved_over_one_hop": true,
+        "two_hop_top2": [
+          "Vib Gyor",
+          "Of Montreal"
+        ]
+      },
+      {
+        "id": "5ae31bbd55429928c42395fc",
+        "cause": "tie_break_or_small_score_margin",
+        "bge_recall_at_2": 1.0,
+        "one_hop_recall_at_2": 0.5,
+        "two_hop_recall_at_2": 0.5,
+        "rescued_to_at_least_bge": false,
+        "strictly_improved_over_one_hop": false,
+        "two_hop_top2": [
+          "Guildford Cathedral",
+          "Diocese of Guildford"
+        ]
+      },
+      {
+        "id": "5ae2120e5542997283cd23ad",
+        "cause": "matched_distractor_displacement",
+        "bge_recall_at_2": 1.0,
+        "one_hop_recall_at_2": 0.5,
+        "two_hop_recall_at_2": 1.0,
+        "rescued_to_at_least_bge": true,
+        "strictly_improved_over_one_hop": true,
+        "two_hop_top2": [
+          "Distortion Mirrors",
+          "OK Go"
+        ]
+      },
+      {
+        "id": "5ae534bb5542990ba0bbb21d",
+        "cause": "matched_distractor_displacement",
+        "bge_recall_at_2": 1.0,
+        "one_hop_recall_at_2": 0.5,
+        "two_hop_recall_at_2": 1.0,
+        "rescued_to_at_least_bge": true,
+        "strictly_improved_over_one_hop": true,
+        "two_hop_top2": [
+          "MIT Technology Review",
+          "Liberty (Adventist magazine)"
+        ]
+      },
+      {
+        "id": "5abed9435542994516f45457",
+        "cause": "matched_distractor_displacement",
+        "bge_recall_at_2": 1.0,
+        "one_hop_recall_at_2": 0.5,
+        "two_hop_recall_at_2": 1.0,
+        "rescued_to_at_least_bge": true,
+        "strictly_improved_over_one_hop": true,
+        "two_hop_top2": [
+          "Tron",
+          "The Million Dollar Duck"
+        ]
+      },
+      {
+        "id": "5ae4808455429970de88d990",
+        "cause": "matched_distractor_displacement",
+        "bge_recall_at_2": 1.0,
+        "one_hop_recall_at_2": 0.5,
+        "two_hop_recall_at_2": 1.0,
+        "rescued_to_at_least_bge": true,
+        "strictly_improved_over_one_hop": true,
+        "two_hop_top2": [
+          "NICS Improvement Amendments Act of 2007",
+          "Seung-Hui Cho"
+        ]
+      },
+      {
+        "id": "5ab639e65542995eadeeff7f",
+        "cause": "matched_distractor_displacement",
+        "bge_recall_at_2": 1.0,
+        "one_hop_recall_at_2": 0.5,
+        "two_hop_recall_at_2": 0.5,
+        "rescued_to_at_least_bge": false,
+        "strictly_improved_over_one_hop": false,
+        "two_hop_top2": [
+          "Helen Hunt",
+          "The Amanda Show"
+        ]
+      },
+      {
+        "id": "5a78f753554299078472776e",
+        "cause": "unlinked_or_mismatched_gold_entities",
+        "bge_recall_at_2": 1.0,
+        "one_hop_recall_at_2": 0.5,
+        "two_hop_recall_at_2": 1.0,
+        "rescued_to_at_least_bge": true,
+        "strictly_improved_over_one_hop": true,
+        "two_hop_top2": [
+          "Alexi Laiho",
+          "Philip Labonte"
+        ]
+      },
+      {
+        "id": "5a80c74f554299260e20a158",
+        "cause": "tie_break_or_small_score_margin",
+        "bge_recall_at_2": 1.0,
+        "one_hop_recall_at_2": 0.5,
+        "two_hop_recall_at_2": 1.0,
+        "rescued_to_at_least_bge": true,
+        "strictly_improved_over_one_hop": true,
+        "two_hop_top2": [
+          "Point Anne, Ontario",
+          "Bobby Hull"
+        ]
+      },
+      {
+        "id": "5a8781b65542993e715abf8f",
+        "cause": "matched_distractor_displacement",
+        "bge_recall_at_2": 1.0,
+        "one_hop_recall_at_2": 0.5,
+        "two_hop_recall_at_2": 1.0,
+        "rescued_to_at_least_bge": true,
+        "strictly_improved_over_one_hop": true,
+        "two_hop_top2": [
+          "Tony Gatlif",
+          "David O. Russell"
+        ]
+      },
+      {
+        "id": "5a90b6985542990a984936c2",
+        "cause": "matched_distractor_displacement",
+        "bge_recall_at_2": 1.0,
+        "one_hop_recall_at_2": 0.5,
+        "two_hop_recall_at_2": 1.0,
+        "rescued_to_at_least_bge": true,
+        "strictly_improved_over_one_hop": true,
+        "two_hop_top2": [
+          "Arthur Newman (film)",
+          "Emily Blunt"
+        ]
+      },
+      {
+        "id": "5ab7fa7b5542992aa3b8c897",
+        "cause": "tie_break_or_small_score_margin",
+        "bge_recall_at_2": 1.0,
+        "one_hop_recall_at_2": 0.5,
+        "two_hop_recall_at_2": 1.0,
+        "rescued_to_at_least_bge": true,
+        "strictly_improved_over_one_hop": true,
+        "two_hop_top2": [
+          "Billie Joe Armstrong",
+          "Frank Iero"
+        ]
+      },
+      {
+        "id": "5a8a6a2155429930ff3c0dd0",
+        "cause": "matched_distractor_displacement",
+        "bge_recall_at_2": 1.0,
+        "one_hop_recall_at_2": 0.5,
+        "two_hop_recall_at_2": 1.0,
+        "rescued_to_at_least_bge": true,
+        "strictly_improved_over_one_hop": true,
+        "two_hop_top2": [
+          "Lucie Šafářová",
+          "Ken Flach"
+        ]
+      },
+      {
+        "id": "5a7e5ec25542991319bc947a",
+        "cause": "matched_distractor_displacement",
+        "bge_recall_at_2": 1.0,
+        "one_hop_recall_at_2": 0.5,
+        "two_hop_recall_at_2": 1.0,
+        "rescued_to_at_least_bge": true,
+        "strictly_improved_over_one_hop": true,
+        "two_hop_top2": [
+          "John Newcombe",
+          "Květa Peschke"
+        ]
+      },
+      {
+        "id": "5a820c0c554299676cceb1fc",
+        "cause": "tie_break_or_small_score_margin",
+        "bge_recall_at_2": 0.5,
+        "one_hop_recall_at_2": 0.0,
+        "two_hop_recall_at_2": 1.0,
+        "rescued_to_at_least_bge": true,
+        "strictly_improved_over_one_hop": true,
+        "two_hop_top2": [
+          "Value Alliance",
+          "Vanilla Air"
+        ]
+      },
+      {
+        "id": "5a79332555429907847277e7",
+        "cause": "tie_break_or_small_score_margin",
+        "bge_recall_at_2": 1.0,
+        "one_hop_recall_at_2": 0.5,
+        "two_hop_recall_at_2": 1.0,
+        "rescued_to_at_least_bge": true,
+        "strictly_improved_over_one_hop": true,
+        "two_hop_top2": [
+          "Bryce Courtenay",
+          "Juan Carlos Onetti"
+        ]
+      },
+      {
+        "id": "5ae694a15542991bbc976141",
+        "cause": "tie_break_or_small_score_margin",
+        "bge_recall_at_2": 0.5,
+        "one_hop_recall_at_2": 0.0,
+        "two_hop_recall_at_2": 1.0,
+        "rescued_to_at_least_bge": true,
+        "strictly_improved_over_one_hop": true,
+        "two_hop_top2": [
+          "Lichfield Cathedral",
+          "Minster Pool"
+        ]
+      },
+      {
+        "id": "5adfcb5455429906c02daa48",
+        "cause": "tie_break_or_small_score_margin",
+        "bge_recall_at_2": 1.0,
+        "one_hop_recall_at_2": 0.5,
+        "two_hop_recall_at_2": 1.0,
+        "rescued_to_at_least_bge": true,
+        "strictly_improved_over_one_hop": true,
+        "two_hop_top2": [
+          "Ardal O'Hanlon",
+          "Death in Paradise (TV series)"
+        ]
+      },
+      {
+        "id": "5ac079e9554299294b218fff",
+        "cause": "tie_break_or_small_score_margin",
+        "bge_recall_at_2": 1.0,
+        "one_hop_recall_at_2": 0.5,
+        "two_hop_recall_at_2": 1.0,
+        "rescued_to_at_least_bge": true,
+        "strictly_improved_over_one_hop": true,
+        "two_hop_top2": [
+          "Rosyth Dockyard",
+          "Queen Elizabeth-class aircraft carrier"
+        ]
+      },
+      {
+        "id": "5a799dfb5542994bb9457029",
+        "cause": "tie_break_or_small_score_margin",
+        "bge_recall_at_2": 1.0,
+        "one_hop_recall_at_2": 0.5,
+        "two_hop_recall_at_2": 1.0,
+        "rescued_to_at_least_bge": true,
+        "strictly_improved_over_one_hop": true,
+        "two_hop_top2": [
+          "Jeff Wood (racing driver)",
+          "Caesars Palace Grand Prix"
+        ]
+      }
+    ]
   }
 }
