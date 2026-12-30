@@ -1,0 +1,1158 @@
+{
+  "analysis": "Per-query 1-hop R@2 loss attribution for multi-entity questions",
+  "query_filter": "len(query_entities) >= 2",
+  "loss_definition": "hybrid recall@2 < bge recall@2",
+  "scoring": {
+    "one_hop_alpha": 0.1,
+    "small_margin_cutoff": 0.05
+  },
+  "datasets": {
+    "hotpotqa": {
+      "dataset": "HotpotQA",
+      "source_result": "results/retrieval_1000.json",
+      "annotation_cache": "data/relik_annotations_1000.json",
+      "alpha": 0.1,
+      "retrieval_queries": 1000,
+      "multi_entity_queries": 507,
+      "multi_entity_share": 0.507,
+      "annotation_cache_records": 1000,
+      "retrieval_query_annotation_coverage": 1000,
+      "query_entity_mismatch_count_vs_cache": 0,
+      "r2_loss_count": 55,
+      "r2_loss_share_of_multi_entity_queries": 0.10848126,
+      "bucket_rule": {
+        "priority": [
+          "No query-entity overlap on any annotated gold document => unlinked_or_mismatched_gold_entities.",
+          "Otherwise, an entity-matched non-gold document must enter one-hop top-2 and displace a gold title.",
+          "Among such crossings, a semantic gap <= alpha/2 is tie_break_or_small_score_margin; a gap > alpha/2 and <= alpha is matched_distractor_displacement.",
+          "Exact post-boost ties (absolute margin <= 1e-10) go to tie_break_or_small_score_margin."
+        ],
+        "small_margin_cutoff": 0.05,
+        "tie_tolerance": 1e-10
+      },
+      "buckets": [
+        {
+          "cause": "unlinked_or_mismatched_gold_entities",
+          "count": 7,
+          "share_of_r2_losses": 0.12727273,
+          "loss_query_ids": [
+            "5ab29c24554299449642c932",
+            "5a717d4c5542994082a3e854",
+            "5ae497f15542995ad6573db8",
+            "5ab8f57b5542991b5579f097",
+            "5a90605d5542995651fb514d",
+            "5a8ba59a554299240d9c2058",
+            "5a78f753554299078472776e"
+          ]
+        },
+        {
+          "cause": "matched_distractor_displacement",
+          "count": 21,
+          "share_of_r2_losses": 0.38181818,
+          "loss_query_ids": [
+            "5a8b57f25542995d1e6f1371",
+            "5a7be2595542997c3ec972ac",
+            "5a8c5569554299240d9c2126",
+            "5ab69c25554299110f219a39",
+            "5ac298f9554299657fa28fc9",
+            "5a7633ad5542992db9473741",
+            "5ae0aaf455429945ae959401",
+            "5a7b7ff75542995eb53be93d",
+            "5a837d9a554299123d8c213e",
+            "5a78daf855429970f5fffdae",
+            "5ae0d52e554299603e418469",
+            "5a79c1335542994bb9457066",
+            "5ae2120e5542997283cd23ad",
+            "5ae534bb5542990ba0bbb21d",
+            "5abed9435542994516f45457",
+            "5ae4808455429970de88d990",
+            "5ab639e65542995eadeeff7f",
+            "5a8781b65542993e715abf8f",
+            "5a90b6985542990a984936c2",
+            "5a8a6a2155429930ff3c0dd0",
+            "5a7e5ec25542991319bc947a"
+          ]
+        },
+        {
+          "cause": "tie_break_or_small_score_margin",
+          "count": 27,
+          "share_of_r2_losses": 0.49090909,
+          "loss_query_ids": [
+            "5a877e5d5542993e715abf7d",
+            "5ae4a3265542995ad6573de5",
+            "5a8f4c8d554299458435d5a3",
+            "5a84c4135542994c784dda31",
+            "5ab7c1a955429928e1fe38c8",
+            "5a8574945542997b5ce3fffb",
+            "5a7c960655429935c91b5244",
+            "5ab41d855542996a3a969f4b",
+            "5ac289ff5542996366519a02",
+            "5ab8688b55429934fafe6daa",
+            "5ac2659b55429963665199a1",
+            "5a8d93ad554299653c1aa13d",
+            "5a78b209554299148911f93e",
+            "5abc8620554299700f9d78e2",
+            "5ae54eea5542993aec5ec19d",
+            "5adfc50355429942ec259b43",
+            "5ac1a04e5542991316484b63",
+            "5a77c74155429967ab105291",
+            "5ae31bbd55429928c42395fc",
+            "5a80c74f554299260e20a158",
+            "5ab7fa7b5542992aa3b8c897",
+            "5a820c0c554299676cceb1fc",
+            "5a79332555429907847277e7",
+            "5ae694a15542991bbc976141",
+            "5adfcb5455429906c02daa48",
+            "5ac079e9554299294b218fff",
+            "5a799dfb5542994bb9457029"
+          ]
+        }
+      ],
+      "loss_queries": [
+        {
+          "id": "5a8b57f25542995d1e6f1371",
+          "cause": "matched_distractor_displacement",
+          "bge_recall_at_2": 1.0,
+          "one_hop_recall_at_2": 0.5,
+          "has_query_entity_overlap_on_gold": true,
+          "closest_semantic_score_gap": 0.07657836
+        },
+        {
+          "id": "5a877e5d5542993e715abf7d",
+          "cause": "tie_break_or_small_score_margin",
+          "bge_recall_at_2": 1.0,
+          "one_hop_recall_at_2": 0.5,
+          "has_query_entity_overlap_on_gold": true,
+          "closest_semantic_score_gap": 0.00191786
+        },
+        {
+          "id": "5ab29c24554299449642c932",
+          "cause": "unlinked_or_mismatched_gold_entities",
+          "bge_recall_at_2": 1.0,
+          "one_hop_recall_at_2": 0.0,
+          "has_query_entity_overlap_on_gold": false,
+          "closest_semantic_score_gap": 0.02867044
+        },
+        {
+          "id": "5ae4a3265542995ad6573de5",
+          "cause": "tie_break_or_small_score_margin",
+          "bge_recall_at_2": 1.0,
+          "one_hop_recall_at_2": 0.5,
+          "has_query_entity_overlap_on_gold": true,
+          "closest_semantic_score_gap": 0.0368133
+        },
+        {
+          "id": "5a7be2595542997c3ec972ac",
+          "cause": "matched_distractor_displacement",
+          "bge_recall_at_2": 1.0,
+          "one_hop_recall_at_2": 0.5,
+          "has_query_entity_overlap_on_gold": true,
+          "closest_semantic_score_gap": 0.06346551
+        },
+        {
+          "id": "5a8f4c8d554299458435d5a3",
+          "cause": "tie_break_or_small_score_margin",
+          "bge_recall_at_2": 1.0,
+          "one_hop_recall_at_2": 0.5,
+          "has_query_entity_overlap_on_gold": true,
+          "closest_semantic_score_gap": 0.01710201
+        },
+        {
+          "id": "5a84c4135542994c784dda31",
+          "cause": "tie_break_or_small_score_margin",
+          "bge_recall_at_2": 1.0,
+          "one_hop_recall_at_2": 0.5,
+          "has_query_entity_overlap_on_gold": true,
+          "closest_semantic_score_gap": 0.01864052
+        },
+        {
+          "id": "5a8c5569554299240d9c2126",
+          "cause": "matched_distractor_displacement",
+          "bge_recall_at_2": 1.0,
+          "one_hop_recall_at_2": 0.5,
+          "has_query_entity_overlap_on_gold": true,
+          "closest_semantic_score_gap": 0.07312121
+        },
+        {
+          "id": "5ab7c1a955429928e1fe38c8",
+          "cause": "tie_break_or_small_score_margin",
+          "bge_recall_at_2": 1.0,
+          "one_hop_recall_at_2": 0.5,
+          "has_query_entity_overlap_on_gold": true,
+          "closest_semantic_score_gap": 0.04202009
+        },
+        {
+          "id": "5ab69c25554299110f219a39",
+          "cause": "matched_distractor_displacement",
+          "bge_recall_at_2": 1.0,
+          "one_hop_recall_at_2": 0.5,
+          "has_query_entity_overlap_on_gold": true,
+          "closest_semantic_score_gap": 0.08093514
+        },
+        {
+          "id": "5a8574945542997b5ce3fffb",
+          "cause": "tie_break_or_small_score_margin",
+          "bge_recall_at_2": 1.0,
+          "one_hop_recall_at_2": 0.5,
+          "has_query_entity_overlap_on_gold": true,
+          "closest_semantic_score_gap": 0.0328296
+        },
+        {
+          "id": "5a7c960655429935c91b5244",
+          "cause": "tie_break_or_small_score_margin",
+          "bge_recall_at_2": 1.0,
+          "one_hop_recall_at_2": 0.5,
+          "has_query_entity_overlap_on_gold": true,
+          "closest_semantic_score_gap": 0.04318871
+        },
+        {
+          "id": "5ac298f9554299657fa28fc9",
+          "cause": "matched_distractor_displacement",
+          "bge_recall_at_2": 1.0,
+          "one_hop_recall_at_2": 0.5,
+          "has_query_entity_overlap_on_gold": true,
+          "closest_semantic_score_gap": 0.08836809
+        },
+        {
+          "id": "5a7633ad5542992db9473741",
+          "cause": "matched_distractor_displacement",
+          "bge_recall_at_2": 1.0,
+          "one_hop_recall_at_2": 0.5,
+          "has_query_entity_overlap_on_gold": true,
+          "closest_semantic_score_gap": 0.09552577
+        },
+        {
+          "id": "5ae0aaf455429945ae959401",
+          "cause": "matched_distractor_displacement",
+          "bge_recall_at_2": 0.5,
+          "one_hop_recall_at_2": 0.0,
+          "has_query_entity_overlap_on_gold": true,
+          "closest_semantic_score_gap": 0.0760151
+        },
+        {
+          "id": "5a717d4c5542994082a3e854",
+          "cause": "unlinked_or_mismatched_gold_entities",
+          "bge_recall_at_2": 1.0,
+          "one_hop_recall_at_2": 0.5,
+          "has_query_entity_overlap_on_gold": false,
+          "closest_semantic_score_gap": 0.094973
+        },
+        {
+          "id": "5ab41d855542996a3a969f4b",
+          "cause": "tie_break_or_small_score_margin",
+          "bge_recall_at_2": 1.0,
+          "one_hop_recall_at_2": 0.5,
+          "has_query_entity_overlap_on_gold": true,
+          "closest_semantic_score_gap": 0.01335307
+        },
+        {
+          "id": "5a7b7ff75542995eb53be93d",
+          "cause": "matched_distractor_displacement",
+          "bge_recall_at_2": 1.0,
+          "one_hop_recall_at_2": 0.5,
+          "has_query_entity_overlap_on_gold": true,
+          "closest_semantic_score_gap": 0.07338398
+        },
+        {
+          "id": "5ac289ff5542996366519a02",
+          "cause": "tie_break_or_small_score_margin",
+          "bge_recall_at_2": 1.0,
+          "one_hop_recall_at_2": 0.5,
+          "has_query_entity_overlap_on_gold": true,
+          "closest_semantic_score_gap": 0.04804787
+        },
+        {
+          "id": "5ab8688b55429934fafe6daa",
+          "cause": "tie_break_or_small_score_margin",
+          "bge_recall_at_2": 1.0,
+          "one_hop_recall_at_2": 0.5,
+          "has_query_entity_overlap_on_gold": true,
+          "closest_semantic_score_gap": 0.03717194
+        },
+        {
+          "id": "5ac2659b55429963665199a1",
+          "cause": "tie_break_or_small_score_margin",
+          "bge_recall_at_2": 1.0,
+          "one_hop_recall_at_2": 0.5,
+          "has_query_entity_overlap_on_gold": true,
+          "closest_semantic_score_gap": 0.04403588
+        },
+        {
+          "id": "5ae497f15542995ad6573db8",
+          "cause": "unlinked_or_mismatched_gold_entities",
+          "bge_recall_at_2": 0.5,
+          "one_hop_recall_at_2": 0.0,
+          "has_query_entity_overlap_on_gold": false,
+          "closest_semantic_score_gap": 0.04037147
+        },
+        {
+          "id": "5a8d93ad554299653c1aa13d",
+          "cause": "tie_break_or_small_score_margin",
+          "bge_recall_at_2": 1.0,
+          "one_hop_recall_at_2": 0.5,
+          "has_query_entity_overlap_on_gold": true,
+          "closest_semantic_score_gap": 0.01332534
+        },
+        {
+          "id": "5a78b209554299148911f93e",
+          "cause": "tie_break_or_small_score_margin",
+          "bge_recall_at_2": 1.0,
+          "one_hop_recall_at_2": 0.5,
+          "has_query_entity_overlap_on_gold": true,
+          "closest_semantic_score_gap": 0.04788197
+        },
+        {
+          "id": "5ab8f57b5542991b5579f097",
+          "cause": "unlinked_or_mismatched_gold_entities",
+          "bge_recall_at_2": 1.0,
+          "one_hop_recall_at_2": 0.0,
+          "has_query_entity_overlap_on_gold": false,
+          "closest_semantic_score_gap": 0.03679913
+        },
+        {
+          "id": "5abc8620554299700f9d78e2",
+          "cause": "tie_break_or_small_score_margin",
+          "bge_recall_at_2": 1.0,
+          "one_hop_recall_at_2": 0.5,
+          "has_query_entity_overlap_on_gold": true,
+          "closest_semantic_score_gap": 0.00844105
+        },
+        {
+          "id": "5a837d9a554299123d8c213e",
+          "cause": "matched_distractor_displacement",
+          "bge_recall_at_2": 0.5,
+          "one_hop_recall_at_2": 0.0,
+          "has_query_entity_overlap_on_gold": true,
+          "closest_semantic_score_gap": 0.07684393
+        },
+        {
+          "id": "5a78daf855429970f5fffdae",
+          "cause": "matched_distractor_displacement",
+          "bge_recall_at_2": 1.0,
+          "one_hop_recall_at_2": 0.5,
+          "has_query_entity_overlap_on_gold": true,
+          "closest_semantic_score_gap": 0.07841778
+        },
+        {
+          "id": "5a90605d5542995651fb514d",
+          "cause": "unlinked_or_mismatched_gold_entities",
+          "bge_recall_at_2": 1.0,
+          "one_hop_recall_at_2": 0.0,
+          "has_query_entity_overlap_on_gold": false,
+          "closest_semantic_score_gap": 0.04680726
+        },
+        {
+          "id": "5ae0d52e554299603e418469",
+          "cause": "matched_distractor_displacement",
+          "bge_recall_at_2": 1.0,
+          "one_hop_recall_at_2": 0.5,
+          "has_query_entity_overlap_on_gold": true,
+          "closest_semantic_score_gap": 0.07645936
+        },
+        {
+          "id": "5a79c1335542994bb9457066",
+          "cause": "matched_distractor_displacement",
+          "bge_recall_at_2": 1.0,
+          "one_hop_recall_at_2": 0.5,
+          "has_query_entity_overlap_on_gold": true,
+          "closest_semantic_score_gap": 0.09479207
+        },
+        {
+          "id": "5a8ba59a554299240d9c2058",
+          "cause": "unlinked_or_mismatched_gold_entities",
+          "bge_recall_at_2": 1.0,
+          "one_hop_recall_at_2": 0.5,
+          "has_query_entity_overlap_on_gold": false,
+          "closest_semantic_score_gap": 0.00718666
+        },
+        {
+          "id": "5ae54eea5542993aec5ec19d",
+          "cause": "tie_break_or_small_score_margin",
+          "bge_recall_at_2": 1.0,
+          "one_hop_recall_at_2": 0.5,
+          "has_query_entity_overlap_on_gold": true,
+          "closest_semantic_score_gap": 0.04967672
+        },
+        {
+          "id": "5adfc50355429942ec259b43",
+          "cause": "tie_break_or_small_score_margin",
+          "bge_recall_at_2": 1.0,
+          "one_hop_recall_at_2": 0.5,
+          "has_query_entity_overlap_on_gold": true,
+          "closest_semantic_score_gap": 0.04872364
+        },
+        {
+          "id": "5ac1a04e5542991316484b63",
+          "cause": "tie_break_or_small_score_margin",
+          "bge_recall_at_2": 1.0,
+          "one_hop_recall_at_2": 0.5,
+          "has_query_entity_overlap_on_gold": true,
+          "closest_semantic_score_gap": 0.04959682
+        },
+        {
+          "id": "5a77c74155429967ab105291",
+          "cause": "tie_break_or_small_score_margin",
+          "bge_recall_at_2": 1.0,
+          "one_hop_recall_at_2": 0.5,
+          "has_query_entity_overlap_on_gold": true,
+          "closest_semantic_score_gap": 0.00209693
+        },
+        {
+          "id": "5ae31bbd55429928c42395fc",
+          "cause": "tie_break_or_small_score_margin",
+          "bge_recall_at_2": 1.0,
+          "one_hop_recall_at_2": 0.5,
+          "has_query_entity_overlap_on_gold": true,
+          "closest_semantic_score_gap": 0.0065217
+        },
+        {
+          "id": "5ae2120e5542997283cd23ad",
+          "cause": "matched_distractor_displacement",
+          "bge_recall_at_2": 1.0,
+          "one_hop_recall_at_2": 0.5,
+          "has_query_entity_overlap_on_gold": true,
+          "closest_semantic_score_gap": 0.07152778
+        },
+        {
+          "id": "5ae534bb5542990ba0bbb21d",
+          "cause": "matched_distractor_displacement",
+          "bge_recall_at_2": 1.0,
+          "one_hop_recall_at_2": 0.5,
+          "has_query_entity_overlap_on_gold": true,
+          "closest_semantic_score_gap": 0.07844978
+        },
+        {
+          "id": "5abed9435542994516f45457",
+          "cause": "matched_distractor_displacement",
+          "bge_recall_at_2": 1.0,
+          "one_hop_recall_at_2": 0.5,
+          "has_query_entity_overlap_on_gold": true,
+          "closest_semantic_score_gap": 0.06455085
+        },
+        {
+          "id": "5ae4808455429970de88d990",
+          "cause": "matched_distractor_displacement",
+          "bge_recall_at_2": 1.0,
+          "one_hop_recall_at_2": 0.5,
+          "has_query_entity_overlap_on_gold": true,
+          "closest_semantic_score_gap": 0.05025789
+        },
+        {
+          "id": "5ab639e65542995eadeeff7f",
+          "cause": "matched_distractor_displacement",
+          "bge_recall_at_2": 1.0,
+          "one_hop_recall_at_2": 0.5,
+          "has_query_entity_overlap_on_gold": true,
+          "closest_semantic_score_gap": 0.07234082
+        },
+        {
+          "id": "5a78f753554299078472776e",
+          "cause": "unlinked_or_mismatched_gold_entities",
+          "bge_recall_at_2": 1.0,
+          "one_hop_recall_at_2": 0.5,
+          "has_query_entity_overlap_on_gold": false,
+          "closest_semantic_score_gap": 0.06705696
+        },
+        {
+          "id": "5a80c74f554299260e20a158",
+          "cause": "tie_break_or_small_score_margin",
+          "bge_recall_at_2": 1.0,
+          "one_hop_recall_at_2": 0.5,
+          "has_query_entity_overlap_on_gold": true,
+          "closest_semantic_score_gap": 0.04150697
+        },
+        {
+          "id": "5a8781b65542993e715abf8f",
+          "cause": "matched_distractor_displacement",
+          "bge_recall_at_2": 1.0,
+          "one_hop_recall_at_2": 0.5,
+          "has_query_entity_overlap_on_gold": true,
+          "closest_semantic_score_gap": 0.09025045
+        },
+        {
+          "id": "5a90b6985542990a984936c2",
+          "cause": "matched_distractor_displacement",
+          "bge_recall_at_2": 1.0,
+          "one_hop_recall_at_2": 0.5,
+          "has_query_entity_overlap_on_gold": true,
+          "closest_semantic_score_gap": 0.06884627
+        },
+        {
+          "id": "5ab7fa7b5542992aa3b8c897",
+          "cause": "tie_break_or_small_score_margin",
+          "bge_recall_at_2": 1.0,
+          "one_hop_recall_at_2": 0.5,
+          "has_query_entity_overlap_on_gold": true,
+          "closest_semantic_score_gap": 0.01864534
+        },
+        {
+          "id": "5a8a6a2155429930ff3c0dd0",
+          "cause": "matched_distractor_displacement",
+          "bge_recall_at_2": 1.0,
+          "one_hop_recall_at_2": 0.5,
+          "has_query_entity_overlap_on_gold": true,
+          "closest_semantic_score_gap": 0.07647452
+        },
+        {
+          "id": "5a7e5ec25542991319bc947a",
+          "cause": "matched_distractor_displacement",
+          "bge_recall_at_2": 1.0,
+          "one_hop_recall_at_2": 0.5,
+          "has_query_entity_overlap_on_gold": true,
+          "closest_semantic_score_gap": 0.05507153
+        },
+        {
+          "id": "5a820c0c554299676cceb1fc",
+          "cause": "tie_break_or_small_score_margin",
+          "bge_recall_at_2": 0.5,
+          "one_hop_recall_at_2": 0.0,
+          "has_query_entity_overlap_on_gold": true,
+          "closest_semantic_score_gap": 0.04521078
+        },
+        {
+          "id": "5a79332555429907847277e7",
+          "cause": "tie_break_or_small_score_margin",
+          "bge_recall_at_2": 1.0,
+          "one_hop_recall_at_2": 0.5,
+          "has_query_entity_overlap_on_gold": true,
+          "closest_semantic_score_gap": 0.03525122
+        },
+        {
+          "id": "5ae694a15542991bbc976141",
+          "cause": "tie_break_or_small_score_margin",
+          "bge_recall_at_2": 0.5,
+          "one_hop_recall_at_2": 0.0,
+          "has_query_entity_overlap_on_gold": true,
+          "closest_semantic_score_gap": 0.00918565
+        },
+        {
+          "id": "5adfcb5455429906c02daa48",
+          "cause": "tie_break_or_small_score_margin",
+          "bge_recall_at_2": 1.0,
+          "one_hop_recall_at_2": 0.5,
+          "has_query_entity_overlap_on_gold": true,
+          "closest_semantic_score_gap": 0.03013822
+        },
+        {
+          "id": "5ac079e9554299294b218fff",
+          "cause": "tie_break_or_small_score_margin",
+          "bge_recall_at_2": 1.0,
+          "one_hop_recall_at_2": 0.5,
+          "has_query_entity_overlap_on_gold": true,
+          "closest_semantic_score_gap": 0.02143061
+        },
+        {
+          "id": "5a799dfb5542994bb9457029",
+          "cause": "tie_break_or_small_score_margin",
+          "bge_recall_at_2": 1.0,
+          "one_hop_recall_at_2": 0.5,
+          "has_query_entity_overlap_on_gold": true,
+          "closest_semantic_score_gap": 0.04348148
+        }
+      ]
+    },
+    "2wiki": {
+      "dataset": "2Wiki",
+      "source_result": "results/2wiki_retrieval_dev500_alpha_0.10.json",
+      "annotation_cache": "data/2wiki_relik_annotations_1000.json",
+      "alpha": 0.1,
+      "retrieval_queries": 500,
+      "multi_entity_queries": 103,
+      "multi_entity_share": 0.206,
+      "annotation_cache_records": 656,
+      "retrieval_query_annotation_coverage": 500,
+      "query_entity_mismatch_count_vs_cache": 0,
+      "r2_loss_count": 4,
+      "r2_loss_share_of_multi_entity_queries": 0.03883495,
+      "bucket_rule": {
+        "priority": [
+          "No query-entity overlap on any annotated gold document => unlinked_or_mismatched_gold_entities.",
+          "Otherwise, an entity-matched non-gold document must enter one-hop top-2 and displace a gold title.",
+          "Among such crossings, a semantic gap <= alpha/2 is tie_break_or_small_score_margin; a gap > alpha/2 and <= alpha is matched_distractor_displacement.",
+          "Exact post-boost ties (absolute margin <= 1e-10) go to tie_break_or_small_score_margin."
+        ],
+        "small_margin_cutoff": 0.05,
+        "tie_tolerance": 1e-10
+      },
+      "buckets": [
+        {
+          "cause": "unlinked_or_mismatched_gold_entities",
+          "count": 1,
+          "share_of_r2_losses": 0.25,
+          "loss_query_ids": [
+            "1b2d775a096811ebbdafac1f6bf848b6"
+          ]
+        },
+        {
+          "cause": "matched_distractor_displacement",
+          "count": 1,
+          "share_of_r2_losses": 0.25,
+          "loss_query_ids": [
+            "385457c20bde11eba7f7acde48001122"
+          ]
+        },
+        {
+          "cause": "tie_break_or_small_score_margin",
+          "count": 2,
+          "share_of_r2_losses": 0.5,
+          "loss_query_ids": [
+            "2b3c1d2e086711ebbd5eac1f6bf848b6",
+            "fac0692508c111ebbd8bac1f6bf848b6"
+          ]
+        }
+      ],
+      "loss_queries": [
+        {
+          "id": "2b3c1d2e086711ebbd5eac1f6bf848b6",
+          "cause": "tie_break_or_small_score_margin",
+          "bge_recall_at_2": 1.0,
+          "one_hop_recall_at_2": 0.5,
+          "has_query_entity_overlap_on_gold": true,
+          "closest_semantic_score_gap": 0.01914761
+        },
+        {
+          "id": "385457c20bde11eba7f7acde48001122",
+          "cause": "matched_distractor_displacement",
+          "bge_recall_at_2": 1.0,
+          "one_hop_recall_at_2": 0.5,
+          "has_query_entity_overlap_on_gold": true,
+          "closest_semantic_score_gap": 0.07427111
+        },
+        {
+          "id": "1b2d775a096811ebbdafac1f6bf848b6",
+          "cause": "unlinked_or_mismatched_gold_entities",
+          "bge_recall_at_2": 1.0,
+          "one_hop_recall_at_2": 0.5,
+          "has_query_entity_overlap_on_gold": false,
+          "closest_semantic_score_gap": 0.09507216
+        },
+        {
+          "id": "fac0692508c111ebbd8bac1f6bf848b6",
+          "cause": "tie_break_or_small_score_margin",
+          "bge_recall_at_2": 1.0,
+          "one_hop_recall_at_2": 0.5,
+          "has_query_entity_overlap_on_gold": true,
+          "closest_semantic_score_gap": 0.03497018
+        }
+      ]
+    }
+  },
+  "two_hop_rescue": {
+    "source_sweep": "results/2wiki_combined_seed2_2wiki_dev_500.json",
+    "mode": "combined",
+    "seed_k": 2,
+    "beta": 0.15,
+    "per_query_ranking_reconstructed": true,
+    "reconstruction_validation": {
+      "validated_against_saved_500_query_sweep": true,
+      "r2_recall": 0.8165,
+      "r2_wins_losses_ties": [
+        136,
+        19,
+        345
+      ],
+      "saved_sweep_r2_recall": 0.8165,
+      "saved_sweep_r2_wins_losses_ties": [
+        136,
+        19,
+        345
+      ]
+    },
+    "one_hop_r2_loss_queries": 4,
+    "rescued_to_at_least_bge": 4,
+    "strictly_improved_over_one_hop": 4,
+    "by_cause": {
+      "unlinked_or_mismatched_gold_entities": {
+        "rescued": 1,
+        "losses": 1,
+        "strictly_improved": 1
+      },
+      "matched_distractor_displacement": {
+        "rescued": 1,
+        "losses": 1,
+        "strictly_improved": 1
+      },
+      "tie_break_or_small_score_margin": {
+        "rescued": 2,
+        "losses": 2,
+        "strictly_improved": 2
+      }
+    },
+    "loss_queries": [
+      {
+        "id": "2b3c1d2e086711ebbd5eac1f6bf848b6",
+        "cause": "tie_break_or_small_score_margin",
+        "bge_recall_at_2": 1.0,
+        "one_hop_recall_at_2": 0.5,
+        "two_hop_recall_at_2": 1.0,
+        "rescued_to_at_least_bge": true,
+        "strictly_improved_over_one_hop": true,
+        "two_hop_top2": [
+          "The Lone Bellow",
+          "XCrosscheckx"
+        ]
+      },
+      {
+        "id": "385457c20bde11eba7f7acde48001122",
+        "cause": "matched_distractor_displacement",
+        "bge_recall_at_2": 1.0,
+        "one_hop_recall_at_2": 0.5,
+        "two_hop_recall_at_2": 1.0,
+        "rescued_to_at_least_bge": true,
+        "strictly_improved_over_one_hop": true,
+        "two_hop_top2": [
+          "Charles, Grand Duke of Baden",
+          "Charles Louis, Hereditary Prince of Baden"
+        ]
+      },
+      {
+        "id": "1b2d775a096811ebbdafac1f6bf848b6",
+        "cause": "unlinked_or_mismatched_gold_entities",
+        "bge_recall_at_2": 1.0,
+        "one_hop_recall_at_2": 0.5,
+        "two_hop_recall_at_2": 1.0,
+        "rescued_to_at_least_bge": true,
+        "strictly_improved_over_one_hop": true,
+        "two_hop_top2": [
+          "Le Jour Se Lève",
+          "La Mujer sin Alma"
+        ]
+      },
+      {
+        "id": "fac0692508c111ebbd8bac1f6bf848b6",
+        "cause": "tie_break_or_small_score_margin",
+        "bge_recall_at_2": 1.0,
+        "one_hop_recall_at_2": 0.5,
+        "two_hop_recall_at_2": 1.0,
+        "rescued_to_at_least_bge": true,
+        "strictly_improved_over_one_hop": true,
+        "two_hop_top2": [
+          "Varuthapadatha Valibar Sangam",
+          "Puika"
+        ]
+      }
+    ]
+  },
+  "overall": {
+    "multi_entity_queries": 610,
+    "r2_loss_queries": 59,
+    "r2_loss_share_of_multi_entity_queries": 0.09672131,
+    "buckets": [
+      {
+        "cause": "unlinked_or_mismatched_gold_entities",
+        "count": 8,
+        "share_of_r2_losses": 0.13559322,
+        "examples": [
+          {
+            "id": "5ab29c24554299449642c932",
+            "query_entities": [
+              "Ambroise Thomas",
+              "Giuseppe Verdi"
+            ],
+            "gold_titles": [
+              "Ambroise Thomas",
+              "Giuseppe Verdi"
+            ],
+            "bge_recall_at_2": 1.0,
+            "one_hop_recall_at_2": 0.0,
+            "bge_top2": [
+              "Ambroise Thomas",
+              "Giuseppe Verdi"
+            ],
+            "one_hop_top2": [
+              "Giuseppe Verdi (film)",
+              "Teatro Giuseppe Verdi"
+            ],
+            "gold_titles_with_query_entity_overlap": {},
+            "displacement_events": [
+              {
+                "gold_title": "Ambroise Thomas",
+                "gold_bge_rank": 1,
+                "gold_one_hop_rank": 3,
+                "displaced_by": "Giuseppe Verdi (film)",
+                "distractor_bge_rank": 3,
+                "distractor_one_hop_rank": 1,
+                "matched_entities": [
+                  "Giuseppe Verdi"
+                ],
+                "semantic_score_gap": 0.08961938
+              },
+              {
+                "gold_title": "Ambroise Thomas",
+                "gold_bge_rank": 1,
+                "gold_one_hop_rank": 3,
+                "displaced_by": "Teatro Giuseppe Verdi",
+                "distractor_bge_rank": 4,
+                "distractor_one_hop_rank": 2,
+                "matched_entities": [
+                  "Giuseppe Verdi"
+                ],
+                "semantic_score_gap": 0.09997197
+              },
+              {
+                "gold_title": "Giuseppe Verdi",
+                "gold_bge_rank": 2,
+                "gold_one_hop_rank": 4,
+                "displaced_by": "Giuseppe Verdi (film)",
+                "distractor_bge_rank": 3,
+                "distractor_one_hop_rank": 1,
+                "matched_entities": [
+                  "Giuseppe Verdi"
+                ],
+                "semantic_score_gap": 0.02867044
+              },
+              {
+                "gold_title": "Giuseppe Verdi",
+                "gold_bge_rank": 2,
+                "gold_one_hop_rank": 4,
+                "displaced_by": "Teatro Giuseppe Verdi",
+                "distractor_bge_rank": 4,
+                "distractor_one_hop_rank": 2,
+                "matched_entities": [
+                  "Giuseppe Verdi"
+                ],
+                "semantic_score_gap": 0.03902303
+              }
+            ],
+            "dataset": "HotpotQA"
+          },
+          {
+            "id": "5a717d4c5542994082a3e854",
+            "query_entities": [
+              "Pavel Alexandrov",
+              "Semyon Aranovich Gershgorin"
+            ],
+            "gold_titles": [
+              "Pavel Alexandrov",
+              "Semyon Aranovich Gershgorin"
+            ],
+            "bge_recall_at_2": 1.0,
+            "one_hop_recall_at_2": 0.5,
+            "bge_top2": [
+              "Pavel Alexandrov",
+              "Semyon Aranovich Gershgorin"
+            ],
+            "one_hop_top2": [
+              "Pavel Urysohn",
+              "Pavel Alexandrov"
+            ],
+            "gold_titles_with_query_entity_overlap": {},
+            "displacement_events": [
+              {
+                "gold_title": "Semyon Aranovich Gershgorin",
+                "gold_bge_rank": 2,
+                "gold_one_hop_rank": 3,
+                "displaced_by": "Pavel Urysohn",
+                "distractor_bge_rank": 3,
+                "distractor_one_hop_rank": 1,
+                "matched_entities": [
+                  "Pavel Alexandrov"
+                ],
+                "semantic_score_gap": 0.094973
+              }
+            ],
+            "dataset": "HotpotQA"
+          },
+          {
+            "id": "1b2d775a096811ebbdafac1f6bf848b6",
+            "query_entities": [
+              "La Mujer sin Alma",
+              "Le Jour Se Lève"
+            ],
+            "gold_titles": [
+              "La Mujer sin Alma",
+              "Le Jour Se Lève"
+            ],
+            "bge_recall_at_2": 1.0,
+            "one_hop_recall_at_2": 0.5,
+            "bge_top2": [
+              "Le Jour Se Lève",
+              "La Mujer sin Alma"
+            ],
+            "one_hop_top2": [
+              "Le Jour Se Lève",
+              "The Long Night (film)"
+            ],
+            "gold_titles_with_query_entity_overlap": {},
+            "displacement_events": [
+              {
+                "gold_title": "La Mujer sin Alma",
+                "gold_bge_rank": 2,
+                "gold_one_hop_rank": 3,
+                "displaced_by": "The Long Night (film)",
+                "distractor_bge_rank": 7,
+                "distractor_one_hop_rank": 2,
+                "matched_entities": [
+                  "Le Jour Se Lève"
+                ],
+                "semantic_score_gap": 0.09507216
+              }
+            ],
+            "dataset": "2Wiki"
+          }
+        ]
+      },
+      {
+        "cause": "matched_distractor_displacement",
+        "count": 22,
+        "share_of_r2_losses": 0.37288136,
+        "examples": [
+          {
+            "id": "5a8b57f25542995d1e6f1371",
+            "query_entities": [
+              "Ed Wood (film)",
+              "Scott Derrickson"
+            ],
+            "gold_titles": [
+              "Ed Wood",
+              "Scott Derrickson"
+            ],
+            "bge_recall_at_2": 1.0,
+            "one_hop_recall_at_2": 0.5,
+            "bge_top2": [
+              "Scott Derrickson",
+              "Ed Wood"
+            ],
+            "one_hop_top2": [
+              "Scott Derrickson",
+              "Sinister (film)"
+            ],
+            "gold_titles_with_query_entity_overlap": {
+              "Scott Derrickson": [
+                "scott derrickson"
+              ]
+            },
+            "displacement_events": [
+              {
+                "gold_title": "Ed Wood",
+                "gold_bge_rank": 2,
+                "gold_one_hop_rank": 3,
+                "displaced_by": "Sinister (film)",
+                "distractor_bge_rank": 4,
+                "distractor_one_hop_rank": 2,
+                "matched_entities": [
+                  "Scott Derrickson"
+                ],
+                "semantic_score_gap": 0.07657836
+              }
+            ],
+            "dataset": "HotpotQA"
+          },
+          {
+            "id": "5a7be2595542997c3ec972ac",
+            "query_entities": [
+              "Emma Bull",
+              "Virginia Woolf"
+            ],
+            "gold_titles": [
+              "Emma Bull",
+              "Virginia Woolf"
+            ],
+            "bge_recall_at_2": 1.0,
+            "one_hop_recall_at_2": 0.5,
+            "bge_top2": [
+              "Emma Bull",
+              "Virginia Woolf"
+            ],
+            "one_hop_top2": [
+              "Emma Bull",
+              "Orlando: A Biography"
+            ],
+            "gold_titles_with_query_entity_overlap": {
+              "Emma Bull": [
+                "emma bull"
+              ]
+            },
+            "displacement_events": [
+              {
+                "gold_title": "Virginia Woolf",
+                "gold_bge_rank": 2,
+                "gold_one_hop_rank": 7,
+                "displaced_by": "Orlando: A Biography",
+                "distractor_bge_rank": 3,
+                "distractor_one_hop_rank": 2,
+                "matched_entities": [
+                  "Virginia Woolf"
+                ],
+                "semantic_score_gap": 0.06346551
+              }
+            ],
+            "dataset": "HotpotQA"
+          },
+          {
+            "id": "385457c20bde11eba7f7acde48001122",
+            "query_entities": [
+              "Baden",
+              "Charles, Grand Duke of Baden"
+            ],
+            "gold_titles": [
+              "Charles Louis, Hereditary Prince of Baden",
+              "Charles, Grand Duke of Baden"
+            ],
+            "bge_recall_at_2": 1.0,
+            "one_hop_recall_at_2": 0.5,
+            "bge_top2": [
+              "Charles, Grand Duke of Baden",
+              "Charles Louis, Hereditary Prince of Baden"
+            ],
+            "one_hop_top2": [
+              "Charles Louis, Hereditary Prince of Baden",
+              "Louis II, Grand Duke of Baden"
+            ],
+            "gold_titles_with_query_entity_overlap": {
+              "Charles Louis, Hereditary Prince of Baden": [
+                "baden"
+              ]
+            },
+            "displacement_events": [
+              {
+                "gold_title": "Charles, Grand Duke of Baden",
+                "gold_bge_rank": 1,
+                "gold_one_hop_rank": 6,
+                "displaced_by": "Louis II, Grand Duke of Baden",
+                "distractor_bge_rank": 3,
+                "distractor_one_hop_rank": 2,
+                "matched_entities": [
+                  "Baden"
+                ],
+                "semantic_score_gap": 0.07427111
+              }
+            ],
+            "dataset": "2Wiki"
+          }
+        ]
+      },
+      {
+        "cause": "tie_break_or_small_score_margin",
+        "count": 29,
+        "share_of_r2_losses": 0.49152542,
+        "examples": [
+          {
+            "id": "5a877e5d5542993e715abf7d",
+            "query_entities": [
+              "Nicolas Cage",
+              "Téa Leoni"
+            ],
+            "gold_titles": [
+              "David Weissman",
+              "The Family Man"
+            ],
+            "bge_recall_at_2": 1.0,
+            "one_hop_recall_at_2": 0.5,
+            "bge_top2": [
+              "The Family Man",
+              "David Weissman"
+            ],
+            "one_hop_top2": [
+              "The Family Man",
+              "City of Angels (film)"
+            ],
+            "gold_titles_with_query_entity_overlap": {
+              "The Family Man": [
+                "nicolas cage",
+                "téa leoni"
+              ]
+            },
+            "displacement_events": [
+              {
+                "gold_title": "David Weissman",
+                "gold_bge_rank": 2,
+                "gold_one_hop_rank": 9,
+                "displaced_by": "City of Angels (film)",
+                "distractor_bge_rank": 3,
+                "distractor_one_hop_rank": 2,
+                "matched_entities": [
+                  "Nicolas Cage"
+                ],
+                "semantic_score_gap": 0.00191786
+              }
+            ],
+            "dataset": "HotpotQA"
+          },
+          {
+            "id": "5ae4a3265542995ad6573de5",
+            "query_entities": [
+              "Buck-Tick",
+              "Canada"
+            ],
+            "gold_titles": [
+              "Buck-Tick",
+              "Hayden (musician)"
+            ],
+            "bge_recall_at_2": 1.0,
+            "one_hop_recall_at_2": 0.5,
+            "bge_top2": [
+              "Buck-Tick",
+              "Hayden (musician)"
+            ],
+            "one_hop_top2": [
+              "Hayden (musician)",
+              "Atsushi Sakurai"
+            ],
+            "gold_titles_with_query_entity_overlap": {
+              "Hayden (musician)": [
+                "canada"
+              ]
+            },
+            "displacement_events": [
+              {
+                "gold_title": "Buck-Tick",
+                "gold_bge_rank": 1,
+                "gold_one_hop_rank": 4,
+                "displaced_by": "Atsushi Sakurai",
+                "distractor_bge_rank": 3,
+                "distractor_one_hop_rank": 2,
+                "matched_entities": [
+                  "Buck-Tick"
+                ],
+                "semantic_score_gap": 0.0368133
+              }
+            ],
+            "dataset": "HotpotQA"
+          },
+          {
+            "id": "2b3c1d2e086711ebbd5eac1f6bf848b6",
+            "query_entities": [
+              "The Lone Bellow",
+              "XCrosscheckx"
+            ],
+            "gold_titles": [
+              "The Lone Bellow",
+              "XCrosscheckx"
+            ],
+            "bge_recall_at_2": 1.0,
+            "one_hop_recall_at_2": 0.5,
+            "bge_top2": [
+              "The Lone Bellow",
+              "XCrosscheckx"
+            ],
+            "one_hop_top2": [
+              "The Lone Bellow",
+              "The Lone Bellow (album)"
+            ],
+            "gold_titles_with_query_entity_overlap": {
+              "The Lone Bellow": [
+                "the lone bellow"
+              ]
+            },
+            "displacement_events": [
+              {
+                "gold_title": "XCrosscheckx",
+                "gold_bge_rank": 2,
+                "gold_one_hop_rank": 3,
+                "displaced_by": "The Lone Bellow (album)",
+                "distractor_bge_rank": 3,
+                "distractor_one_hop_rank": 2,
+                "matched_entities": [
+                  "The Lone Bellow"
+                ],
+                "semantic_score_gap": 0.01914761
+              }
+            ],
+            "dataset": "2Wiki"
+          }
+        ]
+      }
+    ]
+  }
+}
