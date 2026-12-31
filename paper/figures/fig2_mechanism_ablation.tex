@@ -1,0 +1,10 @@
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[ybar,grid=major,xlabel={Mechanism},ylabel={R@2},symbolic x coords={BGE,1-hop body,1-hop title,bridge k,combined k,seed weighted},xtick=data]
+\addplot coordinates {(BGE,0) (1-hop body,0)};
+\addplot coordinates {(BGE,0) (1-hop body,0)};
+\end{axis}
+\end{tikzpicture}
+\caption{Mechanism ablation.}
+\end{figure}

@@ -1,0 +1,15 @@
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[name=r2,title={R@2},xlabel={$\beta$},ylabel={Recall},grid=major,legend pos=south east]
+\addplot coordinates {(0,0) (0.15,0)};
+\legend{Dataset sweeps}
+\draw[dashed] (axis cs:0.150,0) -- (axis cs:0.150,1);
+\end{axis}
+\begin{axis}[name=r5,at={(r2.east)},anchor=west,title={R@5},xlabel={$\beta$},grid=major]
+\addplot coordinates {(0,0) (0.15,0)};
+\draw[dashed] (axis cs:0.150,0) -- (axis cs:0.150,1);
+\end{axis}
+\end{tikzpicture}
+\caption{Locked beta sweep.}
+\end{figure}

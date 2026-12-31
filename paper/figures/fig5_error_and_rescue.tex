@@ -1,0 +1,12 @@
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[name=rescue,title={1-hop loss rescue causes},xbar,grid=major]
+\addplot coordinates {(0,0)};
+\end{axis}
+\begin{axis}[name=tax,at={(rescue.east)},anchor=west,title={Remaining 2-hop failures},xbar,grid=major]
+\addplot coordinates {(0,0)};
+\end{axis}
+\end{tikzpicture}
+\caption{Error and rescue diagnostics.}
+\end{figure}

@@ -1,0 +1,12 @@
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[name=pool,title={10-doc pool},ybar,grid=major]
+\addplot coordinates {(BM25,0) (BGE,0) (PPR,0) (2-hop,0) (seed,0)};
+\end{axis}
+\begin{axis}[name=shared,at={(pool.east)},anchor=west,title={Shared BM25 pool},ybar,grid=major]
+\addplot coordinates {(Before,0) (PPR,0) (2-hop,0)};
+\end{axis}
+\end{tikzpicture}
+\caption{Baseline and shared-pool comparison.}
+\end{figure}

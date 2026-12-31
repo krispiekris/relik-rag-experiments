@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="560" viewBox="0 0 900 560" role="img">
+<rect width="100%" height="100%" fill="white"/>
+<style>text{font-family:Arial,Helvetica,sans-serif;fill:#17233c}.axis{stroke:#6b7280;stroke-width:1}.grid{stroke:#d9dee8;stroke-width:1}.label{font-size:15px}.tick{font-size:12px}.legend{font-size:13px}.title{font-size:19px;font-weight:bold}.anno{font-size:12px}</style>
+<text class="title" x="450" y="35" text-anchor="middle">Baselines and Shared-Pool Comparison</text>
+<line class="grid" x1="70" y1="490.0" x2="830" y2="490.0"/>
+<line class="grid" x1="70" y1="385.0" x2="830" y2="385.0"/>
+<line class="grid" x1="70" y1="280.0" x2="830" y2="280.0"/>
+<line class="grid" x1="70" y1="175.0" x2="830" y2="175.0"/>
+<line class="grid" x1="70" y1="70.0" x2="830" y2="70.0"/>
+<line class="axis" x1="70" y1="490" x2="830" y2="490"/>
+<line class="axis" x1="70" y1="70" x2="70" y2="490"/>
+<text class="tick" x="60" y="494.0" text-anchor="end">0.60</text>
+<text class="tick" x="60" y="389.0" text-anchor="end">0.68</text>
+<text class="tick" x="60" y="284.0" text-anchor="end">0.75</text>
+<text class="tick" x="60" y="179.0" text-anchor="end">0.82</text>
+<text class="tick" x="60" y="74.0" text-anchor="end">0.90</text>
+<text class="label" x="450.0" y="538" text-anchor="middle">x</text>
+<text class="label" x="20" y="280.0" transform="rotate(-90 20 280.0)" text-anchor="middle">R@K</text>
+<rect x="134.0" y="271.6" width="18" height="218.4" fill="#0072B2"/>
+<rect x="158.0" y="347.9" width="18" height="142.1" fill="#D55E00"/>
+<text class="tick" x="146.0" y="514" text-anchor="middle">bge</text>
+<rect x="286.0" y="1330.0" width="18" height="-840.0" fill="#0072B2"/>
+<rect x="310.0" y="1330.0" width="18" height="-840.0" fill="#D55E00"/>
+<text class="tick" x="298.0" y="514" text-anchor="middle">bm25+bge</text>
+<rect x="438.0" y="1330.0" width="18" height="-840.0" fill="#0072B2"/>
+<rect x="462.0" y="1330.0" width="18" height="-840.0" fill="#D55E00"/>
+<text class="tick" x="450.0" y="514" text-anchor="middle">ppr_hybrid_bge</text>
+<rect x="590.0" y="177.8" width="18" height="312.2" fill="#0072B2"/>
+<rect x="614.0" y="186.9" width="18" height="303.1" fill="#D55E00"/>
+<text class="tick" x="602.0" y="514" text-anchor="middle">two_hop_combined</text>
+<rect x="742.0" y="165.2" width="18" height="324.8" fill="#0072B2"/>
+<rect x="766.0" y="179.9" width="18" height="310.1" fill="#D55E00"/>
+<text class="tick" x="754.0" y="514" text-anchor="middle">seed_weighted</text>
+</svg>

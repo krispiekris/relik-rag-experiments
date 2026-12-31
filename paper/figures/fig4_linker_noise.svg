@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="560" viewBox="0 0 900 560" role="img">
+<rect width="100%" height="100%" fill="white"/>
+<style>text{font-family:Arial,Helvetica,sans-serif;fill:#17233c}.axis{stroke:#6b7280;stroke-width:1}.grid{stroke:#d9dee8;stroke-width:1}.label{font-size:15px}.tick{font-size:12px}.legend{font-size:13px}.title{font-size:19px;font-weight:bold}.anno{font-size:12px}</style>
+<text class="title" x="450" y="35" text-anchor="middle">Linker Noise Robustness</text>
+<line class="grid" x1="70" y1="490.0" x2="430" y2="490.0"/>
+<line class="grid" x1="70" y1="385.0" x2="430" y2="385.0"/>
+<line class="grid" x1="70" y1="280.0" x2="430" y2="280.0"/>
+<line class="grid" x1="70" y1="175.0" x2="430" y2="175.0"/>
+<line class="grid" x1="70" y1="70.0" x2="430" y2="70.0"/>
+<line class="axis" x1="70" y1="490" x2="430" y2="490"/>
+<line class="axis" x1="70" y1="70" x2="70" y2="490"/>
+<text class="title" x="250.0" y="80" text-anchor="middle">Entity Dropout</text>
+<polyline fill="none" stroke="#0072B2" stroke-width="3" points="70.0,255.8 160.0,263.2 250.0,270.1 340.0,277.3 430.0,286.1"/>
+<polyline fill="none" stroke="#D55E00" stroke-width="3" points="70.0,262.7 160.0,275.4 250.0,288.1 340.0,302.9 430.0,324.4"/>
+<line x1="70" y1="508" x2="90" y2="508" stroke="#0072B2" stroke-width="3"/>
+<text class="legend" x="96" y="512">HotpotQA heldout_500</text>
+<line x1="70" y1="526" x2="90" y2="526" stroke="#D55E00" stroke-width="3"/>
+<text class="legend" x="96" y="530">2Wiki dev_500</text>
+<line class="grid" x1="470" y1="490.0" x2="830" y2="490.0"/>
+<line class="grid" x1="470" y1="385.0" x2="830" y2="385.0"/>
+<line class="grid" x1="470" y1="280.0" x2="830" y2="280.0"/>
+<line class="grid" x1="470" y1="175.0" x2="830" y2="175.0"/>
+<line class="grid" x1="470" y1="70.0" x2="830" y2="70.0"/>
+<line class="axis" x1="470" y1="490" x2="830" y2="490"/>
+<line class="axis" x1="470" y1="70" x2="470" y2="490"/>
+<text class="title" x="650.0" y="80" text-anchor="middle">False-Positive Injection</text>
+<polyline fill="none" stroke="#0072B2" stroke-width="3" points="470.0,255.8 560.0,255.8 650.0,256.1 740.0,256.1 830.0,255.8"/>
+<polyline fill="none" stroke="#D55E00" stroke-width="3" points="470.0,262.7 560.0,262.9 650.0,263.1 740.0,263.1 830.0,262.7"/>
+<line x1="470" y1="508" x2="490" y2="508" stroke="#0072B2" stroke-width="3"/>
+<text class="legend" x="496" y="512">HotpotQA heldout_500</text>
+<line x1="470" y1="526" x2="490" y2="526" stroke="#D55E00" stroke-width="3"/>
+<text class="legend" x="496" y="530">2Wiki dev_500</text>
+</svg>

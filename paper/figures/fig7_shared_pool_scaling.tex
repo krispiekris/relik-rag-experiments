@@ -1,0 +1,10 @@
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[xlabel={Shared-pool $K$},ylabel={R@2},grid=major,legend pos=south west]
+\addplot coordinates {(10,0) (20,0) (50,0) (100,0)};
+\legend{BM25,RM3-PRF,Entity-PRF,Directed-PPR,Seed-Weighted,2-Hop}
+\end{axis}
+\end{tikzpicture}
+\caption{Shared-pool BM25 top-$K$ scaling.}
+\end{figure}

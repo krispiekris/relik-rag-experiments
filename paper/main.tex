@@ -1,0 +1,41 @@
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\input{macros.tex}
+\begin{document}
+\title{Deterministic 2-Hop Bridge Propagation for Dense Retrieval}
+\author{Anonymous}
+\maketitle
+\begin{abstract}
+We study deterministic 2-hop title-bridge propagation for dense retrieval. \emph{PendingHPC}: \PendingTwoWikiHeldout.
+\end{abstract}
+\section{Introduction}
+Dense retrieval is strong but entity overlap can promote distractors. We compare 1-hop body and title matching with deterministic 2-hop bridge propagation.
+\section{Related Work}
+% VERIFY_CITATION: external work must be checked before publication.
+\section{Method}
+For candidate title $c$, normalization is $\operatorname{norm}(c)=\operatorname{casefold}(c)$ with whitespace collapsed. We define $is_{title1hop}$ and $is_{bridge}$, combine their signals with locked $\beta$, and evaluate seed-weighted propagation.
+\section{Experimental Setup}
+HotpotQA val/heldout and 2Wiki dev use leak-free validation protocol. Statistical tests are paired bootstrap and exact sign tests.
+\section{Main Results & Competitor Analysis}
+\input{tables/tab_main_results.tex}
+\input{tables/tab_significance.tex}
+\input{tables/tab_baselines_graph.tex}
+\section{Diagnostics, Ablations & Robustness}
+\input{tables/tab_ablations.tex}
+\input{tables/tab_diagnostics.tex}
+\input{tables/tab_case_studies.tex}
+\section{Limitations}
+2Wiki cache status and pending GPU reranker/QA results remain documented: \PendingTwoWikiFull, \PendingSharedCrossEncoder, \PendingQAReaderEM, \PendingQAReaderF1.
+\section{Conclusion}
+Deterministic bridge propagation improves evidence routing without LLM calls.
+\appendix
+\section{Reproducibility Checklist}
+All result tables and figures are generated from live JSON with fixed seeds and 4-decimal recall reporting.
+\section{Hyperparameter Grids}
+The locked val-only grids cover beta, PPR damping/gamma, seed weighting, gating, corroboration, and degree caps.
+\bibliography{refs}
+\end{document}

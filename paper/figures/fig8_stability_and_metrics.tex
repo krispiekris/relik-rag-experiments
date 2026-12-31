@@ -1,0 +1,13 @@
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[name=gains,title={Metric gains},ybar,grid=major]
+\addplot coordinates {(Hotpot heldout,0) (2Wiki dev,0)};
+\end{axis}
+\begin{axis}[name=plateau,at={(gains.east)},anchor=west,title={Stability plateau},
+xlabel={$\beta$},ylabel={seed $k$},view={0}{90},colormap/viridis]
+\addplot3[surf] coordinates {(0,1,0) (0.15,2,1) (0.30,3,0)};
+\end{axis}
+\end{tikzpicture}
+\caption{Full-support/MRR-all gains and hyperparameter plateau.}
+\end{figure}

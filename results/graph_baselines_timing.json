@@ -1,0 +1,8 @@
+{
+  "runtime_ms_per_query": {
+    "hotpotqa_val_500_ms_per_query": 9.38340935400629,
+    "hotpotqa_heldout_500_ms_per_query": 9.512370607990306,
+    "hotpotqa_full_1000_ms_per_query": 8.693828837996989,
+    "2wiki_dev_500_ms_per_query": 8.726616084008128
+  }
+}

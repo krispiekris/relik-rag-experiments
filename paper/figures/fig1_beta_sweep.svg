@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="560" viewBox="0 0 900 560" role="img">
+<rect width="100%" height="100%" fill="white"/>
+<style>text{font-family:Arial,Helvetica,sans-serif;fill:#17233c}.axis{stroke:#6b7280;stroke-width:1}.grid{stroke:#d9dee8;stroke-width:1}.label{font-size:15px}.tick{font-size:12px}.legend{font-size:13px}.title{font-size:19px;font-weight:bold}.anno{font-size:12px}</style>
+<text class="title" x="450" y="35" text-anchor="middle">Beta Sweep</text>
+<line class="grid" x1="70" y1="490.0" x2="430" y2="490.0"/>
+<line class="grid" x1="70" y1="385.0" x2="430" y2="385.0"/>
+<line class="grid" x1="70" y1="280.0" x2="430" y2="280.0"/>
+<line class="grid" x1="70" y1="175.0" x2="430" y2="175.0"/>
+<line class="grid" x1="70" y1="70.0" x2="430" y2="70.0"/>
+<line class="axis" x1="70" y1="490" x2="430" y2="490"/>
+<line class="axis" x1="70" y1="70" x2="70" y2="490"/>
+<text class="title" x="250.0" y="58" text-anchor="middle">R@2</text>
+<polyline fill="none" stroke="#0072B2" stroke-width="3" points="70.0,147.7 130.0,146.0 190.0,144.3 250.0,142.7 310.0,142.2 370.0,141.8 430.0,141.4"/>
+<polyline fill="none" stroke="#D55E00" stroke-width="3" points="70.0,149.4 130.0,147.7 190.0,146.0 250.0,144.3 310.0,143.9 370.0,143.5 430.0,143.1"/>
+<polyline fill="none" stroke="#009E73" stroke-width="3" points="70.0,152.1 130.0,150.4 190.0,148.8 250.0,147.1 310.0,146.6 370.0,146.2 430.0,145.8"/>
+<line x1="250.0" y1="70" x2="250.0" y2="490" stroke="#8A2BE2" stroke-width="2" stroke-dasharray="8,5"/>
+<line x1="70" y1="508" x2="90" y2="508" stroke="#0072B2" stroke-width="3"/>
+<text class="legend" x="96" y="512">HotpotQA val_500</text>
+<line x1="70" y1="526" x2="90" y2="526" stroke="#D55E00" stroke-width="3"/>
+<text class="legend" x="96" y="530">HotpotQA heldout_500</text>
+<line x1="70" y1="544" x2="90" y2="544" stroke="#009E73" stroke-width="3"/>
+<text class="legend" x="96" y="548">2Wiki dev_500</text>
+<line class="grid" x1="470" y1="490.0" x2="830" y2="490.0"/>
+<line class="grid" x1="470" y1="385.0" x2="830" y2="385.0"/>
+<line class="grid" x1="470" y1="280.0" x2="830" y2="280.0"/>
+<line class="grid" x1="470" y1="175.0" x2="830" y2="175.0"/>
+<line class="grid" x1="470" y1="70.0" x2="830" y2="70.0"/>
+<line class="axis" x1="470" y1="490" x2="830" y2="490"/>
+<line class="axis" x1="470" y1="70" x2="470" y2="490"/>
+<text class="title" x="650.0" y="58" text-anchor="middle">R@5</text>
+<polyline fill="none" stroke="#0072B2" stroke-width="3" points="470.0,89.5 530.0,88.9 590.0,88.3 650.0,87.6 710.0,87.4 770.0,87.2 830.0,87.0"/>
+<polyline fill="none" stroke="#D55E00" stroke-width="3" points="470.0,89.1 530.0,88.5 590.0,87.8 650.0,87.2 710.0,87.0 770.0,86.8 830.0,86.6"/>
+<polyline fill="none" stroke="#009E73" stroke-width="3" points="470.0,86.0 530.0,85.3 590.0,84.7 650.0,84.1 710.0,83.9 770.0,83.6 830.0,83.4"/>
+<line x1="650.0" y1="70" x2="650.0" y2="490" stroke="#8A2BE2" stroke-width="2" stroke-dasharray="8,5"/>
+<line x1="470" y1="508" x2="490" y2="508" stroke="#0072B2" stroke-width="3"/>
+<text class="legend" x="496" y="512">HotpotQA val_500</text>
+<line x1="470" y1="526" x2="490" y2="526" stroke="#D55E00" stroke-width="3"/>
+<text class="legend" x="496" y="530">HotpotQA heldout_500</text>
+<line x1="470" y1="544" x2="490" y2="544" stroke="#009E73" stroke-width="3"/>
+<text class="legend" x="496" y="548">2Wiki dev_500</text>
+</svg>

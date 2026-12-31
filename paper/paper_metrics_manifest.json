@@ -1,0 +1,1790 @@
+{
+  "2wikidev500bgeRtwo": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.2wiki_dev_500.bge.recall@2"
+  },
+  "2wikidev500bgeRfive": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.2wiki_dev_500.bge.recall@5"
+  },
+  "2wikidev500bgeFS2": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.2wiki_dev_500.bge.FS@2"
+  },
+  "2wikidev500bgeMRRall": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.2wiki_dev_500.bge.MRR-all"
+  },
+  "2wikidev500bgeNDCG5": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.2wiki_dev_500.bge.NDCG@5"
+  },
+  "2wikidev500bidirectionalorcorroboratedbridgeRtwo": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.2wiki_dev_500.bidirectional_or_corroborated_bridge.recall@2"
+  },
+  "2wikidev500bidirectionalorcorroboratedbridgeRfive": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.2wiki_dev_500.bidirectional_or_corroborated_bridge.recall@5"
+  },
+  "2wikidev500bidirectionalorcorroboratedbridgeFS2": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.2wiki_dev_500.bidirectional_or_corroborated_bridge.FS@2"
+  },
+  "2wikidev500bidirectionalorcorroboratedbridgeMRRall": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.2wiki_dev_500.bidirectional_or_corroborated_bridge.MRR-all"
+  },
+  "2wikidev500bidirectionalorcorroboratedbridgeNDCG5": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.2wiki_dev_500.bidirectional_or_corroborated_bridge.NDCG@5"
+  },
+  "2wikidev500calibratedRtwo": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.2wiki_dev_500.calibrated.recall@2"
+  },
+  "2wikidev500calibratedRfive": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.2wiki_dev_500.calibrated.recall@5"
+  },
+  "2wikidev500calibratedFS2": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.2wiki_dev_500.calibrated.FS@2"
+  },
+  "2wikidev500calibratedMRRall": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.2wiki_dev_500.calibrated.MRR-all"
+  },
+  "2wikidev500calibratedNDCG5": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.2wiki_dev_500.calibrated.NDCG@5"
+  },
+  "2wikidev500degreecappedbridgeRtwo": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.2wiki_dev_500.degree_capped_bridge.recall@2"
+  },
+  "2wikidev500degreecappedbridgeRfive": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.2wiki_dev_500.degree_capped_bridge.recall@5"
+  },
+  "2wikidev500degreecappedbridgeFS2": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.2wiki_dev_500.degree_capped_bridge.FS@2"
+  },
+  "2wikidev500degreecappedbridgeMRRall": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.2wiki_dev_500.degree_capped_bridge.MRR-all"
+  },
+  "2wikidev500degreecappedbridgeNDCG5": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.2wiki_dev_500.degree_capped_bridge.NDCG@5"
+  },
+  "2wikidev500entityprfbodyRtwo": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.2wiki_dev_500.entity_prf_body.R@2"
+  },
+  "2wikidev500entityprfbodyRfive": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.2wiki_dev_500.entity_prf_body.R@5"
+  },
+  "2wikidev500entityprfbodyFS2": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.2wiki_dev_500.entity_prf_body.FS@2"
+  },
+  "2wikidev500entityprfbodyMRRall": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.2wiki_dev_500.entity_prf_body.MRR-all"
+  },
+  "2wikidev500entityprfbodyNDCG5": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.2wiki_dev_500.entity_prf_body.NDCG@5"
+  },
+  "2wikidev500idfweightedRtwo": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.2wiki_dev_500.idf_weighted.recall@2"
+  },
+  "2wikidev500idfweightedRfive": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.2wiki_dev_500.idf_weighted.recall@5"
+  },
+  "2wikidev500idfweightedFS2": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.2wiki_dev_500.idf_weighted.FS@2"
+  },
+  "2wikidev500idfweightedMRRall": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.2wiki_dev_500.idf_weighted.MRR-all"
+  },
+  "2wikidev500idfweightedNDCG5": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.2wiki_dev_500.idf_weighted.NDCG@5"
+  },
+  "2wikidev500margingatedtwohopRtwo": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.2wiki_dev_500.margin_gated_two_hop.recall@2"
+  },
+  "2wikidev500margingatedtwohopRfive": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.2wiki_dev_500.margin_gated_two_hop.recall@5"
+  },
+  "2wikidev500margingatedtwohopFS2": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.2wiki_dev_500.margin_gated_two_hop.FS@2"
+  },
+  "2wikidev500margingatedtwohopMRRall": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.2wiki_dev_500.margin_gated_two_hop.MRR-all"
+  },
+  "2wikidev500margingatedtwohopNDCG5": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.2wiki_dev_500.margin_gated_two_hop.NDCG@5"
+  },
+  "2wikidev500onehopbodyRtwo": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.2wiki_dev_500.one_hop_body.recall@2"
+  },
+  "2wikidev500onehopbodyRfive": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.2wiki_dev_500.one_hop_body.recall@5"
+  },
+  "2wikidev500onehopbodyFS2": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.2wiki_dev_500.one_hop_body.FS@2"
+  },
+  "2wikidev500onehopbodyMRRall": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.2wiki_dev_500.one_hop_body.MRR-all"
+  },
+  "2wikidev500onehopbodyNDCG5": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.2wiki_dev_500.one_hop_body.NDCG@5"
+  },
+  "2wikidev500onehoptitleRtwo": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.2wiki_dev_500.one_hop_title.recall@2"
+  },
+  "2wikidev500onehoptitleRfive": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.2wiki_dev_500.one_hop_title.recall@5"
+  },
+  "2wikidev500onehoptitleFS2": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.2wiki_dev_500.one_hop_title.FS@2"
+  },
+  "2wikidev500onehoptitleMRRall": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.2wiki_dev_500.one_hop_title.MRR-all"
+  },
+  "2wikidev500onehoptitleNDCG5": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.2wiki_dev_500.one_hop_title.NDCG@5"
+  },
+  "2wikidev500pprdirectedhybridRtwo": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.2wiki_dev_500.ppr_directed_hybrid.recall@2"
+  },
+  "2wikidev500pprdirectedhybridRfive": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.2wiki_dev_500.ppr_directed_hybrid.recall@5"
+  },
+  "2wikidev500pprdirectedhybridFS2": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.2wiki_dev_500.ppr_directed_hybrid.FS@2"
+  },
+  "2wikidev500pprdirectedhybridMRRall": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.2wiki_dev_500.ppr_directed_hybrid.MRR-all"
+  },
+  "2wikidev500pprdirectedhybridNDCG5": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.2wiki_dev_500.ppr_directed_hybrid.NDCG@5"
+  },
+  "2wikidev500pprqueryseededRtwo": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.2wiki_dev_500.ppr_query_seeded.recall@2"
+  },
+  "2wikidev500pprqueryseededRfive": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.2wiki_dev_500.ppr_query_seeded.recall@5"
+  },
+  "2wikidev500pprqueryseededFS2": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.2wiki_dev_500.ppr_query_seeded.FS@2"
+  },
+  "2wikidev500pprqueryseededMRRall": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.2wiki_dev_500.ppr_query_seeded.MRR-all"
+  },
+  "2wikidev500pprqueryseededNDCG5": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.2wiki_dev_500.ppr_query_seeded.NDCG@5"
+  },
+  "2wikidev500pprundirectedhybridRtwo": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.2wiki_dev_500.ppr_undirected_hybrid.recall@2"
+  },
+  "2wikidev500pprundirectedhybridRfive": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.2wiki_dev_500.ppr_undirected_hybrid.recall@5"
+  },
+  "2wikidev500pprundirectedhybridFS2": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.2wiki_dev_500.ppr_undirected_hybrid.FS@2"
+  },
+  "2wikidev500pprundirectedhybridMRRall": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.2wiki_dev_500.ppr_undirected_hybrid.MRR-all"
+  },
+  "2wikidev500pprundirectedhybridNDCG5": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.2wiki_dev_500.ppr_undirected_hybrid.NDCG@5"
+  },
+  "2wikidev500rm3lexicalprfRtwo": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.2wiki_dev_500.rm3_lexical_prf.R@2"
+  },
+  "2wikidev500rm3lexicalprfRfive": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.2wiki_dev_500.rm3_lexical_prf.R@5"
+  },
+  "2wikidev500rm3lexicalprfFS2": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.2wiki_dev_500.rm3_lexical_prf.FS@2"
+  },
+  "2wikidev500rm3lexicalprfMRRall": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.2wiki_dev_500.rm3_lexical_prf.MRR-all"
+  },
+  "2wikidev500rm3lexicalprfNDCG5": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.2wiki_dev_500.rm3_lexical_prf.NDCG@5"
+  },
+  "2wikidev500seedweightedRtwo": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.2wiki_dev_500.seed_weighted.recall@2"
+  },
+  "2wikidev500seedweightedRfive": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.2wiki_dev_500.seed_weighted.recall@5"
+  },
+  "2wikidev500seedweightedFS2": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.2wiki_dev_500.seed_weighted.FS@2"
+  },
+  "2wikidev500seedweightedMRRall": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.2wiki_dev_500.seed_weighted.MRR-all"
+  },
+  "2wikidev500seedweightedNDCG5": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.2wiki_dev_500.seed_weighted.NDCG@5"
+  },
+  "2wikidev500threehopRtwo": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.2wiki_dev_500.three_hop.recall@2"
+  },
+  "2wikidev500threehopRfive": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.2wiki_dev_500.three_hop.recall@5"
+  },
+  "2wikidev500threehopFS2": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.2wiki_dev_500.three_hop.FS@2"
+  },
+  "2wikidev500threehopMRRall": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.2wiki_dev_500.three_hop.MRR-all"
+  },
+  "2wikidev500threehopNDCG5": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.2wiki_dev_500.three_hop.NDCG@5"
+  },
+  "2wikidev500twohopcombinedRtwo": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.2wiki_dev_500.two_hop_combined.recall@2"
+  },
+  "2wikidev500twohopcombinedRfive": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.2wiki_dev_500.two_hop_combined.recall@5"
+  },
+  "2wikidev500twohopcombinedFS2": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.2wiki_dev_500.two_hop_combined.FS@2"
+  },
+  "2wikidev500twohopcombinedMRRall": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.2wiki_dev_500.two_hop_combined.MRR-all"
+  },
+  "2wikidev500twohopcombinedNDCG5": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.2wiki_dev_500.two_hop_combined.NDCG@5"
+  },
+  "hotpotqafull1000bgeRtwo": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_full_1000.bge.recall@2"
+  },
+  "hotpotqafull1000bgeRfive": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_full_1000.bge.recall@5"
+  },
+  "hotpotqafull1000bgeFS2": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_full_1000.bge.FS@2"
+  },
+  "hotpotqafull1000bgeMRRall": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_full_1000.bge.MRR-all"
+  },
+  "hotpotqafull1000bgeNDCG5": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_full_1000.bge.NDCG@5"
+  },
+  "hotpotqafull1000bidirectionalorcorroboratedbridgeRtwo": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_full_1000.bidirectional_or_corroborated_bridge.recall@2"
+  },
+  "hotpotqafull1000bidirectionalorcorroboratedbridgeRfive": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_full_1000.bidirectional_or_corroborated_bridge.recall@5"
+  },
+  "hotpotqafull1000bidirectionalorcorroboratedbridgeFS2": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_full_1000.bidirectional_or_corroborated_bridge.FS@2"
+  },
+  "hotpotqafull1000bidirectionalorcorroboratedbridgeMRRall": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_full_1000.bidirectional_or_corroborated_bridge.MRR-all"
+  },
+  "hotpotqafull1000bidirectionalorcorroboratedbridgeNDCG5": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_full_1000.bidirectional_or_corroborated_bridge.NDCG@5"
+  },
+  "hotpotqafull1000calibratedRtwo": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_full_1000.calibrated.recall@2"
+  },
+  "hotpotqafull1000calibratedRfive": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_full_1000.calibrated.recall@5"
+  },
+  "hotpotqafull1000calibratedFS2": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_full_1000.calibrated.FS@2"
+  },
+  "hotpotqafull1000calibratedMRRall": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_full_1000.calibrated.MRR-all"
+  },
+  "hotpotqafull1000calibratedNDCG5": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_full_1000.calibrated.NDCG@5"
+  },
+  "hotpotqafull1000degreecappedbridgeRtwo": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_full_1000.degree_capped_bridge.recall@2"
+  },
+  "hotpotqafull1000degreecappedbridgeRfive": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_full_1000.degree_capped_bridge.recall@5"
+  },
+  "hotpotqafull1000degreecappedbridgeFS2": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_full_1000.degree_capped_bridge.FS@2"
+  },
+  "hotpotqafull1000degreecappedbridgeMRRall": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_full_1000.degree_capped_bridge.MRR-all"
+  },
+  "hotpotqafull1000degreecappedbridgeNDCG5": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_full_1000.degree_capped_bridge.NDCG@5"
+  },
+  "hotpotqafull1000entityprfbodyRtwo": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_full_1000.entity_prf_body.R@2"
+  },
+  "hotpotqafull1000entityprfbodyRfive": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_full_1000.entity_prf_body.R@5"
+  },
+  "hotpotqafull1000entityprfbodyFS2": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_full_1000.entity_prf_body.FS@2"
+  },
+  "hotpotqafull1000entityprfbodyMRRall": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_full_1000.entity_prf_body.MRR-all"
+  },
+  "hotpotqafull1000entityprfbodyNDCG5": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_full_1000.entity_prf_body.NDCG@5"
+  },
+  "hotpotqafull1000idfweightedRtwo": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_full_1000.idf_weighted.recall@2"
+  },
+  "hotpotqafull1000idfweightedRfive": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_full_1000.idf_weighted.recall@5"
+  },
+  "hotpotqafull1000idfweightedFS2": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_full_1000.idf_weighted.FS@2"
+  },
+  "hotpotqafull1000idfweightedMRRall": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_full_1000.idf_weighted.MRR-all"
+  },
+  "hotpotqafull1000idfweightedNDCG5": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_full_1000.idf_weighted.NDCG@5"
+  },
+  "hotpotqafull1000margingatedtwohopRtwo": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_full_1000.margin_gated_two_hop.recall@2"
+  },
+  "hotpotqafull1000margingatedtwohopRfive": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_full_1000.margin_gated_two_hop.recall@5"
+  },
+  "hotpotqafull1000margingatedtwohopFS2": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_full_1000.margin_gated_two_hop.FS@2"
+  },
+  "hotpotqafull1000margingatedtwohopMRRall": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_full_1000.margin_gated_two_hop.MRR-all"
+  },
+  "hotpotqafull1000margingatedtwohopNDCG5": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_full_1000.margin_gated_two_hop.NDCG@5"
+  },
+  "hotpotqafull1000onehopbodyRtwo": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_full_1000.one_hop_body.recall@2"
+  },
+  "hotpotqafull1000onehopbodyRfive": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_full_1000.one_hop_body.recall@5"
+  },
+  "hotpotqafull1000onehopbodyFS2": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_full_1000.one_hop_body.FS@2"
+  },
+  "hotpotqafull1000onehopbodyMRRall": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_full_1000.one_hop_body.MRR-all"
+  },
+  "hotpotqafull1000onehopbodyNDCG5": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_full_1000.one_hop_body.NDCG@5"
+  },
+  "hotpotqafull1000onehoptitleRtwo": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_full_1000.one_hop_title.recall@2"
+  },
+  "hotpotqafull1000onehoptitleRfive": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_full_1000.one_hop_title.recall@5"
+  },
+  "hotpotqafull1000onehoptitleFS2": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_full_1000.one_hop_title.FS@2"
+  },
+  "hotpotqafull1000onehoptitleMRRall": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_full_1000.one_hop_title.MRR-all"
+  },
+  "hotpotqafull1000onehoptitleNDCG5": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_full_1000.one_hop_title.NDCG@5"
+  },
+  "hotpotqafull1000pprdirectedhybridRtwo": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_full_1000.ppr_directed_hybrid.recall@2"
+  },
+  "hotpotqafull1000pprdirectedhybridRfive": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_full_1000.ppr_directed_hybrid.recall@5"
+  },
+  "hotpotqafull1000pprdirectedhybridFS2": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_full_1000.ppr_directed_hybrid.FS@2"
+  },
+  "hotpotqafull1000pprdirectedhybridMRRall": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_full_1000.ppr_directed_hybrid.MRR-all"
+  },
+  "hotpotqafull1000pprdirectedhybridNDCG5": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_full_1000.ppr_directed_hybrid.NDCG@5"
+  },
+  "hotpotqafull1000pprqueryseededRtwo": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_full_1000.ppr_query_seeded.recall@2"
+  },
+  "hotpotqafull1000pprqueryseededRfive": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_full_1000.ppr_query_seeded.recall@5"
+  },
+  "hotpotqafull1000pprqueryseededFS2": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_full_1000.ppr_query_seeded.FS@2"
+  },
+  "hotpotqafull1000pprqueryseededMRRall": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_full_1000.ppr_query_seeded.MRR-all"
+  },
+  "hotpotqafull1000pprqueryseededNDCG5": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_full_1000.ppr_query_seeded.NDCG@5"
+  },
+  "hotpotqafull1000pprundirectedhybridRtwo": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_full_1000.ppr_undirected_hybrid.recall@2"
+  },
+  "hotpotqafull1000pprundirectedhybridRfive": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_full_1000.ppr_undirected_hybrid.recall@5"
+  },
+  "hotpotqafull1000pprundirectedhybridFS2": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_full_1000.ppr_undirected_hybrid.FS@2"
+  },
+  "hotpotqafull1000pprundirectedhybridMRRall": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_full_1000.ppr_undirected_hybrid.MRR-all"
+  },
+  "hotpotqafull1000pprundirectedhybridNDCG5": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_full_1000.ppr_undirected_hybrid.NDCG@5"
+  },
+  "hotpotqafull1000rm3lexicalprfRtwo": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_full_1000.rm3_lexical_prf.R@2"
+  },
+  "hotpotqafull1000rm3lexicalprfRfive": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_full_1000.rm3_lexical_prf.R@5"
+  },
+  "hotpotqafull1000rm3lexicalprfFS2": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_full_1000.rm3_lexical_prf.FS@2"
+  },
+  "hotpotqafull1000rm3lexicalprfMRRall": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_full_1000.rm3_lexical_prf.MRR-all"
+  },
+  "hotpotqafull1000rm3lexicalprfNDCG5": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_full_1000.rm3_lexical_prf.NDCG@5"
+  },
+  "hotpotqafull1000seedweightedRtwo": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_full_1000.seed_weighted.recall@2"
+  },
+  "hotpotqafull1000seedweightedRfive": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_full_1000.seed_weighted.recall@5"
+  },
+  "hotpotqafull1000seedweightedFS2": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_full_1000.seed_weighted.FS@2"
+  },
+  "hotpotqafull1000seedweightedMRRall": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_full_1000.seed_weighted.MRR-all"
+  },
+  "hotpotqafull1000seedweightedNDCG5": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_full_1000.seed_weighted.NDCG@5"
+  },
+  "hotpotqafull1000threehopRtwo": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_full_1000.three_hop.recall@2"
+  },
+  "hotpotqafull1000threehopRfive": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_full_1000.three_hop.recall@5"
+  },
+  "hotpotqafull1000threehopFS2": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_full_1000.three_hop.FS@2"
+  },
+  "hotpotqafull1000threehopMRRall": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_full_1000.three_hop.MRR-all"
+  },
+  "hotpotqafull1000threehopNDCG5": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_full_1000.three_hop.NDCG@5"
+  },
+  "hotpotqafull1000twohopcombinedRtwo": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_full_1000.two_hop_combined.recall@2"
+  },
+  "hotpotqafull1000twohopcombinedRfive": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_full_1000.two_hop_combined.recall@5"
+  },
+  "hotpotqafull1000twohopcombinedFS2": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_full_1000.two_hop_combined.FS@2"
+  },
+  "hotpotqafull1000twohopcombinedMRRall": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_full_1000.two_hop_combined.MRR-all"
+  },
+  "hotpotqafull1000twohopcombinedNDCG5": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_full_1000.two_hop_combined.NDCG@5"
+  },
+  "hotpotqaheldout500bgeRtwo": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_heldout_500.bge.recall@2"
+  },
+  "hotpotqaheldout500bgeRfive": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_heldout_500.bge.recall@5"
+  },
+  "hotpotqaheldout500bgeFS2": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_heldout_500.bge.FS@2"
+  },
+  "hotpotqaheldout500bgeMRRall": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_heldout_500.bge.MRR-all"
+  },
+  "hotpotqaheldout500bgeNDCG5": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_heldout_500.bge.NDCG@5"
+  },
+  "hotpotqaheldout500bidirectionalorcorroboratedbridgeRtwo": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_heldout_500.bidirectional_or_corroborated_bridge.recall@2"
+  },
+  "hotpotqaheldout500bidirectionalorcorroboratedbridgeRfive": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_heldout_500.bidirectional_or_corroborated_bridge.recall@5"
+  },
+  "hotpotqaheldout500bidirectionalorcorroboratedbridgeFS2": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_heldout_500.bidirectional_or_corroborated_bridge.FS@2"
+  },
+  "hotpotqaheldout500bidirectionalorcorroboratedbridgeMRRall": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_heldout_500.bidirectional_or_corroborated_bridge.MRR-all"
+  },
+  "hotpotqaheldout500bidirectionalorcorroboratedbridgeNDCG5": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_heldout_500.bidirectional_or_corroborated_bridge.NDCG@5"
+  },
+  "hotpotqaheldout500calibratedRtwo": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_heldout_500.calibrated.recall@2"
+  },
+  "hotpotqaheldout500calibratedRfive": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_heldout_500.calibrated.recall@5"
+  },
+  "hotpotqaheldout500calibratedFS2": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_heldout_500.calibrated.FS@2"
+  },
+  "hotpotqaheldout500calibratedMRRall": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_heldout_500.calibrated.MRR-all"
+  },
+  "hotpotqaheldout500calibratedNDCG5": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_heldout_500.calibrated.NDCG@5"
+  },
+  "hotpotqaheldout500degreecappedbridgeRtwo": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_heldout_500.degree_capped_bridge.recall@2"
+  },
+  "hotpotqaheldout500degreecappedbridgeRfive": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_heldout_500.degree_capped_bridge.recall@5"
+  },
+  "hotpotqaheldout500degreecappedbridgeFS2": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_heldout_500.degree_capped_bridge.FS@2"
+  },
+  "hotpotqaheldout500degreecappedbridgeMRRall": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_heldout_500.degree_capped_bridge.MRR-all"
+  },
+  "hotpotqaheldout500degreecappedbridgeNDCG5": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_heldout_500.degree_capped_bridge.NDCG@5"
+  },
+  "hotpotqaheldout500entityprfbodyRtwo": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_heldout_500.entity_prf_body.R@2"
+  },
+  "hotpotqaheldout500entityprfbodyRfive": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_heldout_500.entity_prf_body.R@5"
+  },
+  "hotpotqaheldout500entityprfbodyFS2": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_heldout_500.entity_prf_body.FS@2"
+  },
+  "hotpotqaheldout500entityprfbodyMRRall": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_heldout_500.entity_prf_body.MRR-all"
+  },
+  "hotpotqaheldout500entityprfbodyNDCG5": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_heldout_500.entity_prf_body.NDCG@5"
+  },
+  "hotpotqaheldout500idfweightedRtwo": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_heldout_500.idf_weighted.recall@2"
+  },
+  "hotpotqaheldout500idfweightedRfive": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_heldout_500.idf_weighted.recall@5"
+  },
+  "hotpotqaheldout500idfweightedFS2": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_heldout_500.idf_weighted.FS@2"
+  },
+  "hotpotqaheldout500idfweightedMRRall": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_heldout_500.idf_weighted.MRR-all"
+  },
+  "hotpotqaheldout500idfweightedNDCG5": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_heldout_500.idf_weighted.NDCG@5"
+  },
+  "hotpotqaheldout500margingatedtwohopRtwo": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_heldout_500.margin_gated_two_hop.recall@2"
+  },
+  "hotpotqaheldout500margingatedtwohopRfive": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_heldout_500.margin_gated_two_hop.recall@5"
+  },
+  "hotpotqaheldout500margingatedtwohopFS2": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_heldout_500.margin_gated_two_hop.FS@2"
+  },
+  "hotpotqaheldout500margingatedtwohopMRRall": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_heldout_500.margin_gated_two_hop.MRR-all"
+  },
+  "hotpotqaheldout500margingatedtwohopNDCG5": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_heldout_500.margin_gated_two_hop.NDCG@5"
+  },
+  "hotpotqaheldout500onehopbodyRtwo": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_heldout_500.one_hop_body.recall@2"
+  },
+  "hotpotqaheldout500onehopbodyRfive": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_heldout_500.one_hop_body.recall@5"
+  },
+  "hotpotqaheldout500onehopbodyFS2": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_heldout_500.one_hop_body.FS@2"
+  },
+  "hotpotqaheldout500onehopbodyMRRall": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_heldout_500.one_hop_body.MRR-all"
+  },
+  "hotpotqaheldout500onehopbodyNDCG5": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_heldout_500.one_hop_body.NDCG@5"
+  },
+  "hotpotqaheldout500onehoptitleRtwo": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_heldout_500.one_hop_title.recall@2"
+  },
+  "hotpotqaheldout500onehoptitleRfive": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_heldout_500.one_hop_title.recall@5"
+  },
+  "hotpotqaheldout500onehoptitleFS2": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_heldout_500.one_hop_title.FS@2"
+  },
+  "hotpotqaheldout500onehoptitleMRRall": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_heldout_500.one_hop_title.MRR-all"
+  },
+  "hotpotqaheldout500onehoptitleNDCG5": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_heldout_500.one_hop_title.NDCG@5"
+  },
+  "hotpotqaheldout500pprdirectedhybridRtwo": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_heldout_500.ppr_directed_hybrid.recall@2"
+  },
+  "hotpotqaheldout500pprdirectedhybridRfive": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_heldout_500.ppr_directed_hybrid.recall@5"
+  },
+  "hotpotqaheldout500pprdirectedhybridFS2": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_heldout_500.ppr_directed_hybrid.FS@2"
+  },
+  "hotpotqaheldout500pprdirectedhybridMRRall": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_heldout_500.ppr_directed_hybrid.MRR-all"
+  },
+  "hotpotqaheldout500pprdirectedhybridNDCG5": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_heldout_500.ppr_directed_hybrid.NDCG@5"
+  },
+  "hotpotqaheldout500pprqueryseededRtwo": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_heldout_500.ppr_query_seeded.recall@2"
+  },
+  "hotpotqaheldout500pprqueryseededRfive": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_heldout_500.ppr_query_seeded.recall@5"
+  },
+  "hotpotqaheldout500pprqueryseededFS2": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_heldout_500.ppr_query_seeded.FS@2"
+  },
+  "hotpotqaheldout500pprqueryseededMRRall": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_heldout_500.ppr_query_seeded.MRR-all"
+  },
+  "hotpotqaheldout500pprqueryseededNDCG5": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_heldout_500.ppr_query_seeded.NDCG@5"
+  },
+  "hotpotqaheldout500pprundirectedhybridRtwo": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_heldout_500.ppr_undirected_hybrid.recall@2"
+  },
+  "hotpotqaheldout500pprundirectedhybridRfive": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_heldout_500.ppr_undirected_hybrid.recall@5"
+  },
+  "hotpotqaheldout500pprundirectedhybridFS2": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_heldout_500.ppr_undirected_hybrid.FS@2"
+  },
+  "hotpotqaheldout500pprundirectedhybridMRRall": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_heldout_500.ppr_undirected_hybrid.MRR-all"
+  },
+  "hotpotqaheldout500pprundirectedhybridNDCG5": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_heldout_500.ppr_undirected_hybrid.NDCG@5"
+  },
+  "hotpotqaheldout500rm3lexicalprfRtwo": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_heldout_500.rm3_lexical_prf.R@2"
+  },
+  "hotpotqaheldout500rm3lexicalprfRfive": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_heldout_500.rm3_lexical_prf.R@5"
+  },
+  "hotpotqaheldout500rm3lexicalprfFS2": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_heldout_500.rm3_lexical_prf.FS@2"
+  },
+  "hotpotqaheldout500rm3lexicalprfMRRall": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_heldout_500.rm3_lexical_prf.MRR-all"
+  },
+  "hotpotqaheldout500rm3lexicalprfNDCG5": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_heldout_500.rm3_lexical_prf.NDCG@5"
+  },
+  "hotpotqaheldout500seedweightedRtwo": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_heldout_500.seed_weighted.recall@2"
+  },
+  "hotpotqaheldout500seedweightedRfive": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_heldout_500.seed_weighted.recall@5"
+  },
+  "hotpotqaheldout500seedweightedFS2": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_heldout_500.seed_weighted.FS@2"
+  },
+  "hotpotqaheldout500seedweightedMRRall": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_heldout_500.seed_weighted.MRR-all"
+  },
+  "hotpotqaheldout500seedweightedNDCG5": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_heldout_500.seed_weighted.NDCG@5"
+  },
+  "hotpotqaheldout500threehopRtwo": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_heldout_500.three_hop.recall@2"
+  },
+  "hotpotqaheldout500threehopRfive": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_heldout_500.three_hop.recall@5"
+  },
+  "hotpotqaheldout500threehopFS2": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_heldout_500.three_hop.FS@2"
+  },
+  "hotpotqaheldout500threehopMRRall": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_heldout_500.three_hop.MRR-all"
+  },
+  "hotpotqaheldout500threehopNDCG5": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_heldout_500.three_hop.NDCG@5"
+  },
+  "hotpotqaheldout500twohopcombinedRtwo": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_heldout_500.two_hop_combined.recall@2"
+  },
+  "hotpotqaheldout500twohopcombinedRfive": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_heldout_500.two_hop_combined.recall@5"
+  },
+  "hotpotqaheldout500twohopcombinedFS2": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_heldout_500.two_hop_combined.FS@2"
+  },
+  "hotpotqaheldout500twohopcombinedMRRall": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_heldout_500.two_hop_combined.MRR-all"
+  },
+  "hotpotqaheldout500twohopcombinedNDCG5": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_heldout_500.two_hop_combined.NDCG@5"
+  },
+  "hotpotqaval500bgeRtwo": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_val_500.bge.recall@2"
+  },
+  "hotpotqaval500bgeRfive": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_val_500.bge.recall@5"
+  },
+  "hotpotqaval500bgeFS2": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_val_500.bge.FS@2"
+  },
+  "hotpotqaval500bgeMRRall": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_val_500.bge.MRR-all"
+  },
+  "hotpotqaval500bgeNDCG5": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_val_500.bge.NDCG@5"
+  },
+  "hotpotqaval500bidirectionalorcorroboratedbridgeRtwo": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_val_500.bidirectional_or_corroborated_bridge.recall@2"
+  },
+  "hotpotqaval500bidirectionalorcorroboratedbridgeRfive": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_val_500.bidirectional_or_corroborated_bridge.recall@5"
+  },
+  "hotpotqaval500bidirectionalorcorroboratedbridgeFS2": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_val_500.bidirectional_or_corroborated_bridge.FS@2"
+  },
+  "hotpotqaval500bidirectionalorcorroboratedbridgeMRRall": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_val_500.bidirectional_or_corroborated_bridge.MRR-all"
+  },
+  "hotpotqaval500bidirectionalorcorroboratedbridgeNDCG5": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_val_500.bidirectional_or_corroborated_bridge.NDCG@5"
+  },
+  "hotpotqaval500calibratedRtwo": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_val_500.calibrated.recall@2"
+  },
+  "hotpotqaval500calibratedRfive": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_val_500.calibrated.recall@5"
+  },
+  "hotpotqaval500calibratedFS2": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_val_500.calibrated.FS@2"
+  },
+  "hotpotqaval500calibratedMRRall": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_val_500.calibrated.MRR-all"
+  },
+  "hotpotqaval500calibratedNDCG5": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_val_500.calibrated.NDCG@5"
+  },
+  "hotpotqaval500degreecappedbridgeRtwo": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_val_500.degree_capped_bridge.recall@2"
+  },
+  "hotpotqaval500degreecappedbridgeRfive": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_val_500.degree_capped_bridge.recall@5"
+  },
+  "hotpotqaval500degreecappedbridgeFS2": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_val_500.degree_capped_bridge.FS@2"
+  },
+  "hotpotqaval500degreecappedbridgeMRRall": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_val_500.degree_capped_bridge.MRR-all"
+  },
+  "hotpotqaval500degreecappedbridgeNDCG5": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_val_500.degree_capped_bridge.NDCG@5"
+  },
+  "hotpotqaval500entityprfbodyRtwo": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_val_500.entity_prf_body.R@2"
+  },
+  "hotpotqaval500entityprfbodyRfive": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_val_500.entity_prf_body.R@5"
+  },
+  "hotpotqaval500entityprfbodyFS2": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_val_500.entity_prf_body.FS@2"
+  },
+  "hotpotqaval500entityprfbodyMRRall": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_val_500.entity_prf_body.MRR-all"
+  },
+  "hotpotqaval500entityprfbodyNDCG5": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_val_500.entity_prf_body.NDCG@5"
+  },
+  "hotpotqaval500idfweightedRtwo": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_val_500.idf_weighted.recall@2"
+  },
+  "hotpotqaval500idfweightedRfive": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_val_500.idf_weighted.recall@5"
+  },
+  "hotpotqaval500idfweightedFS2": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_val_500.idf_weighted.FS@2"
+  },
+  "hotpotqaval500idfweightedMRRall": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_val_500.idf_weighted.MRR-all"
+  },
+  "hotpotqaval500idfweightedNDCG5": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_val_500.idf_weighted.NDCG@5"
+  },
+  "hotpotqaval500margingatedtwohopRtwo": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_val_500.margin_gated_two_hop.recall@2"
+  },
+  "hotpotqaval500margingatedtwohopRfive": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_val_500.margin_gated_two_hop.recall@5"
+  },
+  "hotpotqaval500margingatedtwohopFS2": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_val_500.margin_gated_two_hop.FS@2"
+  },
+  "hotpotqaval500margingatedtwohopMRRall": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_val_500.margin_gated_two_hop.MRR-all"
+  },
+  "hotpotqaval500margingatedtwohopNDCG5": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_val_500.margin_gated_two_hop.NDCG@5"
+  },
+  "hotpotqaval500onehopbodyRtwo": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_val_500.one_hop_body.recall@2"
+  },
+  "hotpotqaval500onehopbodyRfive": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_val_500.one_hop_body.recall@5"
+  },
+  "hotpotqaval500onehopbodyFS2": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_val_500.one_hop_body.FS@2"
+  },
+  "hotpotqaval500onehopbodyMRRall": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_val_500.one_hop_body.MRR-all"
+  },
+  "hotpotqaval500onehopbodyNDCG5": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_val_500.one_hop_body.NDCG@5"
+  },
+  "hotpotqaval500onehoptitleRtwo": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_val_500.one_hop_title.recall@2"
+  },
+  "hotpotqaval500onehoptitleRfive": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_val_500.one_hop_title.recall@5"
+  },
+  "hotpotqaval500onehoptitleFS2": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_val_500.one_hop_title.FS@2"
+  },
+  "hotpotqaval500onehoptitleMRRall": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_val_500.one_hop_title.MRR-all"
+  },
+  "hotpotqaval500onehoptitleNDCG5": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_val_500.one_hop_title.NDCG@5"
+  },
+  "hotpotqaval500pprdirectedhybridRtwo": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_val_500.ppr_directed_hybrid.recall@2"
+  },
+  "hotpotqaval500pprdirectedhybridRfive": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_val_500.ppr_directed_hybrid.recall@5"
+  },
+  "hotpotqaval500pprdirectedhybridFS2": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_val_500.ppr_directed_hybrid.FS@2"
+  },
+  "hotpotqaval500pprdirectedhybridMRRall": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_val_500.ppr_directed_hybrid.MRR-all"
+  },
+  "hotpotqaval500pprdirectedhybridNDCG5": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_val_500.ppr_directed_hybrid.NDCG@5"
+  },
+  "hotpotqaval500pprqueryseededRtwo": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_val_500.ppr_query_seeded.recall@2"
+  },
+  "hotpotqaval500pprqueryseededRfive": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_val_500.ppr_query_seeded.recall@5"
+  },
+  "hotpotqaval500pprqueryseededFS2": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_val_500.ppr_query_seeded.FS@2"
+  },
+  "hotpotqaval500pprqueryseededMRRall": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_val_500.ppr_query_seeded.MRR-all"
+  },
+  "hotpotqaval500pprqueryseededNDCG5": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_val_500.ppr_query_seeded.NDCG@5"
+  },
+  "hotpotqaval500pprundirectedhybridRtwo": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_val_500.ppr_undirected_hybrid.recall@2"
+  },
+  "hotpotqaval500pprundirectedhybridRfive": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_val_500.ppr_undirected_hybrid.recall@5"
+  },
+  "hotpotqaval500pprundirectedhybridFS2": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_val_500.ppr_undirected_hybrid.FS@2"
+  },
+  "hotpotqaval500pprundirectedhybridMRRall": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_val_500.ppr_undirected_hybrid.MRR-all"
+  },
+  "hotpotqaval500pprundirectedhybridNDCG5": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_val_500.ppr_undirected_hybrid.NDCG@5"
+  },
+  "hotpotqaval500rm3lexicalprfRtwo": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_val_500.rm3_lexical_prf.R@2"
+  },
+  "hotpotqaval500rm3lexicalprfRfive": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_val_500.rm3_lexical_prf.R@5"
+  },
+  "hotpotqaval500rm3lexicalprfFS2": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_val_500.rm3_lexical_prf.FS@2"
+  },
+  "hotpotqaval500rm3lexicalprfMRRall": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_val_500.rm3_lexical_prf.MRR-all"
+  },
+  "hotpotqaval500rm3lexicalprfNDCG5": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_val_500.rm3_lexical_prf.NDCG@5"
+  },
+  "hotpotqaval500seedweightedRtwo": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_val_500.seed_weighted.recall@2"
+  },
+  "hotpotqaval500seedweightedRfive": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_val_500.seed_weighted.recall@5"
+  },
+  "hotpotqaval500seedweightedFS2": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_val_500.seed_weighted.FS@2"
+  },
+  "hotpotqaval500seedweightedMRRall": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_val_500.seed_weighted.MRR-all"
+  },
+  "hotpotqaval500seedweightedNDCG5": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_val_500.seed_weighted.NDCG@5"
+  },
+  "hotpotqaval500threehopRtwo": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_val_500.three_hop.recall@2"
+  },
+  "hotpotqaval500threehopRfive": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_val_500.three_hop.recall@5"
+  },
+  "hotpotqaval500threehopFS2": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_val_500.three_hop.FS@2"
+  },
+  "hotpotqaval500threehopMRRall": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_val_500.three_hop.MRR-all"
+  },
+  "hotpotqaval500threehopNDCG5": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_val_500.three_hop.NDCG@5"
+  },
+  "hotpotqaval500twohopcombinedRtwo": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_val_500.two_hop_combined.recall@2"
+  },
+  "hotpotqaval500twohopcombinedRfive": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_val_500.two_hop_combined.recall@5"
+  },
+  "hotpotqaval500twohopcombinedFS2": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_val_500.two_hop_combined.FS@2"
+  },
+  "hotpotqaval500twohopcombinedMRRall": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_val_500.two_hop_combined.MRR-all"
+  },
+  "hotpotqaval500twohopcombinedNDCG5": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_val_500.two_hop_combined.NDCG@5"
+  },
+  "seedweightedheldout500Rtwo": {
+    "source": "results/transfer_and_stability.json",
+    "json_path": "reverse_transfer.seed_weighted.heldout_500.R@2"
+  },
+  "seedweightedfull1000Rtwo": {
+    "source": "results/transfer_and_stability.json",
+    "json_path": "reverse_transfer.seed_weighted.full_1000.R@2"
+  },
+  "twohopcombinedheldout500Rtwo": {
+    "source": "results/transfer_and_stability.json",
+    "json_path": "reverse_transfer.two_hop_combined.heldout_500.R@2"
+  },
+  "twohopcombinedfull1000Rtwo": {
+    "source": "results/transfer_and_stability.json",
+    "json_path": "reverse_transfer.two_hop_combined.full_1000.R@2"
+  },
+  "hotpotqaval500bgeDeltaRtwo": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_val_500.bge.delta@2"
+  },
+  "hotpotqaval500bgeWLT": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_val_500.bge.wins_losses_ties@2"
+  },
+  "hotpotqaval500onehopbodyDeltaRtwo": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_val_500.one_hop_body.delta@2"
+  },
+  "hotpotqaval500onehopbodyWLT": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_val_500.one_hop_body.wins_losses_ties@2"
+  },
+  "hotpotqaval500onehoptitleDeltaRtwo": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_val_500.one_hop_title.delta@2"
+  },
+  "hotpotqaval500onehoptitleWLT": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_val_500.one_hop_title.wins_losses_ties@2"
+  },
+  "hotpotqaval500twohopcombinedDeltaRtwo": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_val_500.two_hop_combined.delta@2"
+  },
+  "hotpotqaval500twohopcombinedWLT": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_val_500.two_hop_combined.wins_losses_ties@2"
+  },
+  "hotpotqaval500pprqueryseededDeltaRtwo": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_val_500.ppr_query_seeded.delta@2"
+  },
+  "hotpotqaval500pprqueryseededWLT": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_val_500.ppr_query_seeded.wins_losses_ties@2"
+  },
+  "hotpotqaval500pprundirectedhybridDeltaRtwo": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_val_500.ppr_undirected_hybrid.delta@2"
+  },
+  "hotpotqaval500pprundirectedhybridWLT": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_val_500.ppr_undirected_hybrid.wins_losses_ties@2"
+  },
+  "hotpotqaval500pprdirectedhybridDeltaRtwo": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_val_500.ppr_directed_hybrid.delta@2"
+  },
+  "hotpotqaval500pprdirectedhybridWLT": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_val_500.ppr_directed_hybrid.wins_losses_ties@2"
+  },
+  "hotpotqaval500idfweightedDeltaRtwo": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_val_500.idf_weighted.delta@2"
+  },
+  "hotpotqaval500idfweightedWLT": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_val_500.idf_weighted.wins_losses_ties@2"
+  },
+  "hotpotqaval500seedweightedDeltaRtwo": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_val_500.seed_weighted.delta@2"
+  },
+  "hotpotqaval500seedweightedWLT": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_val_500.seed_weighted.wins_losses_ties@2"
+  },
+  "hotpotqaval500margingatedtwohopDeltaRtwo": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_val_500.margin_gated_two_hop.delta@2"
+  },
+  "hotpotqaval500margingatedtwohopWLT": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_val_500.margin_gated_two_hop.wins_losses_ties@2"
+  },
+  "hotpotqaval500bidirectionalorcorroboratedbridgeDeltaRtwo": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_val_500.bidirectional_or_corroborated_bridge.delta@2"
+  },
+  "hotpotqaval500bidirectionalorcorroboratedbridgeWLT": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_val_500.bidirectional_or_corroborated_bridge.wins_losses_ties@2"
+  },
+  "hotpotqaval500degreecappedbridgeDeltaRtwo": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_val_500.degree_capped_bridge.delta@2"
+  },
+  "hotpotqaval500degreecappedbridgeWLT": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_val_500.degree_capped_bridge.wins_losses_ties@2"
+  },
+  "hotpotqaval500threehopDeltaRtwo": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_val_500.three_hop.delta@2"
+  },
+  "hotpotqaval500threehopWLT": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_val_500.three_hop.wins_losses_ties@2"
+  },
+  "hotpotqaval500calibratedDeltaRtwo": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_val_500.calibrated.delta@2"
+  },
+  "hotpotqaval500calibratedWLT": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_val_500.calibrated.wins_losses_ties@2"
+  },
+  "hotpotqaheldout500bgeDeltaRtwo": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_heldout_500.bge.delta@2"
+  },
+  "hotpotqaheldout500bgeWLT": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_heldout_500.bge.wins_losses_ties@2"
+  },
+  "hotpotqaheldout500onehopbodyDeltaRtwo": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_heldout_500.one_hop_body.delta@2"
+  },
+  "hotpotqaheldout500onehopbodyWLT": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_heldout_500.one_hop_body.wins_losses_ties@2"
+  },
+  "hotpotqaheldout500onehoptitleDeltaRtwo": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_heldout_500.one_hop_title.delta@2"
+  },
+  "hotpotqaheldout500onehoptitleWLT": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_heldout_500.one_hop_title.wins_losses_ties@2"
+  },
+  "hotpotqaheldout500twohopcombinedDeltaRtwo": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_heldout_500.two_hop_combined.delta@2"
+  },
+  "hotpotqaheldout500twohopcombinedWLT": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_heldout_500.two_hop_combined.wins_losses_ties@2"
+  },
+  "hotpotqaheldout500pprqueryseededDeltaRtwo": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_heldout_500.ppr_query_seeded.delta@2"
+  },
+  "hotpotqaheldout500pprqueryseededWLT": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_heldout_500.ppr_query_seeded.wins_losses_ties@2"
+  },
+  "hotpotqaheldout500pprundirectedhybridDeltaRtwo": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_heldout_500.ppr_undirected_hybrid.delta@2"
+  },
+  "hotpotqaheldout500pprundirectedhybridWLT": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_heldout_500.ppr_undirected_hybrid.wins_losses_ties@2"
+  },
+  "hotpotqaheldout500pprdirectedhybridDeltaRtwo": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_heldout_500.ppr_directed_hybrid.delta@2"
+  },
+  "hotpotqaheldout500pprdirectedhybridWLT": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_heldout_500.ppr_directed_hybrid.wins_losses_ties@2"
+  },
+  "hotpotqaheldout500idfweightedDeltaRtwo": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_heldout_500.idf_weighted.delta@2"
+  },
+  "hotpotqaheldout500idfweightedWLT": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_heldout_500.idf_weighted.wins_losses_ties@2"
+  },
+  "hotpotqaheldout500seedweightedDeltaRtwo": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_heldout_500.seed_weighted.delta@2"
+  },
+  "hotpotqaheldout500seedweightedWLT": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_heldout_500.seed_weighted.wins_losses_ties@2"
+  },
+  "hotpotqaheldout500margingatedtwohopDeltaRtwo": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_heldout_500.margin_gated_two_hop.delta@2"
+  },
+  "hotpotqaheldout500margingatedtwohopWLT": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_heldout_500.margin_gated_two_hop.wins_losses_ties@2"
+  },
+  "hotpotqaheldout500bidirectionalorcorroboratedbridgeDeltaRtwo": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_heldout_500.bidirectional_or_corroborated_bridge.delta@2"
+  },
+  "hotpotqaheldout500bidirectionalorcorroboratedbridgeWLT": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_heldout_500.bidirectional_or_corroborated_bridge.wins_losses_ties@2"
+  },
+  "hotpotqaheldout500degreecappedbridgeDeltaRtwo": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_heldout_500.degree_capped_bridge.delta@2"
+  },
+  "hotpotqaheldout500degreecappedbridgeWLT": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_heldout_500.degree_capped_bridge.wins_losses_ties@2"
+  },
+  "hotpotqaheldout500threehopDeltaRtwo": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_heldout_500.three_hop.delta@2"
+  },
+  "hotpotqaheldout500threehopWLT": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_heldout_500.three_hop.wins_losses_ties@2"
+  },
+  "hotpotqaheldout500calibratedDeltaRtwo": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_heldout_500.calibrated.delta@2"
+  },
+  "hotpotqaheldout500calibratedWLT": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_heldout_500.calibrated.wins_losses_ties@2"
+  },
+  "hotpotqafull1000bgeDeltaRtwo": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_full_1000.bge.delta@2"
+  },
+  "hotpotqafull1000bgeWLT": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_full_1000.bge.wins_losses_ties@2"
+  },
+  "hotpotqafull1000onehopbodyDeltaRtwo": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_full_1000.one_hop_body.delta@2"
+  },
+  "hotpotqafull1000onehopbodyWLT": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_full_1000.one_hop_body.wins_losses_ties@2"
+  },
+  "hotpotqafull1000onehoptitleDeltaRtwo": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_full_1000.one_hop_title.delta@2"
+  },
+  "hotpotqafull1000onehoptitleWLT": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_full_1000.one_hop_title.wins_losses_ties@2"
+  },
+  "hotpotqafull1000twohopcombinedDeltaRtwo": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_full_1000.two_hop_combined.delta@2"
+  },
+  "hotpotqafull1000twohopcombinedWLT": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_full_1000.two_hop_combined.wins_losses_ties@2"
+  },
+  "hotpotqafull1000pprqueryseededDeltaRtwo": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_full_1000.ppr_query_seeded.delta@2"
+  },
+  "hotpotqafull1000pprqueryseededWLT": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_full_1000.ppr_query_seeded.wins_losses_ties@2"
+  },
+  "hotpotqafull1000pprundirectedhybridDeltaRtwo": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_full_1000.ppr_undirected_hybrid.delta@2"
+  },
+  "hotpotqafull1000pprundirectedhybridWLT": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_full_1000.ppr_undirected_hybrid.wins_losses_ties@2"
+  },
+  "hotpotqafull1000pprdirectedhybridDeltaRtwo": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_full_1000.ppr_directed_hybrid.delta@2"
+  },
+  "hotpotqafull1000pprdirectedhybridWLT": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_full_1000.ppr_directed_hybrid.wins_losses_ties@2"
+  },
+  "hotpotqafull1000idfweightedDeltaRtwo": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_full_1000.idf_weighted.delta@2"
+  },
+  "hotpotqafull1000idfweightedWLT": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_full_1000.idf_weighted.wins_losses_ties@2"
+  },
+  "hotpotqafull1000seedweightedDeltaRtwo": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_full_1000.seed_weighted.delta@2"
+  },
+  "hotpotqafull1000seedweightedWLT": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_full_1000.seed_weighted.wins_losses_ties@2"
+  },
+  "hotpotqafull1000margingatedtwohopDeltaRtwo": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_full_1000.margin_gated_two_hop.delta@2"
+  },
+  "hotpotqafull1000margingatedtwohopWLT": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_full_1000.margin_gated_two_hop.wins_losses_ties@2"
+  },
+  "hotpotqafull1000bidirectionalorcorroboratedbridgeDeltaRtwo": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_full_1000.bidirectional_or_corroborated_bridge.delta@2"
+  },
+  "hotpotqafull1000bidirectionalorcorroboratedbridgeWLT": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_full_1000.bidirectional_or_corroborated_bridge.wins_losses_ties@2"
+  },
+  "hotpotqafull1000degreecappedbridgeDeltaRtwo": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_full_1000.degree_capped_bridge.delta@2"
+  },
+  "hotpotqafull1000degreecappedbridgeWLT": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_full_1000.degree_capped_bridge.wins_losses_ties@2"
+  },
+  "hotpotqafull1000threehopDeltaRtwo": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_full_1000.three_hop.delta@2"
+  },
+  "hotpotqafull1000threehopWLT": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_full_1000.three_hop.wins_losses_ties@2"
+  },
+  "hotpotqafull1000calibratedDeltaRtwo": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_full_1000.calibrated.delta@2"
+  },
+  "hotpotqafull1000calibratedWLT": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.hotpotqa_full_1000.calibrated.wins_losses_ties@2"
+  },
+  "2wikidev500bgeDeltaRtwo": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.2wiki_dev_500.bge.delta@2"
+  },
+  "2wikidev500bgeWLT": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.2wiki_dev_500.bge.wins_losses_ties@2"
+  },
+  "2wikidev500onehopbodyDeltaRtwo": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.2wiki_dev_500.one_hop_body.delta@2"
+  },
+  "2wikidev500onehopbodyWLT": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.2wiki_dev_500.one_hop_body.wins_losses_ties@2"
+  },
+  "2wikidev500onehoptitleDeltaRtwo": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.2wiki_dev_500.one_hop_title.delta@2"
+  },
+  "2wikidev500onehoptitleWLT": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.2wiki_dev_500.one_hop_title.wins_losses_ties@2"
+  },
+  "2wikidev500twohopcombinedDeltaRtwo": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.2wiki_dev_500.two_hop_combined.delta@2"
+  },
+  "2wikidev500twohopcombinedWLT": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.2wiki_dev_500.two_hop_combined.wins_losses_ties@2"
+  },
+  "2wikidev500pprqueryseededDeltaRtwo": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.2wiki_dev_500.ppr_query_seeded.delta@2"
+  },
+  "2wikidev500pprqueryseededWLT": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.2wiki_dev_500.ppr_query_seeded.wins_losses_ties@2"
+  },
+  "2wikidev500pprundirectedhybridDeltaRtwo": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.2wiki_dev_500.ppr_undirected_hybrid.delta@2"
+  },
+  "2wikidev500pprundirectedhybridWLT": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.2wiki_dev_500.ppr_undirected_hybrid.wins_losses_ties@2"
+  },
+  "2wikidev500pprdirectedhybridDeltaRtwo": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.2wiki_dev_500.ppr_directed_hybrid.delta@2"
+  },
+  "2wikidev500pprdirectedhybridWLT": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.2wiki_dev_500.ppr_directed_hybrid.wins_losses_ties@2"
+  },
+  "2wikidev500idfweightedDeltaRtwo": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.2wiki_dev_500.idf_weighted.delta@2"
+  },
+  "2wikidev500idfweightedWLT": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.2wiki_dev_500.idf_weighted.wins_losses_ties@2"
+  },
+  "2wikidev500seedweightedDeltaRtwo": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.2wiki_dev_500.seed_weighted.delta@2"
+  },
+  "2wikidev500seedweightedWLT": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.2wiki_dev_500.seed_weighted.wins_losses_ties@2"
+  },
+  "2wikidev500margingatedtwohopDeltaRtwo": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.2wiki_dev_500.margin_gated_two_hop.delta@2"
+  },
+  "2wikidev500margingatedtwohopWLT": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.2wiki_dev_500.margin_gated_two_hop.wins_losses_ties@2"
+  },
+  "2wikidev500bidirectionalorcorroboratedbridgeDeltaRtwo": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.2wiki_dev_500.bidirectional_or_corroborated_bridge.delta@2"
+  },
+  "2wikidev500bidirectionalorcorroboratedbridgeWLT": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.2wiki_dev_500.bidirectional_or_corroborated_bridge.wins_losses_ties@2"
+  },
+  "2wikidev500degreecappedbridgeDeltaRtwo": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.2wiki_dev_500.degree_capped_bridge.delta@2"
+  },
+  "2wikidev500degreecappedbridgeWLT": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.2wiki_dev_500.degree_capped_bridge.wins_losses_ties@2"
+  },
+  "2wikidev500threehopDeltaRtwo": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.2wiki_dev_500.three_hop.delta@2"
+  },
+  "2wikidev500threehopWLT": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.2wiki_dev_500.three_hop.wins_losses_ties@2"
+  },
+  "2wikidev500calibratedDeltaRtwo": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.2wiki_dev_500.calibrated.delta@2"
+  },
+  "2wikidev500calibratedWLT": {
+    "source": "results/graph_baselines.json",
+    "json_path": "splits.2wiki_dev_500.calibrated.wins_losses_ties@2"
+  },
+  "HotpotFullRtwo": {
+    "source": "results/graph_baselines.json",
+    "json_path": "parity_assertions.hotpotqa_full.recall@2"
+  },
+  "TwoWikiDevRtwo": {
+    "source": "results/graph_baselines.json",
+    "json_path": "parity_assertions.2wiki_dev500.recall@2"
+  },
+  "HotpotFullLossCount": {
+    "source": "results/two_hop_diagnostics.json",
+    "json_path": "taxonomies.hotpotqa_full_1000.loss_count"
+  },
+  "TwoWikiLossCount": {
+    "source": "results/two_hop_diagnostics.json",
+    "json_path": "taxonomies.2wiki_dev_500.loss_count"
+  },
+  "HotpotFullSeedOracleRtwo": {
+    "source": "results/two_hop_diagnostics.json",
+    "json_path": "taxonomies.hotpotqa_full_1000.seed_set_oracle_recall.2"
+  },
+  "TwoWikiSeedOracleRtwo": {
+    "source": "results/two_hop_diagnostics.json",
+    "json_path": "taxonomies.2wiki_dev_500.seed_set_oracle_recall.2"
+  },
+  "PendingTwoWikiHeldout": {
+    "source": "PENDING",
+    "json_path": "HPC"
+  },
+  "PendingTwoWikiFull": {
+    "source": "PENDING",
+    "json_path": "HPC"
+  },
+  "PendingSharedCrossEncoder": {
+    "source": "PENDING",
+    "json_path": "HPC"
+  },
+  "PendingQAReaderEM": {
+    "source": "PENDING",
+    "json_path": "HPC"
+  },
+  "PendingQAReaderF1": {
+    "source": "PENDING",
+    "json_path": "HPC"
+  }
+}

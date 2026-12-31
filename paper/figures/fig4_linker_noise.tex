@@ -1,0 +1,12 @@
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[name=drop,title={Entity Dropout},xlabel={$p$},ylabel={R@2},grid=major]
+\addplot coordinates {(0,0) (0.5,0)};
+\end{axis}
+\begin{axis}[name=inject,at={(drop.east)},anchor=west,title={False-Positive Injection},xlabel={$p$},grid=major]
+\addplot coordinates {(0,0) (0.5,0)};
+\end{axis}
+\end{tikzpicture}
+\caption{Linker noise robustness.}
+\end{figure}
