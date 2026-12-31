@@ -1,0 +1,36 @@
+\begin{table}[t]
+\centering
+\small
+\caption{Shared-pool BM25 R@2 on HotpotQA.}
+\begin{tabular}{lrrrr}
+\toprule
+Method & $K=10$ & $K=20$ & $K=50$ & $K=100$ \\
+\midrule
+BM25 & 0.5575 & 0.5575 & 0.5575 & 0.5575 \\
+Two-hop combined & 0.6255 & 0.6440 & 0.6565 & 0.6625 \\
+RM3 lexical PRF & 0.5580 & 0.5580 & 0.5575 & 0.5570 \\
+Entity PRF body & 0.5540 & 0.5525 & 0.5515 & 0.5520 \\
+Directed PPR hybrid & 0.5630 & 0.5640 & 0.5625 & 0.5630 \\
+Seed-weighted $\beta=.15$ & 0.5945 & 0.6075 & 0.6155 & 0.6190 \\
+Seed-weighted $\beta=.30$ & 0.6270 & 0.6460 & 0.6585 & 0.6650 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{table}[t]
+\centering
+\small
+\caption{Shared-pool BM25 R@2 on 2Wiki.}
+\begin{tabular}{lrrrr}
+\toprule
+Method & $K=10$ & $K=20$ & $K=50$ & $K=100$ \\
+\midrule
+BM25 & 0.5290 & 0.5290 & 0.5290 & 0.5290 \\
+Two-hop combined & 0.6040 & 0.6145 & 0.6275 & 0.6310 \\
+RM3 lexical PRF & 0.5280 & 0.5290 & 0.5290 & 0.5290 \\
+Entity PRF body & 0.5365 & 0.5355 & 0.5355 & 0.5365 \\
+Directed PPR hybrid & 0.5300 & 0.5300 & 0.5300 & 0.5300 \\
+Seed-weighted $\beta=.15$ & 0.5720 & 0.5800 & 0.5830 & 0.5840 \\
+Seed-weighted $\beta=.30$ & 0.6025 & 0.6140 & 0.6275 & 0.6315 \\
+\bottomrule
+\end{tabular}
+\end{table}

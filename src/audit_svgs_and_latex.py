@@ -90,7 +90,15 @@ def audit_latex(path: Path):
     issues = []
     text = path.read_text(encoding="utf-8")
     depth = 0
-    for char in text:
+    for index, char in enumerate(text):
+        if char in "{}":
+            backslashes = 0
+            cursor = index - 1
+            while cursor >= 0 and text[cursor] == "\\":
+                backslashes += 1
+                cursor -= 1
+            if backslashes % 2:
+                continue
         if char == "{":
             depth += 1
         elif char == "}":
@@ -99,17 +107,40 @@ def audit_latex(path: Path):
                 issues.append(f"{path.name}: negative brace depth")
     if depth != 0:
         issues.append(f"{path.name}: unbalanced braces")
-    starts = re.findall(r"\\begin\{([^}]+)\}", text)
-    ends = re.findall(r"\\end\{([^}]+)\}", text)
-    if sorted(starts) != sorted(ends):
-        issues.append(f"{path.name}: mismatched begin/end environments")
-    for tabular in re.findall(r"\\begin\{tabular\}(?:\[[^\]]+\])?\{[^}]*\}(.*?)\\end\{tabular\}", text, re.S):
-        for line in tabular.splitlines():
-            if "&" not in line or line.strip().startswith("\\"):
+    code = "\n".join(re.sub(r"(?<!\\)%.*", "", line) for line in text.splitlines())
+    stack = []
+    for match in re.finditer(r"\\(begin|end)\{([^}]+)\}", code):
+        action, environment = match.groups()
+        if action == "begin":
+            stack.append(environment)
+        elif not stack or stack.pop() != environment:
+            issues.append(f"{path.name}: mismatched begin/end environment {environment}")
+    if stack:
+        issues.append(f"{path.name}: unclosed environments {', '.join(stack)}")
+
+    pattern = re.compile(
+        r"\\begin\{(tabular|longtable)\}(?:\[[^\]]+\])?"
+        r"\{((?:[^{}]|\{[^{}]*\})*)\}(.*?)\\end\{\1\}",
+        re.S,
+    )
+    for environment, column_spec, body in pattern.findall(code):
+        normalized_spec = re.sub(r"@\{[^{}]*\}", "", column_spec)
+        columns = re.findall(
+            r"(?:[lcr]|[pmb]\s*\{[^{}]*\})", normalized_spec
+        )
+        if not columns:
+            issues.append(f"{path.name}: cannot determine {environment} column count")
+            continue
+        for line in body.splitlines():
+            row = line.strip()
+            if "&" not in row:
                 continue
-            count = len(line.split("&"))
-            if count != len(re.findall(r"&", line)) + 1:
-                issues.append(f"{path.name}: tabular row parse issue")
+            cells = len(re.findall(r"(?<!\\)&", row)) + 1
+            if cells != len(columns):
+                issues.append(
+                    f"{path.name}: {environment} row has {cells} cells; "
+                    f"column spec has {len(columns)}"
+                )
     return issues
 
 
@@ -125,20 +156,37 @@ def main():
     manifest_path = PAPER / "paper_metrics_manifest.json"
     manifest = json.loads(manifest_path.read_text(encoding="utf-8")) if manifest_path.exists() else {}
     macros_text = (PAPER / "macros.tex").read_text(encoding="utf-8") if (PAPER / "macros.tex").exists() else ""
-    used_macros = set(re.findall(r"\\([A-Za-z][A-Za-z0-9]*)", (PAPER / "main.tex").read_text(encoding="utf-8")))
+    paper_source = "\n".join(
+        (PAPER / name).read_text(encoding="utf-8")
+        for name in ("main.tex", "appendix.tex")
+    )
+    used_macros = set(re.findall(r"\\([A-Za-z][A-Za-z0-9]*)", paper_source))
     defined_macros = set(re.findall(r"\\newcommand\{\\([A-Za-z][A-Za-z0-9]*)\}", macros_text))
     stale = sorted(defined_macros - set(manifest))
-    undefined = sorted(macro for macro in used_macros if macro not in defined_macros and macro not in {
+    ignored_macros = {
         "documentclass", "usepackage", "input", "begin", "end", "title", "author", "maketitle",
-        "textsc", "emph", "operatorname", "section", "appendix", "caption", "bibliography",
-        "includegraphics", "toprule", "midrule", "bottomrule", "multicolumn",
-        "pgfplotsset",
-        "beta", "PendingHPC",
-    })
+        "textsc", "texttt", "emph", "operatorname", "section", "paragraph",
+        "appendix", "caption", "bibliography", "includegraphics", "toprule",
+        "midrule", "bottomrule", "multicolumn", "pgfplotsset", "beta",
+        "label", "Require", "Ensure", "State", "For", "EndFor", "Return",
+        "centering", "small", "endhead", "endfirsthead", "gets", "in",
+        "land", "notin", "cdot", "ldots", "linewidth", "mathrm",
+        "gamma", "scriptsize",
+    }
+    undefined = sorted(
+        macro for macro in used_macros
+        if macro not in defined_macros and macro not in ignored_macros
+    )
+    unmanifested_used = sorted((used_macros & defined_macros) - set(manifest))
     if stale:
         issues.extend([f"macros.tex: stale macro {name}" for name in stale])
     if undefined:
-        issues.extend([f"main.tex: undefined custom macro {name}" for name in undefined])
+        issues.extend([f"paper source: undefined custom macro {name}" for name in undefined])
+    if unmanifested_used:
+        issues.extend([
+            f"paper source: used macro {name} has no manifest entry"
+            for name in unmanifested_used
+        ])
 
     compiler = shutil.which("pdflatex") or shutil.which("tectonic")
     compile_status = "not-installed"

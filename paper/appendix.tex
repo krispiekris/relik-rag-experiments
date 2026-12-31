@@ -1,0 +1,666 @@
+\section{Hyperparameter Grids and Cross-Validation}
+The cross-validation grids are those used for the reported five-fold tuning; the independent dense-sensitivity grid is listed separately. Each fold selects parameters on the other folds and evaluates on its held-out fold.
+\begin{table}[ht]
+\centering
+\small
+\caption{Cross-validation candidate grids and independent sensitivity grid.}
+\begin{tabular}{lp{0.78\linewidth}}
+\toprule
+Method & Candidate values \\ 
+\midrule
+Two-hop combined & $seed\_k\in \{1,2,3\}, \ \beta \in \{0.05,0.10,0.15,0.20,0.25,0.30\}$ \\
+Seed-weighted & $\beta \in \{0.10,0.15,0.20\}, \ w_2 \in \{0,0.15,0.25,0.40,0.50,0.75\}$ \\
+Sensitivity sweep & $seed\_k\in \{1, 2, 3\},\ \beta=0.00:0.01:0.30$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{table}[ht]
+\centering
+\scriptsize
+\caption{Full baseline and diagnostic tuning spaces, with validation-selected settings.}
+\begin{tabular}{p{0.16\linewidth}p{0.47\linewidth}p{0.29\linewidth}}
+\toprule
+Tuning group & Candidate space & Selected or fixed settings \\
+\midrule
+Directed PPR & $d\in \{0.5, 0.7, 0.85\},\ \gamma\in \{0.01, 0.02, 0.05, 0.1, 0.15, 0.2, 0.3\}$ & $d=0.8500,\ \gamma=0.3000$ \\
+Undirected PPR & $d\in \{0.5, 0.7, 0.85\},\ \gamma\in \{0.01, 0.02, 0.05, 0.1, 0.15, 0.2, 0.3\}$ & $d=0.7000,\ \gamma=0.0500$ \\
+IDF bridge & $\beta\in \{0.05, 0.1, 0.15, 0.2, 0.25, 0.3\}$ & $\beta=0.1500$ \\
+Seed-weighted & $\beta\in \{0.1, 0.15, 0.2\},\ w_2\in \{0, 0.15, 0.25, 0.4, 0.5, 0.75\}$ & $\beta=0.1500,\ w_2=0.1500$ \\
+Three-hop & $\beta_2\in \{0.05, 0.1, 0.15, 0.2, 0.25, 0.3\},\ \beta_3\in \{0.05, 0.1, 0.15\},\ constrained\in \{True, False\}$ & $\beta_2=0.1500,\ \beta_3=0.0500$ \\
+Calibration & modes: \{raw_additive, zscore, minmax, rrf\}; $\beta\in \{0.05, 0.1, 0.15, 0.2, 0.25, 0.3\}$ for normalized modes & minmax, $\beta=0.3000$ \\
+RM3 lexical PRF & fixed configuration & \texttt{fb\_docs}=2, \texttt{fb\_terms}=20, \texttt{gamma\_rm3}=0.11, \texttt{lambda\_rm3}=0.5 \\
+Locked combined ranker & fixed validation-tuned configuration & $seed\_k=2,\ \beta=0.1500$ (selected on HotpotQA val\_500) \\
+Offline bridge sweep defaults & $\beta\in \{0, 0.01, 0.025, 0.05, 0.075, 0.1, 0.15, 0.2, 0.3, 0.5\}$ & CPU sweep; seed count configurable \\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{table}[ht]
+\centering
+\caption{Selected parameters for each HotpotQA five-fold run.}
+\begin{tabular}{rrrrr}
+\toprule
+Fold & Two-hop $seed\_k$ & Two-hop $\beta$ & Seed-weighted $\beta$ & $w_2$ \\
+\midrule
+1 & 1 & 0.2000 & 0.2000 & 0.1500 \\
+2 & 1 & 0.2500 & 0.2000 & 0.1500 \\
+3 & 1 & 0.2000 & 0.2000 & 0.1500 \\
+4 & 1 & 0.2000 & 0.2000 & 0.1500 \\
+5 & 1 & 0.2000 & 0.2000 & 0.1500 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\paragraph{Sensitivity grid.} The sensitivity sweep is reported separately from the locked test configuration; its complete grid is listed above.
+\section{Complete Two-Hop Failure Taxonomy}
+\begin{table}[ht]
+\centering
+\caption{BGE-loss and all-imperfect query counts with the seed-set oracle ceiling.}
+\begin{tabular}{lrrr}
+\toprule
+Split & BGE-loss queries & Imperfect queries & Seed-set oracle R@2 \\
+\midrule
+HotpotQA full & \HotpotHeldoutTwoHopLossCount & \HotpotFullImperfectCount & \HotpotHeldoutSeedOracleRtwo \\
+2Wiki dev & \TwoWikiDevTwoHopLossCount & \TwoWikiDevImperfectCount & \TwoWikiDevSeedOracleRtwo \\
+\bottomrule
+\end{tabular}
+\end{table}
+The following listing contains every query ID in the BGE-loss set and in the complete imperfect set, grouped by the diagnostic category assigned in the JSON.
+\begin{longtable}{p{0.17\linewidth}p{0.20\linewidth}p{0.27\linewidth}p{0.28\linewidth}}
+\caption{Complete query-level taxonomy records.}\\
+\toprule
+Split & Query set & Failure category & Query ID \\
+\midrule
+\endfirsthead
+\toprule
+Split & Query set & Failure category & Query ID \\
+\midrule
+\endhead
+HotpotQA full & BGE-loss & distractor bridge displacement & \texttt{5a8133725542995ce29dcbdb} \\
+HotpotQA full & BGE-loss & distractor bridge displacement & \texttt{5a828c8355429966c78a6a50} \\
+HotpotQA full & BGE-loss & distractor bridge displacement & \texttt{5ae4a3265542995ad6573de5} \\
+HotpotQA full & BGE-loss & distractor bridge displacement & \texttt{5a8574945542997b5ce3fffb} \\
+HotpotQA full & BGE-loss & distractor bridge displacement & \texttt{5adffe7155429906c02daa9e} \\
+HotpotQA full & BGE-loss & distractor bridge displacement & \texttt{5ab6ba245542995eadef007f} \\
+HotpotQA full & BGE-loss & distractor bridge displacement & \texttt{5ac02e31554299294b218f3f} \\
+HotpotQA full & BGE-loss & distractor bridge displacement & \texttt{5ac1795f5542994ab5c67d5f} \\
+HotpotQA full & BGE-loss & distractor bridge displacement & \texttt{5ae497f15542995ad6573db8} \\
+HotpotQA full & BGE-loss & distractor bridge displacement & \texttt{5ae6f2a7554299572ea5464a} \\
+HotpotQA full & BGE-loss & distractor bridge displacement & \texttt{5ac01bb8554299012d1db5a6} \\
+HotpotQA full & BGE-loss & distractor bridge displacement & \texttt{5a85ab905542994c784ddb35} \\
+HotpotQA full & BGE-loss & distractor bridge displacement & \texttt{5a7f5c9f55429969796c1a0f} \\
+HotpotQA full & BGE-loss & distractor bridge displacement & \texttt{5a8b3af455429971feec467b} \\
+HotpotQA full & BGE-loss & distractor bridge displacement & \texttt{5a82fe5055429966c78a6ad3} \\
+HotpotQA full & BGE-loss & distractor bridge displacement & \texttt{5ab7f7465542993667794071} \\
+HotpotQA full & BGE-loss & distractor bridge displacement & \texttt{5ae31bbd55429928c42395fc} \\
+HotpotQA full & BGE-loss & distractor bridge displacement & \texttt{5a8b4ec155429949d91db53f} \\
+HotpotQA full & BGE-loss & distractor bridge displacement & \texttt{5abebbe65542997719eab59d} \\
+HotpotQA full & BGE-loss & distractor bridge displacement & \texttt{5a7af32e55429931da12c99c} \\
+HotpotQA full & BGE-loss & distractor bridge displacement & \texttt{5ab474135542991751b4d77b} \\
+HotpotQA full & BGE-loss & distractor bridge displacement & \texttt{5ae6069c55429929b0807a67} \\
+HotpotQA full & BGE-loss & distractor bridge displacement & \texttt{5a8e2ba05542995085b373b8} \\
+HotpotQA full & BGE-loss & distractor bridge displacement & \texttt{5a84574455429933447460e6} \\
+HotpotQA full & BGE-loss & distractor bridge displacement & \texttt{5ae21937554299234fd043d3} \\
+HotpotQA full & BGE-loss & distractor bridge displacement & \texttt{5a722fae55429971e9dc9343} \\
+HotpotQA full & BGE-loss & distractor bridge displacement & \texttt{5ab576dc5542997d4ad1f13d} \\
+HotpotQA full & BGE-loss & distractor bridge displacement & \texttt{5adf17f95542995ec70e8f6c} \\
+HotpotQA full & BGE-loss & distractor bridge displacement & \texttt{5ab840e255429934fafe6d3b} \\
+HotpotQA full & BGE-loss & distractor bridge displacement & \texttt{5a73b2cb55429908901be31a} \\
+HotpotQA full & BGE-loss & distractor bridge displacement & \texttt{5ae686535542996d980e7bdc} \\
+HotpotQA full & BGE-loss & distractor bridge displacement & \texttt{5ae4d8475542993aec5ec0e0} \\
+HotpotQA full & BGE-loss & distractor bridge displacement & \texttt{5a721dfd55429971e9dc928b} \\
+HotpotQA full & BGE-loss & distractor bridge displacement & \texttt{5a73cad5554299623ed4ac5e} \\
+HotpotQA full & BGE-loss & distractor bridge displacement & \texttt{5ae1389655429901ffe4ae05} \\
+HotpotQA full & BGE-loss & distractor bridge displacement & \texttt{5a71095e5542994082a3e4f3} \\
+HotpotQA full & BGE-loss & distractor bridge displacement & \texttt{5a8a2d2155429930ff3c0cdc} \\
+HotpotQA full & BGE-loss & missing gold bridge link & \texttt{5a8b57f25542995d1e6f1371} \\
+HotpotQA full & BGE-loss & missing gold bridge link & \texttt{5a7166395542994082a3e814} \\
+HotpotQA full & BGE-loss & missing gold bridge link & \texttt{5abbf698554299114383a0b5} \\
+HotpotQA full & BGE-loss & missing gold bridge link & \texttt{5a85eed75542996432c5713b} \\
+HotpotQA full & BGE-loss & missing gold bridge link & \texttt{5ac32b565542995ef918c154} \\
+HotpotQA full & BGE-loss & missing gold bridge link & \texttt{5ab2c5e255429916697740ba} \\
+HotpotQA full & BGE-loss & missing gold bridge link & \texttt{5ae819ac55429952e35eaa16} \\
+HotpotQA full & BGE-loss & missing gold bridge link & \texttt{5a73a7c755429978a71e9068} \\
+HotpotQA full & BGE-loss & missing gold bridge link & \texttt{5abf10b75542997719eab659} \\
+HotpotQA full & BGE-loss & missing gold bridge link & \texttt{5ae3205c55429928c423961e} \\
+HotpotQA full & BGE-loss & missing gold bridge link & \texttt{5a8c5c6f554299653c1aa04d} \\
+HotpotQA full & BGE-loss & missing gold bridge link & \texttt{5ade99295542992fa25da7d8} \\
+HotpotQA full & BGE-loss & missing gold bridge link & \texttt{5aba14195542994dbf0198a9} \\
+HotpotQA full & BGE-loss & missing gold bridge link & \texttt{5a711c535542994082a3e59b} \\
+HotpotQA full & BGE-loss & missing gold bridge link & \texttt{5ab639e65542995eadeeff7f} \\
+HotpotQA full & BGE-loss & missing gold bridge link & \texttt{5a88a42f554299206df2b317} \\
+HotpotQA full & BGE-loss & missing gold bridge link & \texttt{5ae164685542997b2ef7d1cb} \\
+HotpotQA full & BGE-loss & missing gold bridge link & \texttt{5a77d65055429949eeb29f7b} \\
+HotpotQA full & BGE-loss & missing gold bridge link & \texttt{5a8d50fb55429941ae14dfa2} \\
+HotpotQA full & BGE-loss & missing gold bridge link & \texttt{5a79c9c05542994bb94570a5} \\
+HotpotQA full & BGE-loss & missing gold bridge link & \texttt{5ae0d5335542990adbacf674} \\
+HotpotQA full & BGE-loss & missing gold bridge link & \texttt{5a8f47a55542997ba9cb3219} \\
+HotpotQA full & All imperfect (R@2<1) & distractor bridge displacement & \texttt{5adddccd5542997dc7907069} \\
+HotpotQA full & All imperfect (R@2<1) & distractor bridge displacement & \texttt{5ae4a3265542995ad6573de5} \\
+HotpotQA full & All imperfect (R@2<1) & distractor bridge displacement & \texttt{5abf63f15542997ec76fd3ea} \\
+HotpotQA full & All imperfect (R@2<1) & distractor bridge displacement & \texttt{5a7d54165542995f4f402256} \\
+HotpotQA full & All imperfect (R@2<1) & distractor bridge displacement & \texttt{5a8979f4554299669944a52e} \\
+HotpotQA full & All imperfect (R@2<1) & distractor bridge displacement & \texttt{5ae2dd2055429928c423950d} \\
+HotpotQA full & All imperfect (R@2<1) & distractor bridge displacement & \texttt{5a80b3a9554299485f5986cc} \\
+HotpotQA full & All imperfect (R@2<1) & distractor bridge displacement & \texttt{5abd01205542992ac4f3819b} \\
+HotpotQA full & All imperfect (R@2<1) & distractor bridge displacement & \texttt{5a87d8215542994775f60800} \\
+HotpotQA full & All imperfect (R@2<1) & distractor bridge displacement & \texttt{5ab6ba245542995eadef007f} \\
+HotpotQA full & All imperfect (R@2<1) & distractor bridge displacement & \texttt{5a8eea4a5542990e94052bb7} \\
+HotpotQA full & All imperfect (R@2<1) & distractor bridge displacement & \texttt{5ae0aaf455429945ae959401} \\
+HotpotQA full & All imperfect (R@2<1) & distractor bridge displacement & \texttt{5ac02e31554299294b218f3f} \\
+HotpotQA full & All imperfect (R@2<1) & distractor bridge displacement & \texttt{5adf58f15542993a75d264d2} \\
+HotpotQA full & All imperfect (R@2<1) & distractor bridge displacement & \texttt{5ac1795f5542994ab5c67d5f} \\
+HotpotQA full & All imperfect (R@2<1) & distractor bridge displacement & \texttt{5ae497f15542995ad6573db8} \\
+HotpotQA full & All imperfect (R@2<1) & distractor bridge displacement & \texttt{5ae6f2a7554299572ea5464a} \\
+HotpotQA full & All imperfect (R@2<1) & distractor bridge displacement & \texttt{5a8ee4315542990e94052ba7} \\
+HotpotQA full & All imperfect (R@2<1) & distractor bridge displacement & \texttt{5a7f5c9f55429969796c1a0f} \\
+HotpotQA full & All imperfect (R@2<1) & distractor bridge displacement & \texttt{5ab808ea5542991d3222380e} \\
+HotpotQA full & All imperfect (R@2<1) & distractor bridge displacement & \texttt{5a760faa5542994ccc9186a8} \\
+HotpotQA full & All imperfect (R@2<1) & distractor bridge displacement & \texttt{5a85dfcc5542994775f60673} \\
+HotpotQA full & All imperfect (R@2<1) & distractor bridge displacement & \texttt{5a837d9a554299123d8c213e} \\
+HotpotQA full & All imperfect (R@2<1) & distractor bridge displacement & \texttt{5a7a014a5542996c55b2dccf} \\
+HotpotQA full & All imperfect (R@2<1) & distractor bridge displacement & \texttt{5ade0fb95542997545bbbe39} \\
+HotpotQA full & All imperfect (R@2<1) & distractor bridge displacement & \texttt{5a7634f155429976ec32bd6b} \\
+HotpotQA full & All imperfect (R@2<1) & distractor bridge displacement & \texttt{5a8b3af455429971feec467b} \\
+HotpotQA full & All imperfect (R@2<1) & distractor bridge displacement & \texttt{5ab811e95542995dae37ea22} \\
+HotpotQA full & All imperfect (R@2<1) & distractor bridge displacement & \texttt{5a80541d5542996402f6a4d2} \\
+HotpotQA full & All imperfect (R@2<1) & distractor bridge displacement & \texttt{5a7e1ad155429965cec5ea66} \\
+HotpotQA full & All imperfect (R@2<1) & distractor bridge displacement & \texttt{5ae3f2395542995ad6573cc6} \\
+HotpotQA full & All imperfect (R@2<1) & distractor bridge displacement & \texttt{5a82fe5055429966c78a6ad3} \\
+HotpotQA full & All imperfect (R@2<1) & distractor bridge displacement & \texttt{5ababbe9554299232ef4a38a} \\
+HotpotQA full & All imperfect (R@2<1) & distractor bridge displacement & \texttt{5ae236da5542994d89d5b397} \\
+HotpotQA full & All imperfect (R@2<1) & distractor bridge displacement & \texttt{5ab266b5554299340b5254b4} \\
+HotpotQA full & All imperfect (R@2<1) & distractor bridge displacement & \texttt{5a8b4ec155429949d91db53f} \\
+HotpotQA full & All imperfect (R@2<1) & distractor bridge displacement & \texttt{5abaf6865542996cc5e49f3c} \\
+HotpotQA full & All imperfect (R@2<1) & distractor bridge displacement & \texttt{5abebbe65542997719eab59d} \\
+HotpotQA full & All imperfect (R@2<1) & distractor bridge displacement & \texttt{5a72ba165542992359bc318a} \\
+HotpotQA full & All imperfect (R@2<1) & distractor bridge displacement & \texttt{5ac240ef55429951e9e684ef} \\
+HotpotQA full & All imperfect (R@2<1) & distractor bridge displacement & \texttt{5ae320a95542991a06ce992e} \\
+HotpotQA full & All imperfect (R@2<1) & distractor bridge displacement & \texttt{5ab474135542991751b4d77b} \\
+HotpotQA full & All imperfect (R@2<1) & distractor bridge displacement & \texttt{5a7571095542992d0ec05f97} \\
+HotpotQA full & All imperfect (R@2<1) & distractor bridge displacement & \texttt{5ae6069c55429929b0807a67} \\
+HotpotQA full & All imperfect (R@2<1) & distractor bridge displacement & \texttt{5ae21937554299234fd043d3} \\
+HotpotQA full & All imperfect (R@2<1) & distractor bridge displacement & \texttt{5a722fae55429971e9dc9343} \\
+HotpotQA full & All imperfect (R@2<1) & distractor bridge displacement & \texttt{5ab576dc5542997d4ad1f13d} \\
+HotpotQA full & All imperfect (R@2<1) & distractor bridge displacement & \texttt{5a86399e5542994775f60733} \\
+HotpotQA full & All imperfect (R@2<1) & distractor bridge displacement & \texttt{5a84c0765542991dd0999dd9} \\
+HotpotQA full & All imperfect (R@2<1) & distractor bridge displacement & \texttt{5adf17f95542995ec70e8f6c} \\
+HotpotQA full & All imperfect (R@2<1) & distractor bridge displacement & \texttt{5a83411655429966c78a6b5d} \\
+HotpotQA full & All imperfect (R@2<1) & distractor bridge displacement & \texttt{5ae834e95542997ec272776a} \\
+HotpotQA full & All imperfect (R@2<1) & distractor bridge displacement & \texttt{5abd516a5542992ac4f3825c} \\
+HotpotQA full & All imperfect (R@2<1) & distractor bridge displacement & \texttt{5ab840e255429934fafe6d3b} \\
+HotpotQA full & All imperfect (R@2<1) & distractor bridge displacement & \texttt{5ae1e6d95542997283cd22c3} \\
+HotpotQA full & All imperfect (R@2<1) & distractor bridge displacement & \texttt{5ae13bca55429901ffe4ae17} \\
+HotpotQA full & All imperfect (R@2<1) & distractor bridge displacement & \texttt{5a721dfd55429971e9dc928b} \\
+HotpotQA full & All imperfect (R@2<1) & distractor bridge displacement & \texttt{5a77a41a5542997042120ab9} \\
+HotpotQA full & All imperfect (R@2<1) & distractor bridge displacement & \texttt{5a73cad5554299623ed4ac5e} \\
+HotpotQA full & All imperfect (R@2<1) & distractor bridge displacement & \texttt{5ae1389655429901ffe4ae05} \\
+HotpotQA full & All imperfect (R@2<1) & distractor bridge displacement & \texttt{5ae6b6065542991bbc976168} \\
+HotpotQA full & All imperfect (R@2<1) & distractor bridge displacement & \texttt{5a71095e5542994082a3e4f3} \\
+HotpotQA full & All imperfect (R@2<1) & distractor bridge displacement & \texttt{5a88fa9e5542993b751ca8de} \\
+HotpotQA full & All imperfect (R@2<1) & insufficient beta margin & \texttt{5a7e05ba5542995f4f402392} \\
+HotpotQA full & All imperfect (R@2<1) & insufficient beta margin & \texttt{5ae4f3c455429960a22e0221} \\
+HotpotQA full & All imperfect (R@2<1) & insufficient beta margin & \texttt{5ae5691055429960a22e02f3} \\
+HotpotQA full & All imperfect (R@2<1) & insufficient beta margin & \texttt{5a8ec7cc5542995a26add518} \\
+HotpotQA full & All imperfect (R@2<1) & insufficient beta margin & \texttt{5ab5cd4f554299488d4d9a31} \\
+HotpotQA full & All imperfect (R@2<1) & insufficient beta margin & \texttt{5a7b81715542997c3ec971d4} \\
+HotpotQA full & All imperfect (R@2<1) & insufficient beta margin & \texttt{5a76f5b155429972597f1400} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5a8b57f25542995d1e6f1371} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5a7166395542994082a3e814} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5ab6d09255429954757d337d} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5a8133725542995ce29dcbdb} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5a722b8655429971e9dc9329} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5a828c8355429966c78a6a50} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5a8a3e745542996c9b8d5e70} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5ab859a955429934fafe6d7b} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5add61d65542995b365fab21} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5abbf698554299114383a0b5} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5a87c13f5542996e4f30890c} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5adc53f75542996e6852530a} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5a8b20335542996c9b8d5fb3} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5a77152355429966f1a36c2e} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5ae7ba7a5542993210983f12} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5ae37c765542992f92d822d4} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5a713ea95542994082a3e6e4} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5ae5736e5542990ba0bbb2b3} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5ae005b555429942ec259bec} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5a835478554299123d8c20ed} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5ae53b545542990ba0bbb23c} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5a85eed75542996432c5713b} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5ac32b565542995ef918c154} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5abc8d75554299700f9d7900} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5ab978855542996be2020512} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5ae63dad55429929b0807afe} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5a7dcc775542990b8f503ab5} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5ae0006755429925eb1afbd3} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5ae305df5542992decbdcdc3} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5a8574945542997b5ce3fffb} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5a80071f5542992bc0c4a684} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5a7a230e5542996a35c170ee} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5ab2a186554299295394677b} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5adffe7155429906c02daa9e} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5a713a5a5542994082a3e6a9} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5ae52c0f5542992663a4f12e} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5ab7f0015542992aa3b8c88b} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5ac547525542993e66e822a3} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5a7b3f4d5542992d025e67bb} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5a74c85055429916b0164218} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5ab2c5e255429916697740ba} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5abcfc365542993a06baf9d6} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5a8ee6915542990e94052bad} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5abba4855542993f40c73b68} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5ae819ac55429952e35eaa16} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5ae74fc45542997b22f6a6b4} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5ade69e455429975fa854ec5} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5ab47d765542991751b4d78f} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5a7ed2c655429930675135e5} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5ac3e0f7554299194317388b} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5a7d19d85542995ed0d165e8} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5a791a97554299148911f9f2} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5adf3e355542993a75d26440} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5a7a5b3a5542996c55b2dd71} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5a7a3a945542996a35c17147} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5ae4c49a5542995dadf24400} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5a85cead5542991dd0999ea9} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5a73a7c755429978a71e9068} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5ab31864554299233954ff06} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5abe239355429976d4830a7d} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5ab7f97a5542991d322237ef} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5a7caae75542996dd594b971} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5ac01bb8554299012d1db5a6} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5ae048a255429924de1b708e} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5ae628f55542995703ce8b32} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5a90580655429933b8a204ef} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5a88e605554299206df2b39c} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5add67915542992200553af8} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5a8cb288554299585d9e3726} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5a76387d554299109176e6ba} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5a85ab905542994c784ddb35} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5a83aaeb5542996488c2e483} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5a8b770f5542995d1e6f13a7} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5ae3dc205542992f92d823a1} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5a7f6eab5542992097ad2f66} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5a72c6f65542994cef4bc402} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5adbe1a7554299438c868cc3} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5ac038db554299294b218f57} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5a77309d55429972597f1487} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5ab7bae95542993667793ff4} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5a7c9f325542990527d554e6} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5a8f69b55542997ba9cb324f} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5a85c3a15542992a431d1b97} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5a8d02cc554299441c6b9fb6} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5a88f9555542995153361214} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5a874ce15542996432c57256} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5ade42b55542992fa25da717} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5ae4c2b95542995dadf243ef} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5abf10b75542997719eab659} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5add564a5542990dbb2f7e38} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5adddd075542992200553b71} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5add405f5542992c1e3a2581} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5a78f59755429970f5fffdf7} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5a8b78775542997f31a41d3d} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5a8f05b1554299458435d517} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5ab7bbbf55429928e1fe38bf} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5a8af28555429951533613b5} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5ae789615542997ec2727695} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5a7757215542993569682d58} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5adda7585542997dc790700c} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5abd6bf055429933744ab7c8} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5adfd2f255429925eb1afaa5} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5a84873e5542997175ce1eec} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5ab92e02554299753720f775} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5ab58f9a554299488d4d99da} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5a7ad9865542995eb53be8aa} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5ac19d4c55429963665198bb} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5ab7c87d55429928e1fe38de} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5abdd08d5542991f6610604c} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5a7c53a855429935c91b515d} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5ac279345542990b17b153b0} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5ae3d8415542992f92d8239a} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5a88a19a5542997e5c09a64b} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5a8ca7d4554299240d9c21b8} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5a7ec90055429934daa2fc66} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5ae09ce855429924de1b7113} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5abaf4535542996cc5e49f35} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5a798f8c5542994bb9457023} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5add63845542992ae4cec541} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5ae3205c55429928c423961e} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5a8b4a5f55429949d91db531} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5a8c5c6f554299653c1aa04d} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5a7319e755429901807daf86} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5ade99295542992fa25da7d8} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5a70f1685542994082a3e40f} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5ab7f7465542993667794071} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5a888fe6554299206df2b2f7} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5ab865235542992aa3b8c8db} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5ae531a95542990ba0bbb1fc} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5adebea1554299728e26c7b6} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5ae31bbd55429928c42395fc} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5ae6795855429908198fa5e4} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5ab5ec0a5542997d4ad1f250} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5a72a9ab5542992359bc315a} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5a848b5c5542997175ce1ef2} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5a7cdd6b55429909bec76858} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5a8b3fe85542995d1e6f1323} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5abc0bea554299658360040d} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5ab5e9865542992aa134a3db} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5ac440385542997ea680ca4e} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5ab3eeb5554299233954fff4} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5aba14195542994dbf0198a9} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5a81ca835542990a1d231ebd} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5ac2efd65542990b17b154c7} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5a7af32e55429931da12c99c} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5a8752955542994775f607d1} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5abd552555429933744ab776} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5ae60db1554299546bf83041} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5a8b81bc55429949d91db5b8} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5a7766b15542993569682d7e} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5ac1a3fa5542991316484b7d} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5a711c535542994082a3e59b} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5ab639e65542995eadeeff7f} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5ae18d615542997283cd2229} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5a8e2ba05542995085b373b8} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5a7c6b6655429935c91b519a} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5a84574455429933447460e6} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5a82e25555429954d2e2ebbf} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5ab42b8955429942dd415ea6} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5a88a42f554299206df2b317} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5a86113355429960ec39b618} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5a7af4cd55429931da12c9a6} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5a7d9bc65542990b8f5039cb} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5a7e04b05542995f4f40238a} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5ae164685542997b2ef7d1cb} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5a802e135542992bc0c4a6c7} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5abe2b0155429976d4830a83} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5ab40e1c5542996a3a969f00} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5ac5101455429924173fb592} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5ab91f98554299753720f70d} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5ae6371155429929b0807af1} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5ab67bf255429954757d32f5} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5a77d65055429949eeb29f7b} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5a8887a055429938390d3f72} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5a7a1b845542990783324e5f} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5a7363ec5542991f29ee2dd7} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5a8d50fb55429941ae14dfa2} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5a733c925542991f9a20c6b7} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5adbf2805542994650320c15} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5a73b2cb55429908901be31a} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5ae686535542996d980e7bdc} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5ae4d8475542993aec5ec0e0} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5a82fcbd55429954d2e2ebe8} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5a84b4005542991dd0999d99} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5a8cca64554299653c1aa125} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5a7631cd5542994ccc91870c} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5adcc3ed5542994d58a2f6c4} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5a875154554299211dda2be7} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5ac26b7f55429951e9e685ae} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5adc9b7a5542994d58a2f679} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5ac0641f554299294b218fbe} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5a8bc03d5542996e8ac88a0b} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5ab8869155429916710eb081} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5adde17f5542992200553b87} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5a8347d65542996488c2e3f6} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5a79c9c05542994bb94570a5} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5ae0d5335542990adbacf674} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5a7daad55542995f4f4022b7} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5a8f47a55542997ba9cb3219} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5abb11c15542992ccd8e7ef8} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5ab38cdd5542992ade7c6de2} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5a7a33205542996a35c1712f} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5ae383e15542992f92d822fb} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5a8a2d2155429930ff3c0cdc} \\
+HotpotQA full & All imperfect (R@2<1) & missing gold bridge link & \texttt{5ab322b1554299194fa93570} \\
+HotpotQA full & All imperfect (R@2<1) & seed missed 1-hop gold & \texttt{5ab3b0bf5542992ade7c6e39} \\
+HotpotQA full & All imperfect (R@2<1) & seed missed 1-hop gold & \texttt{5a8e1027554299653c1aa15f} \\
+HotpotQA full & All imperfect (R@2<1) & seed missed 1-hop gold & \texttt{5ae5aba0554299546bf82f17} \\
+HotpotQA full & All imperfect (R@2<1) & seed missed 1-hop gold & \texttt{5a7d61775542991319bc93b9} \\
+HotpotQA full & All imperfect (R@2<1) & seed missed 1-hop gold & \texttt{5a77c1505542997042120b1b} \\
+HotpotQA full & All imperfect (R@2<1) & seed missed 1-hop gold & \texttt{5ae0a59a55429945ae9593e2} \\
+HotpotQA full & All imperfect (R@2<1) & seed missed 1-hop gold & \texttt{5a7625c7554299109176e668} \\
+HotpotQA full & All imperfect (R@2<1) & seed missed 1-hop gold & \texttt{5ae0bae555429906c02dab08} \\
+HotpotQA full & All imperfect (R@2<1) & seed missed 1-hop gold & \texttt{5add673e5542992ae4cec54d} \\
+HotpotQA full & All imperfect (R@2<1) & seed missed 1-hop gold & \texttt{5ae057fd55429945ae959328} \\
+HotpotQA full & All imperfect (R@2<1) & seed missed 1-hop gold & \texttt{5a75f79555429976ec32bcca} \\
+HotpotQA full & All imperfect (R@2<1) & seed missed 1-hop gold & \texttt{5a7bae20554299294a54aa96} \\
+HotpotQA full & All imperfect (R@2<1) & seed missed 1-hop gold & \texttt{5abaf3195542996cc5e49f2c} \\
+HotpotQA full & All imperfect (R@2<1) & seed missed 1-hop gold & \texttt{5a87ab9b5542996e4f3088c2} \\
+HotpotQA full & All imperfect (R@2<1) & seed missed 1-hop gold & \texttt{5ade51b45542997c77adedf4} \\
+HotpotQA full & All imperfect (R@2<1) & seed missed 1-hop gold & \texttt{5a7a46605542994f819ef1ad} \\
+HotpotQA full & All imperfect (R@2<1) & seed missed 1-hop gold & \texttt{5ae1801955429901ffe4aec4} \\
+HotpotQA full & All imperfect (R@2<1) & seed missed 1-hop gold & \texttt{5a77a65b5542992a6e59df57} \\
+HotpotQA full & All imperfect (R@2<1) & seed missed 1-hop gold & \texttt{5a81ebee554299676cceb16d} \\
+HotpotQA full & All imperfect (R@2<1) & seed missed 1-hop gold & \texttt{5ab48c325542996a3a969f93} \\
+HotpotQA full & All imperfect (R@2<1) & seed missed 1-hop gold & \texttt{5abcc96c5542996583600492} \\
+HotpotQA full & All imperfect (R@2<1) & seed missed 1-hop gold & \texttt{5ab4475c5542996a3a969f6c} \\
+HotpotQA full & All imperfect (R@2<1) & seed missed 1-hop gold & \texttt{5abd9c2355429924427fd06c} \\
+HotpotQA full & All imperfect (R@2<1) & seed missed 1-hop gold & \texttt{5abbc58455429931dba14502} \\
+HotpotQA full & All imperfect (R@2<1) & seed missed 1-hop gold & \texttt{5a861fa75542994775f60706} \\
+HotpotQA full & All imperfect (R@2<1) & seed missed 1-hop gold & \texttt{5ab438395542990594ba9bb9} \\
+HotpotQA full & All imperfect (R@2<1) & seed missed 1-hop gold & \texttt{5add98985542990dbb2f7e82} \\
+HotpotQA full & All imperfect (R@2<1) & seed missed 1-hop gold & \texttt{5adf62d05542992d7e9f932d} \\
+HotpotQA full & All imperfect (R@2<1) & seed missed 1-hop gold & \texttt{5ae1b2b9554299422ee99684} \\
+HotpotQA full & All imperfect (R@2<1) & seed missed 1-hop gold & \texttt{5ae10a5b55429920d52342a0} \\
+HotpotQA full & All imperfect (R@2<1) & seed missed 1-hop gold & \texttt{5a7a978555429941d65f26db} \\
+HotpotQA full & All imperfect (R@2<1) & seed missed 1-hop gold & \texttt{5ac1bff05542994ab5c67dfc} \\
+HotpotQA full & All imperfect (R@2<1) & seed missed 1-hop gold & \texttt{5ab2b8fe5542991669774070} \\
+HotpotQA full & All imperfect (R@2<1) & seed missed 1-hop gold & \texttt{5a901f735542990a98493591} \\
+HotpotQA full & All imperfect (R@2<1) & seed missed 1-hop gold & \texttt{5ac29cf8554299218029dac2} \\
+HotpotQA full & All imperfect (R@2<1) & seed missed 1-hop gold & \texttt{5ae479745542996836b02cb1} \\
+HotpotQA full & All imperfect (R@2<1) & seed missed 1-hop gold & \texttt{5ae0b2f25542993d6555ec1c} \\
+HotpotQA full & All imperfect (R@2<1) & seed missed 1-hop gold & \texttt{5a7f62405542992e7d278cf0} \\
+HotpotQA full & All imperfect (R@2<1) & seed missed 1-hop gold & \texttt{5abb8aaf5542993f40c73b1c} \\
+2Wiki dev & BGE-loss & distractor bridge displacement & \texttt{8d18786e086a11ebbd5fac1f6bf848b6} \\
+2Wiki dev & BGE-loss & distractor bridge displacement & \texttt{4c6a905e088311ebbd6dac1f6bf848b6} \\
+2Wiki dev & BGE-loss & distractor bridge displacement & \texttt{1eeb91060bde11eba7f7acde48001122} \\
+2Wiki dev & BGE-loss & distractor bridge displacement & \texttt{f1ff478c089011ebbd72ac1f6bf848b6} \\
+2Wiki dev & BGE-loss & distractor bridge displacement & \texttt{048fa24c089711ebbd76ac1f6bf848b6} \\
+2Wiki dev & BGE-loss & distractor bridge displacement & \texttt{9d9306cc08c511ebbd8fac1f6bf848b6} \\
+2Wiki dev & BGE-loss & distractor bridge displacement & \texttt{7412a35808e211ebbda4ac1f6bf848b6} \\
+2Wiki dev & BGE-loss & distractor bridge displacement & \texttt{6590ada60bdb11eba7f7acde48001122} \\
+2Wiki dev & BGE-loss & distractor bridge displacement & \texttt{400c2be80bde11eba7f7acde48001122} \\
+2Wiki dev & BGE-loss & distractor bridge displacement & \texttt{299505620baf11ebab90acde48001122} \\
+2Wiki dev & BGE-loss & distractor bridge displacement & \texttt{683beb180bb011ebab90acde48001122} \\
+2Wiki dev & BGE-loss & distractor bridge displacement & \texttt{b8310aea0bdd11eba7f7acde48001122} \\
+2Wiki dev & BGE-loss & distractor bridge displacement & \texttt{0910eaa909b711ebbdb0ac1f6bf848b6} \\
+2Wiki dev & BGE-loss & distractor bridge displacement & \texttt{95ab4cac0bdc11eba7f7acde48001122} \\
+2Wiki dev & BGE-loss & distractor bridge displacement & \texttt{c168561d08e611ebbda5ac1f6bf848b6} \\
+2Wiki dev & BGE-loss & missing gold bridge link & \texttt{d879b26208ad11ebbd83ac1f6bf848b6} \\
+2Wiki dev & BGE-loss & missing gold bridge link & \texttt{455067d8093611ebbdaeac1f6bf848b6} \\
+2Wiki dev & BGE-loss & missing gold bridge link & \texttt{a1fc7b00088211ebbd6dac1f6bf848b6} \\
+2Wiki dev & BGE-loss & missing gold bridge link & \texttt{5953e3b0091111ebbdadac1f6bf848b6} \\
+2Wiki dev & All imperfect (R@2<1) & distractor bridge displacement & \texttt{9509d38c0bdb11eba7f7acde48001122} \\
+2Wiki dev & All imperfect (R@2<1) & distractor bridge displacement & \texttt{1eeb91060bde11eba7f7acde48001122} \\
+2Wiki dev & All imperfect (R@2<1) & distractor bridge displacement & \texttt{3e6de09c0bd911eba7f7acde48001122} \\
+2Wiki dev & All imperfect (R@2<1) & distractor bridge displacement & \texttt{f1ff478c089011ebbd72ac1f6bf848b6} \\
+2Wiki dev & All imperfect (R@2<1) & distractor bridge displacement & \texttt{578a93720bde11eba7f7acde48001122} \\
+2Wiki dev & All imperfect (R@2<1) & distractor bridge displacement & \texttt{8f3eb43e0bdd11eba7f7acde48001122} \\
+2Wiki dev & All imperfect (R@2<1) & distractor bridge displacement & \texttt{77ebb3b80bdd11eba7f7acde48001122} \\
+2Wiki dev & All imperfect (R@2<1) & distractor bridge displacement & \texttt{44268f9c0bda11eba7f7acde48001122} \\
+2Wiki dev & All imperfect (R@2<1) & distractor bridge displacement & \texttt{ef2bc7a60bdd11eba7f7acde48001122} \\
+2Wiki dev & All imperfect (R@2<1) & distractor bridge displacement & \texttt{6590ada60bdb11eba7f7acde48001122} \\
+2Wiki dev & All imperfect (R@2<1) & distractor bridge displacement & \texttt{01eb3b100bde11eba7f7acde48001122} \\
+2Wiki dev & All imperfect (R@2<1) & distractor bridge displacement & \texttt{400c2be80bde11eba7f7acde48001122} \\
+2Wiki dev & All imperfect (R@2<1) & distractor bridge displacement & \texttt{1691ef940bdb11eba7f7acde48001122} \\
+2Wiki dev & All imperfect (R@2<1) & distractor bridge displacement & \texttt{bb3829b80baf11ebab90acde48001122} \\
+2Wiki dev & All imperfect (R@2<1) & distractor bridge displacement & \texttt{683beb180bb011ebab90acde48001122} \\
+2Wiki dev & All imperfect (R@2<1) & distractor bridge displacement & \texttt{6da7cd5a0bd911eba7f7acde48001122} \\
+2Wiki dev & All imperfect (R@2<1) & distractor bridge displacement & \texttt{b8310aea0bdd11eba7f7acde48001122} \\
+2Wiki dev & All imperfect (R@2<1) & distractor bridge displacement & \texttt{0c61cf140bde11eba7f7acde48001122} \\
+2Wiki dev & All imperfect (R@2<1) & distractor bridge displacement & \texttt{7757e42c0baf11ebab90acde48001122} \\
+2Wiki dev & All imperfect (R@2<1) & distractor bridge displacement & \texttt{0910eaa909b711ebbdb0ac1f6bf848b6} \\
+2Wiki dev & All imperfect (R@2<1) & distractor bridge displacement & \texttt{95ab4cac0bdc11eba7f7acde48001122} \\
+2Wiki dev & All imperfect (R@2<1) & distractor bridge displacement & \texttt{60402bf80bde11eba7f7acde48001122} \\
+2Wiki dev & All imperfect (R@2<1) & distractor bridge displacement & \texttt{4f160a1c0bdb11eba7f7acde48001122} \\
+2Wiki dev & All imperfect (R@2<1) & distractor bridge displacement & \texttt{f34f431e0bae11ebab90acde48001122} \\
+2Wiki dev & All imperfect (R@2<1) & insufficient beta margin & \texttt{f944a6ed086b11ebbd60ac1f6bf848b6} \\
+2Wiki dev & All imperfect (R@2<1) & insufficient beta margin & \texttt{ad8fdd6c08b511ebbd88ac1f6bf848b6} \\
+2Wiki dev & All imperfect (R@2<1) & insufficient beta margin & \texttt{d77302ce08b711ebbd88ac1f6bf848b6} \\
+2Wiki dev & All imperfect (R@2<1) & insufficient beta margin & \texttt{675bb53e0bdd11eba7f7acde48001122} \\
+2Wiki dev & All imperfect (R@2<1) & insufficient beta margin & \texttt{a05fbe7e08c311ebbd8dac1f6bf848b6} \\
+2Wiki dev & All imperfect (R@2<1) & insufficient beta margin & \texttt{4e0814b20bdb11eba7f7acde48001122} \\
+2Wiki dev & All imperfect (R@2<1) & insufficient beta margin & \texttt{e6bc400208d911ebbd9cac1f6bf848b6} \\
+2Wiki dev & All imperfect (R@2<1) & insufficient beta margin & \texttt{6450154e08e311ebbda4ac1f6bf848b6} \\
+2Wiki dev & All imperfect (R@2<1) & insufficient beta margin & \texttt{247c4c6c08d911ebbd9cac1f6bf848b6} \\
+2Wiki dev & All imperfect (R@2<1) & insufficient beta margin & \texttt{812068dd087e11ebbd6bac1f6bf848b6} \\
+2Wiki dev & All imperfect (R@2<1) & insufficient beta margin & \texttt{75b9df07089611ebbd76ac1f6bf848b6} \\
+2Wiki dev & All imperfect (R@2<1) & insufficient beta margin & \texttt{c0085d55088111ebbd6dac1f6bf848b6} \\
+2Wiki dev & All imperfect (R@2<1) & insufficient beta margin & \texttt{1fdc8f3e0bde11eba7f7acde48001122} \\
+2Wiki dev & All imperfect (R@2<1) & insufficient beta margin & \texttt{a37fc3a60bd911eba7f7acde48001122} \\
+2Wiki dev & All imperfect (R@2<1) & insufficient beta margin & \texttt{a57e2479089511ebbd75ac1f6bf848b6} \\
+2Wiki dev & All imperfect (R@2<1) & insufficient beta margin & \texttt{f68691d208bf11ebbd8aac1f6bf848b6} \\
+2Wiki dev & All imperfect (R@2<1) & insufficient beta margin & \texttt{364dcf3a08aa11ebbd80ac1f6bf848b6} \\
+2Wiki dev & All imperfect (R@2<1) & insufficient beta margin & \texttt{9310d4b4085b11ebbd5cac1f6bf848b6} \\
+2Wiki dev & All imperfect (R@2<1) & insufficient beta margin & \texttt{eec16bb008c011ebbd8aac1f6bf848b6} \\
+2Wiki dev & All imperfect (R@2<1) & insufficient beta margin & \texttt{77fc4f840bb011ebab90acde48001122} \\
+2Wiki dev & All imperfect (R@2<1) & insufficient beta margin & \texttt{051912f3086f11ebbd62ac1f6bf848b6} \\
+2Wiki dev & All imperfect (R@2<1) & insufficient beta margin & \texttt{aafde296089d11ebbd78ac1f6bf848b6} \\
+2Wiki dev & All imperfect (R@2<1) & insufficient beta margin & \texttt{40963ce2089711ebbd76ac1f6bf848b6} \\
+2Wiki dev & All imperfect (R@2<1) & insufficient beta margin & \texttt{8820c510086411ebbd5eac1f6bf848b6} \\
+2Wiki dev & All imperfect (R@2<1) & insufficient beta margin & \texttt{ee36f88c0bda11eba7f7acde48001122} \\
+2Wiki dev & All imperfect (R@2<1) & missing gold bridge link & \texttt{05a2dec4088811ebbd6eac1f6bf848b6} \\
+2Wiki dev & All imperfect (R@2<1) & missing gold bridge link & \texttt{4ed23bf80bda11eba7f7acde48001122} \\
+2Wiki dev & All imperfect (R@2<1) & missing gold bridge link & \texttt{f8378b9e08ab11ebbd82ac1f6bf848b6} \\
+2Wiki dev & All imperfect (R@2<1) & missing gold bridge link & \texttt{90934fd908dc11ebbd9cac1f6bf848b6} \\
+2Wiki dev & All imperfect (R@2<1) & missing gold bridge link & \texttt{8d18786e086a11ebbd5fac1f6bf848b6} \\
+2Wiki dev & All imperfect (R@2<1) & missing gold bridge link & \texttt{e28d440408ca11ebbd92ac1f6bf848b6} \\
+2Wiki dev & All imperfect (R@2<1) & missing gold bridge link & \texttt{a5e94ab0086711ebbd5eac1f6bf848b6} \\
+2Wiki dev & All imperfect (R@2<1) & missing gold bridge link & \texttt{d667e18f08d911ebbd9cac1f6bf848b6} \\
+2Wiki dev & All imperfect (R@2<1) & missing gold bridge link & \texttt{64efc0e908b211ebbd85ac1f6bf848b6} \\
+2Wiki dev & All imperfect (R@2<1) & missing gold bridge link & \texttt{4c6a905e088311ebbd6dac1f6bf848b6} \\
+2Wiki dev & All imperfect (R@2<1) & missing gold bridge link & \texttt{6b58975d08df11ebbda0ac1f6bf848b6} \\
+2Wiki dev & All imperfect (R@2<1) & missing gold bridge link & \texttt{f34d188608cb11ebbd93ac1f6bf848b6} \\
+2Wiki dev & All imperfect (R@2<1) & missing gold bridge link & \texttt{0788eaa40bde11eba7f7acde48001122} \\
+2Wiki dev & All imperfect (R@2<1) & missing gold bridge link & \texttt{27bdf22b08d111ebbd95ac1f6bf848b6} \\
+2Wiki dev & All imperfect (R@2<1) & missing gold bridge link & \texttt{ab69635e089811ebbd77ac1f6bf848b6} \\
+2Wiki dev & All imperfect (R@2<1) & missing gold bridge link & \texttt{252632880bde11eba7f7acde48001122} \\
+2Wiki dev & All imperfect (R@2<1) & missing gold bridge link & \texttt{2eb7969109b111ebbdb0ac1f6bf848b6} \\
+2Wiki dev & All imperfect (R@2<1) & missing gold bridge link & \texttt{90c88e1a0bdd11eba7f7acde48001122} \\
+2Wiki dev & All imperfect (R@2<1) & missing gold bridge link & \texttt{c26c16b5086611ebbd5eac1f6bf848b6} \\
+2Wiki dev & All imperfect (R@2<1) & missing gold bridge link & \texttt{fc3eadb408cc11ebbd93ac1f6bf848b6} \\
+2Wiki dev & All imperfect (R@2<1) & missing gold bridge link & \texttt{d318fb3c089111ebbd73ac1f6bf848b6} \\
+2Wiki dev & All imperfect (R@2<1) & missing gold bridge link & \texttt{8c273c580bdd11eba7f7acde48001122} \\
+2Wiki dev & All imperfect (R@2<1) & missing gold bridge link & \texttt{ce5bfc90086c11ebbd61ac1f6bf848b6} \\
+2Wiki dev & All imperfect (R@2<1) & missing gold bridge link & \texttt{dbf41c00086911ebbd5fac1f6bf848b6} \\
+2Wiki dev & All imperfect (R@2<1) & missing gold bridge link & \texttt{f058bf080bdd11eba7f7acde48001122} \\
+2Wiki dev & All imperfect (R@2<1) & missing gold bridge link & \texttt{5aafa7d60bde11eba7f7acde48001122} \\
+2Wiki dev & All imperfect (R@2<1) & missing gold bridge link & \texttt{048fa24c089711ebbd76ac1f6bf848b6} \\
+2Wiki dev & All imperfect (R@2<1) & missing gold bridge link & \texttt{87c2be8908ab11ebbd82ac1f6bf848b6} \\
+2Wiki dev & All imperfect (R@2<1) & missing gold bridge link & \texttt{c1bdec7a089c11ebbd78ac1f6bf848b6} \\
+2Wiki dev & All imperfect (R@2<1) & missing gold bridge link & \texttt{9d9306cc08c511ebbd8fac1f6bf848b6} \\
+2Wiki dev & All imperfect (R@2<1) & missing gold bridge link & \texttt{0c39da2e085811ebbd5aac1f6bf848b6} \\
+2Wiki dev & All imperfect (R@2<1) & missing gold bridge link & \texttt{534cb9fe0baf11ebab90acde48001122} \\
+2Wiki dev & All imperfect (R@2<1) & missing gold bridge link & \texttt{38da155f087511ebbd67ac1f6bf848b6} \\
+2Wiki dev & All imperfect (R@2<1) & missing gold bridge link & \texttt{1bf30a41086611ebbd5eac1f6bf848b6} \\
+2Wiki dev & All imperfect (R@2<1) & missing gold bridge link & \texttt{7412a35808e211ebbda4ac1f6bf848b6} \\
+2Wiki dev & All imperfect (R@2<1) & missing gold bridge link & \texttt{ab42b5c0085111ebbd58ac1f6bf848b6} \\
+2Wiki dev & All imperfect (R@2<1) & missing gold bridge link & \texttt{48137be00baf11ebab90acde48001122} \\
+2Wiki dev & All imperfect (R@2<1) & missing gold bridge link & \texttt{f742206e0bda11eba7f7acde48001122} \\
+2Wiki dev & All imperfect (R@2<1) & missing gold bridge link & \texttt{d23341a60bdd11eba7f7acde48001122} \\
+2Wiki dev & All imperfect (R@2<1) & missing gold bridge link & \texttt{5d0e755c0bde11eba7f7acde48001122} \\
+2Wiki dev & All imperfect (R@2<1) & missing gold bridge link & \texttt{80ae4ab1089011ebbd72ac1f6bf848b6} \\
+2Wiki dev & All imperfect (R@2<1) & missing gold bridge link & \texttt{4ebd4dc608c711ebbd91ac1f6bf848b6} \\
+2Wiki dev & All imperfect (R@2<1) & missing gold bridge link & \texttt{f9c02a8c085d11ebbd5cac1f6bf848b6} \\
+2Wiki dev & All imperfect (R@2<1) & missing gold bridge link & \texttt{d879b26208ad11ebbd83ac1f6bf848b6} \\
+2Wiki dev & All imperfect (R@2<1) & missing gold bridge link & \texttt{038d34e608d211ebbd95ac1f6bf848b6} \\
+2Wiki dev & All imperfect (R@2<1) & missing gold bridge link & \texttt{2751a4720bdc11eba7f7acde48001122} \\
+2Wiki dev & All imperfect (R@2<1) & missing gold bridge link & \texttt{a79d3abe0bdd11eba7f7acde48001122} \\
+2Wiki dev & All imperfect (R@2<1) & missing gold bridge link & \texttt{a902a9b8089311ebbd75ac1f6bf848b6} \\
+2Wiki dev & All imperfect (R@2<1) & missing gold bridge link & \texttt{d81d542a08be11ebbd8aac1f6bf848b6} \\
+2Wiki dev & All imperfect (R@2<1) & missing gold bridge link & \texttt{f1aecdec085f11ebbd5dac1f6bf848b6} \\
+2Wiki dev & All imperfect (R@2<1) & missing gold bridge link & \texttt{636a86b808d511ebbd98ac1f6bf848b6} \\
+2Wiki dev & All imperfect (R@2<1) & missing gold bridge link & \texttt{c4dfdd5608aa11ebbd80ac1f6bf848b6} \\
+2Wiki dev & All imperfect (R@2<1) & missing gold bridge link & \texttt{424c542a08bc11ebbd88ac1f6bf848b6} \\
+2Wiki dev & All imperfect (R@2<1) & missing gold bridge link & \texttt{d05e67b408c411ebbd8eac1f6bf848b6} \\
+2Wiki dev & All imperfect (R@2<1) & missing gold bridge link & \texttt{cd832ab808b311ebbd86ac1f6bf848b6} \\
+2Wiki dev & All imperfect (R@2<1) & missing gold bridge link & \texttt{9792990e087511ebbd67ac1f6bf848b6} \\
+2Wiki dev & All imperfect (R@2<1) & missing gold bridge link & \texttt{726d5adc08b211ebbd85ac1f6bf848b6} \\
+2Wiki dev & All imperfect (R@2<1) & missing gold bridge link & \texttt{e64a25b808ce11ebbd94ac1f6bf848b6} \\
+2Wiki dev & All imperfect (R@2<1) & missing gold bridge link & \texttt{2b42746a08cf11ebbd94ac1f6bf848b6} \\
+2Wiki dev & All imperfect (R@2<1) & missing gold bridge link & \texttt{3473b25e088411ebbd6dac1f6bf848b6} \\
+2Wiki dev & All imperfect (R@2<1) & missing gold bridge link & \texttt{1b38f1ce0bda11eba7f7acde48001122} \\
+2Wiki dev & All imperfect (R@2<1) & missing gold bridge link & \texttt{583a6e45085c11ebbd5cac1f6bf848b6} \\
+2Wiki dev & All imperfect (R@2<1) & missing gold bridge link & \texttt{89882b2b087611ebbd67ac1f6bf848b6} \\
+2Wiki dev & All imperfect (R@2<1) & missing gold bridge link & \texttt{455067d8093611ebbdaeac1f6bf848b6} \\
+2Wiki dev & All imperfect (R@2<1) & missing gold bridge link & \texttt{299505620baf11ebab90acde48001122} \\
+2Wiki dev & All imperfect (R@2<1) & missing gold bridge link & \texttt{a7ca20b008ae11ebbd83ac1f6bf848b6} \\
+2Wiki dev & All imperfect (R@2<1) & missing gold bridge link & \texttt{4d8ca1ee086111ebbd5dac1f6bf848b6} \\
+2Wiki dev & All imperfect (R@2<1) & missing gold bridge link & \texttt{ec02e327086c11ebbd61ac1f6bf848b6} \\
+2Wiki dev & All imperfect (R@2<1) & missing gold bridge link & \texttt{067fab3b094411ebbdaeac1f6bf848b6} \\
+2Wiki dev & All imperfect (R@2<1) & missing gold bridge link & \texttt{78c31f420bb011ebab90acde48001122} \\
+2Wiki dev & All imperfect (R@2<1) & missing gold bridge link & \texttt{c501397f094011ebbdaeac1f6bf848b6} \\
+2Wiki dev & All imperfect (R@2<1) & missing gold bridge link & \texttt{90a97f7308c011ebbd8aac1f6bf848b6} \\
+2Wiki dev & All imperfect (R@2<1) & missing gold bridge link & \texttt{fe8ae0a00bd911eba7f7acde48001122} \\
+2Wiki dev & All imperfect (R@2<1) & missing gold bridge link & \texttt{192b160e093311ebbdaeac1f6bf848b6} \\
+2Wiki dev & All imperfect (R@2<1) & missing gold bridge link & \texttt{d61c419e08dd11ebbd9eac1f6bf848b6} \\
+2Wiki dev & All imperfect (R@2<1) & missing gold bridge link & \texttt{a1a823e6086111ebbd5dac1f6bf848b6} \\
+2Wiki dev & All imperfect (R@2<1) & missing gold bridge link & \texttt{6071769808b111ebbd85ac1f6bf848b6} \\
+2Wiki dev & All imperfect (R@2<1) & missing gold bridge link & \texttt{90ecd947085e11ebbd5cac1f6bf848b6} \\
+2Wiki dev & All imperfect (R@2<1) & missing gold bridge link & \texttt{0c31825a08e111ebbda2ac1f6bf848b6} \\
+2Wiki dev & All imperfect (R@2<1) & missing gold bridge link & \texttt{5b6ac8b7096511ebbdafac1f6bf848b6} \\
+2Wiki dev & All imperfect (R@2<1) & missing gold bridge link & \texttt{1e87a6ce0bdd11eba7f7acde48001122} \\
+2Wiki dev & All imperfect (R@2<1) & missing gold bridge link & \texttt{b23bfc7c0baf11ebab90acde48001122} \\
+2Wiki dev & All imperfect (R@2<1) & missing gold bridge link & \texttt{0e3a8509085811ebbd5aac1f6bf848b6} \\
+2Wiki dev & All imperfect (R@2<1) & missing gold bridge link & \texttt{e4b38ee008df11ebbda1ac1f6bf848b6} \\
+2Wiki dev & All imperfect (R@2<1) & missing gold bridge link & \texttt{2067aa8e087211ebbd64ac1f6bf848b6} \\
+2Wiki dev & All imperfect (R@2<1) & missing gold bridge link & \texttt{1e22e65308a011ebbd78ac1f6bf848b6} \\
+2Wiki dev & All imperfect (R@2<1) & missing gold bridge link & \texttt{156da7e608fb11ebbdacac1f6bf848b6} \\
+2Wiki dev & All imperfect (R@2<1) & missing gold bridge link & \texttt{0d8d32bc089011ebbd72ac1f6bf848b6} \\
+2Wiki dev & All imperfect (R@2<1) & missing gold bridge link & \texttt{6183f251086a11ebbd5fac1f6bf848b6} \\
+2Wiki dev & All imperfect (R@2<1) & missing gold bridge link & \texttt{23a101880bdc11eba7f7acde48001122} \\
+2Wiki dev & All imperfect (R@2<1) & missing gold bridge link & \texttt{a8aabc74086311ebbd5eac1f6bf848b6} \\
+2Wiki dev & All imperfect (R@2<1) & missing gold bridge link & \texttt{307d1a700bde11eba7f7acde48001122} \\
+2Wiki dev & All imperfect (R@2<1) & missing gold bridge link & \texttt{ca9d9baf085811ebbd5bac1f6bf848b6} \\
+2Wiki dev & All imperfect (R@2<1) & missing gold bridge link & \texttt{c1aab4db094f11ebbdaeac1f6bf848b6} \\
+2Wiki dev & All imperfect (R@2<1) & missing gold bridge link & \texttt{6d05db1c0bd911eba7f7acde48001122} \\
+2Wiki dev & All imperfect (R@2<1) & missing gold bridge link & \texttt{2d6f4d5e0bb011ebab90acde48001122} \\
+2Wiki dev & All imperfect (R@2<1) & missing gold bridge link & \texttt{e1d2c3a708af11ebbd83ac1f6bf848b6} \\
+2Wiki dev & All imperfect (R@2<1) & missing gold bridge link & \texttt{480b4ea408ba11ebbd88ac1f6bf848b6} \\
+2Wiki dev & All imperfect (R@2<1) & missing gold bridge link & \texttt{0d485fb00bde11eba7f7acde48001122} \\
+2Wiki dev & All imperfect (R@2<1) & missing gold bridge link & \texttt{4ac03c47086911ebbd5eac1f6bf848b6} \\
+2Wiki dev & All imperfect (R@2<1) & missing gold bridge link & \texttt{27ba3c4d094011ebbdaeac1f6bf848b6} \\
+2Wiki dev & All imperfect (R@2<1) & missing gold bridge link & \texttt{8115d246087b11ebbd68ac1f6bf848b6} \\
+2Wiki dev & All imperfect (R@2<1) & missing gold bridge link & \texttt{c168561d08e611ebbda5ac1f6bf848b6} \\
+2Wiki dev & All imperfect (R@2<1) & missing gold bridge link & \texttt{70486e5808d111ebbd95ac1f6bf848b6} \\
+2Wiki dev & All imperfect (R@2<1) & missing gold bridge link & \texttt{4a08f0e80bdb11eba7f7acde48001122} \\
+2Wiki dev & All imperfect (R@2<1) & missing gold bridge link & \texttt{0e73737408ba11ebbd88ac1f6bf848b6} \\
+2Wiki dev & All imperfect (R@2<1) & missing gold bridge link & \texttt{a1fc7b00088211ebbd6dac1f6bf848b6} \\
+2Wiki dev & All imperfect (R@2<1) & missing gold bridge link & \texttt{aab9387408d111ebbd95ac1f6bf848b6} \\
+2Wiki dev & All imperfect (R@2<1) & missing gold bridge link & \texttt{bd9054fc0bdb11eba7f7acde48001122} \\
+2Wiki dev & All imperfect (R@2<1) & missing gold bridge link & \texttt{5953e3b0091111ebbdadac1f6bf848b6} \\
+2Wiki dev & All imperfect (R@2<1) & missing gold bridge link & \texttt{05b761f108e211ebbda3ac1f6bf848b6} \\
+2Wiki dev & All imperfect (R@2<1) & missing gold bridge link & \texttt{4412fe560bd911eba7f7acde48001122} \\
+2Wiki dev & All imperfect (R@2<1) & missing gold bridge link & \texttt{9480b52c08dc11ebbd9cac1f6bf848b6} \\
+2Wiki dev & All imperfect (R@2<1) & missing gold bridge link & \texttt{6c7506fa08a011ebbd78ac1f6bf848b6} \\
+2Wiki dev & All imperfect (R@2<1) & missing gold bridge link & \texttt{50ef9efe087d11ebbd6aac1f6bf848b6} \\
+2Wiki dev & All imperfect (R@2<1) & missing gold bridge link & \texttt{3450ecb008c511ebbd8eac1f6bf848b6} \\
+2Wiki dev & All imperfect (R@2<1) & missing gold bridge link & \texttt{a228b5dc084911ebbd55ac1f6bf848b6} \\
+2Wiki dev & All imperfect (R@2<1) & missing gold bridge link & \texttt{84d526bd088711ebbd6dac1f6bf848b6} \\
+2Wiki dev & All imperfect (R@2<1) & missing gold bridge link & \texttt{ddc7ba4608cd11ebbd93ac1f6bf848b6} \\
+2Wiki dev & All imperfect (R@2<1) & missing gold bridge link & \texttt{f0c2479f08cb11ebbd93ac1f6bf848b6} \\
+2Wiki dev & All imperfect (R@2<1) & missing gold bridge link & \texttt{0a795a4008a111ebbd78ac1f6bf848b6} \\
+2Wiki dev & All imperfect (R@2<1) & missing gold bridge link & \texttt{cceeda8a0bdc11eba7f7acde48001122} \\
+2Wiki dev & All imperfect (R@2<1) & missing gold bridge link & \texttt{f9de1f320bdd11eba7f7acde48001122} \\
+2Wiki dev & All imperfect (R@2<1) & missing gold bridge link & \texttt{4bf6888008ab11ebbd82ac1f6bf848b6} \\
+2Wiki dev & All imperfect (R@2<1) & missing gold bridge link & \texttt{e820bc480bae11ebab90acde48001122} \\
+2Wiki dev & All imperfect (R@2<1) & seed missed 1-hop gold & \texttt{74c011600bde11eba7f7acde48001122} \\
+2Wiki dev & All imperfect (R@2<1) & seed missed 1-hop gold & \texttt{09b7d46a0bda11eba7f7acde48001122} \\
+\bottomrule
+\end{longtable}
+\section{Qualitative Case Studies}
+All rows below are taken from the diagnostics output; triggering entities are the recorded normalized bridge entities, and a dash indicates no 2-hop trigger.
+\begin{longtable}{p{0.10\linewidth}p{0.12\linewidth}p{0.27\linewidth}p{0.11\linewidth}p{0.14\linewidth}p{0.12\linewidth}p{0.12\linewidth}}
+\caption{Complete qualitative case-study set and verified triggers.}\\
+\toprule
+Split & Case & Question & Triggering entity & Gold titles & BGE top-2 & Two-hop top-2 \\
+\midrule
+\endfirsthead
+\toprule
+Split & Case & Question & Triggering entity & Gold titles & BGE top-2 & Two-hop top-2 \\
+\midrule
+\endhead
+HotpotQA heldout & clean 2hop win & Who was the film which was Kim Dae-woo's directing debut about ? & forbidden quest & Forbidden Quest; Kim Dae-woo & Kim Dae-woo; Obsessed (2014 film) & Kim Dae-woo; Forbidden Quest \\
+HotpotQA heldout & rescued 1hop loss & The Duke Steps Out stars an actress who was ranked tenth on a list of greatest female Hollywood stars in what year? & not applicable & Joan Crawford; The Duke Steps Out & The Duke Steps Out; Joan Crawford & The Duke Steps Out; Joan Crawford \\
+HotpotQA heldout & representative 2hop failure & The Company They Keep is a book written by Diana Pavlac Glyer, who is a professor at a university in Azusa, California, that was founded in 1899, and is under the auspices of what religion? & diana pavlac glyer & Azusa Pacific University; The Company They Keep & The Company They Keep; Azusa Pacific University & Diana Pavlac Glyer; The Company They Keep \\
+2Wiki dev & clean 2hop win & Where was the director of film Silks And Satins born? & j. searle dawley & J. Searle Dawley; Silks and Satins & Silks and Satins; Clarence Handyside & Silks and Satins; J. Searle Dawley \\
+2Wiki dev & rescued 1hop loss & Are the bands The Lone Bellow and Xcrosscheckx, from the same country? & not applicable & The Lone Bellow; XCrosscheckx & The Lone Bellow; XCrosscheckx & The Lone Bellow; XCrosscheckx \\
+2Wiki dev & representative 2hop failure & Which film whose director is younger, Dagudu Moothalu or Port Of Seven Seas? & avan pithana? & Adurthi Subba Rao; Dagudu Moothalu; James Whale; Port of Seven Seas & Port of Seven Seas; Dagudu Moothalu & Dagudu Moothalu; Avan Pithana? \\
+\bottomrule
+\end{longtable}

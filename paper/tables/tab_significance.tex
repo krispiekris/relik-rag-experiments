@@ -1,12 +1,12 @@
 \begin{table}[t]
 \centering
-\caption{Paired significance against BGE.}
-\begin{tabular}{lrrrr}
+\caption{Paired significance against BGE; confidence intervals are for the R@2 delta.}
+\begin{tabular}{lrrr}
 \toprule
-Dataset & Method & R@2 & 95\% CI & Exact sign-test $p$ \\
+Dataset & Two-hop R@2 & 95\% CI for delta & Exact sign-test $p$ \\
 \midrule
-HotpotQA heldout & 2-Hop combined & 0.8230 & live JSON & live JSON \\
-2Wiki dev & 2-Hop combined & 0.8165 & live JSON & live JSON \\
+HotpotQA heldout & 0.8230 & [0.0450, 0.0900] & 1.13e-08 \\
+2Wiki dev & 0.8165 & [0.0940, 0.1360] & 5.46e-23 \\
 \bottomrule
 \end{tabular}
 \end{table}

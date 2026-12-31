@@ -1,15 +1,18 @@
 \begin{table}[t]
 \centering
-\caption{Graph and weighted baselines.}
-\begin{tabular}{lrrrr}
+\caption{PPR, PRF, and weighted baselines (R@2).}
+\begin{tabular}{lrr}
 \toprule
-Method & HotpotQA val & HotpotQA heldout & 2Wiki dev & Shared top-20 \\
+Method & HotpotQA heldout & 2Wiki dev \\
 \midrule
-BM25 & live & live & live & live \\
-BGE & 0.7410 & 0.7560 & 0.7015 & live \\
-PPR Hybrid & 0.7410 & 0.7560 & 0.7015 & live \\
-2-Hop Combined & 0.8270 & 0.8230 & 0.8165 & live \\
-Seed-Weighted & 0.8280 & 0.8320 & 0.8215 & live \\
+BGE & 0.7560 & 0.7015 \\
+Directed PPR hybrid & 0.7620 & 0.7025 \\
+Undirected PPR hybrid & 0.7470 & 0.7150 \\
+Query-seeded PPR & 0.6560 & 0.7265 \\
+RM3 lexical PRF & 0.7610 & 0.7075 \\
+Entity PRF body & 0.7200 & 0.7120 \\
+Two-hop combined & 0.8230 & 0.8165 \\
+Seed-weighted & 0.8320 & 0.8215 \\
 \bottomrule
 \end{tabular}
 \end{table}

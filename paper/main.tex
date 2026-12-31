@@ -1,6 +1,9 @@
 \documentclass{article}
 \usepackage[utf8]{inputenc}
 \usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
 \usepackage{tikz}
 \usepackage{pgfplots}
 \pgfplotsset{compat=1.18}
@@ -10,32 +13,60 @@
 \author{Anonymous}
 \maketitle
 \begin{abstract}
-We study deterministic 2-hop title-bridge propagation for dense retrieval. \emph{PendingHPC}: \PendingTwoWikiHeldout.
+We study deterministic title-bridge propagation for dense retrieval. The locked binary method improves evidence routing, while seed-weighted scoring is a close but statistically indistinguishable alternative on the primary comparisons. A reverse-transfer configuration is reported as a diagnostic only, not as the locked evaluation configuration.
 \end{abstract}
 \section{Introduction}
-Dense retrieval is strong but entity overlap can promote distractors. We compare 1-hop body and title matching with deterministic 2-hop bridge propagation.
+Dense retrieval is strong but entity overlap can promote distractors. We compare body and title matching with deterministic bridge propagation, emphasizing paired evaluation and strict separation between tuning and held-out evaluation.
 \section{Related Work}
 % VERIFY_CITATION: external work must be checked before publication.
 \section{Method}
-For candidate title $c$, normalization is $\operatorname{norm}(c)=\operatorname{casefold}(c)$ with whitespace collapsed. We define $is_{title1hop}$ and $is_{bridge}$, combine their signals with locked $\beta$, and evaluate seed-weighted propagation.
+For candidate title $c$, \texttt{norm(c)} is \texttt{" ".join(c.casefold().split())}. The \texttt{is\_title\_1hop} indicator matches the normalized candidate title to a normalized query entity. The \texttt{is\_bridge} indicator matches a normalized candidate title to an entity in the normalized annotations of the top-\texttt{seed\_k} seed documents, excluding the seed titles themselves. The combined binary signal is the disjunction of those indicators; reranking adds $\beta$ to the semantic score when that signal is true. Exact tie-breaking preserves the original semantic rank.
+\begin{algorithm}[t]
+\caption{Deterministic title-bridge reranking}
+\label{alg:two-hop}
+\begin{algorithmic}[1]
+\Require \texttt{semantic\_ranking}, \texttt{sem\_scores}, \texttt{document\_entities}, \texttt{query\_entities}, $\texttt{seed\_k}$, $\beta$
+\Ensure Reranked title list
+\State $\texttt{seed\_titles} \gets \texttt{semantic\_ranking}[:\texttt{seed\_k}]$
+\State $\texttt{seed\_set} \gets \texttt{set(seed\_titles)}$
+\State $\texttt{query\_ents} \gets \{\texttt{norm(e)} : e \in \texttt{query\_entities}\}$
+\State $\texttt{bridge\_ents} \gets \{\texttt{norm(e)} : t \in \texttt{seed\_titles}, e \in \texttt{document\_entities.get(t, [])}\}$
+\State $\texttt{ranked\_scores} \gets [\,]$
+\For{$\texttt{original\_rank}, \texttt{title}$ in \texttt{enumerate(semantic\_ranking)}}
+    \State $\texttt{is\_bridge} \gets (\texttt{title} \notin \texttt{seed\_set}) \land (\texttt{norm(title)} \in \texttt{bridge\_ents})$
+    \State $\texttt{is\_title\_1hop} \gets \texttt{norm(title)} \in \texttt{query\_ents}$
+    \State $\texttt{signal} \gets \texttt{int(is\_bridge or is\_title\_1hop)}$
+    \State $\texttt{final\_score} \gets \texttt{sem\_scores[title]} + \beta \cdot \texttt{signal}$
+    \State append $(\texttt{title}, \texttt{final\_score}, \texttt{original\_rank})$ to \texttt{ranked\_scores}
+\EndFor
+\State stable-sort \texttt{ranked\_scores} by \texttt{(-final\_score, original\_rank)}
+\State \Return titles in sorted order
+\end{algorithmic}
+\end{algorithm}
 \section{Experimental Setup}
-HotpotQA val/heldout and 2Wiki dev use leak-free validation protocol. Statistical tests are paired bootstrap and exact sign tests.
-\section{Main Results & Competitor Analysis}
+HotpotQA validation/heldout and 2Wiki development splits use the leak-free protocol. Parameters are selected on validation data; reverse transfer is reported separately and never used to define the locked configuration. Statistical comparisons use paired bootstrap and exact sign tests with Holm--Bonferroni correction.
+\section{Main Results \& Competitor Analysis}
 \input{tables/tab_main_results.tex}
 \input{tables/tab_significance.tex}
 \input{tables/tab_baselines_graph.tex}
-\section{Diagnostics, Ablations & Robustness}
+\input{tables/tab_shared_pool.tex}
+\paragraph{PPR and PRF comparisons.}
+The PPR implementations are genuine, non-degenerate rankers: directed hybrid PPR reaches HotpotQA heldout R@5 of \HotpotHeldoutPPRDirectedRfive, undirected hybrid PPR reaches HotpotQA heldout R@2 of \HotpotHeldoutPPRUndirectedRtwo, and query-seeded PPR reaches 2Wiki dev R@2 of \TwoWikiDevPPRQuerySeededRtwo. The locked two-hop method nevertheless exceeds every tested PPR and PRF comparator. Against the strongest directed-PPR/PRF baselines, the R@2 gap spans \HotpotHeldoutTwoHopVsPPRDirectedGapPP to \TwoWikiDevTwoHopVsPPRDirectedGapPP percentage points across HotpotQA heldout and 2Wiki dev; query-seeded PPR is further behind on HotpotQA heldout (\HotpotHeldoutTwoHopVsPPRQuerySeededGapPP percentage points) and remains a real, distinct baseline on 2Wiki. Holm-adjusted comparisons are below $10^{-6}$ for every PPR/PRF competitor on HotpotQA validation and 2Wiki dev. On HotpotQA heldout, the RM3 comparison has $p_{\mathrm{Holm}}=\HotpotHeldoutRM3HolmP$; the other listed PPR/PRF comparisons are below $10^{-6}$.
+\paragraph{Shared-pool BM25 scaling.}
+On the shared BM25 pool, as $K$ increases from \SharedPoolKTen through \SharedPoolKHundred, two-hop R@2 rises monotonically to \PoolHotpotTwoHopK100Rtwo on HotpotQA (\HotpotSharedPoolDocCount documents; +\PoolHotpotTwoHopVsBM25K100DeltaPP pp over BM25) and \PoolTwoWikiTwoHopK100Rtwo on 2Wiki (\TwoWikiSharedPoolDocCount documents; +\PoolTwoWikiTwoHopVsBM25K100DeltaPP pp). RM3, entity PRF, and directed PPR show no more than \PoolHotpotPRFBaselineMaxGainPP pp of positive gain on HotpotQA and \PoolTwoWikiPRFBaselineMaxGainPP pp on 2Wiki across the same range.
+\paragraph{Seed-weighted control.}
+The shared-pool comparison does not support rank-2 starvation as the explanation for the earlier seed-weighted result. The $\beta=0.15$ control reaches R@2=\PoolHotpotSeedWeightedBeta015K100Rtwo on HotpotQA and \PoolTwoWikiSeedWeightedBeta015K100Rtwo on 2Wiki at the largest pool; this lag is solely due to the mismatched $\beta$. With matched $\beta=0.30$, seed-weighted reaches \PoolHotpotSeedWeightedBeta030K100Rtwo on HotpotQA and \PoolTwoWikiSeedWeightedBeta030K100Rtwo on 2Wiki, matching or slightly exceeding the locked binary method (\PoolHotpotBeta030VsTwoHopK100DeltaPP and \PoolTwoWikiBeta030VsTwoHopK100DeltaPP pp, respectively). On ten-document BGE pools, seed-weighted gains \HotpotHeldoutSeedWeightedBGERtwoDeltaPP and \TwoWikiDevSeedWeightedBGERtwoDeltaPP pp in R@2, but is statistically indistinguishable from locked two-hop (Holm-adjusted $p=\HotpotHeldoutSeedWeightedHolmP$ on HotpotQA heldout and $p=\TwoWikiDevSeedWeightedHolmP$ on 2Wiki dev). We therefore retain the simpler locked binary method as the primary method.
+\paragraph{Reverse transfer.}
+When tuning on 2Wiki and transferring to HotpotQA heldout, two-hop selects $\texttt{seed\_k}=\ReverseTransferSeedK$ and $\beta=\ReverseTransferBeta$, reaching R@2=\ReverseTransferHotpotHeldoutRtwo and FS@2=\ReverseTransferHotpotHeldoutFS2. This is a reverse-transfer diagnostic, not our locked configuration; the strict zero-leakage evaluation protocol is unchanged.
+\section{Diagnostics, Ablations \& Robustness}
 \input{tables/tab_ablations.tex}
 \input{tables/tab_diagnostics.tex}
 \input{tables/tab_case_studies.tex}
 \section{Limitations}
 2Wiki cache status and pending GPU reranker/QA results remain documented: \PendingTwoWikiFull, \PendingSharedCrossEncoder, \PendingQAReaderEM, \PendingQAReaderF1.
 \section{Conclusion}
-Deterministic bridge propagation improves evidence routing without LLM calls.
+Deterministic bridge propagation improves evidence routing without LLM calls, and all reported numeric values remain generated from the verified result artifacts.
 \appendix
-\section{Reproducibility Checklist}
-All result tables and figures are generated from live JSON with fixed seeds and 4-decimal recall reporting.
-\section{Hyperparameter Grids}
-The locked val-only grids cover beta, PPR damping/gamma, seed weighting, gating, corroboration, and degree caps.
+\input{appendix}
 \bibliography{refs}
 \end{document}

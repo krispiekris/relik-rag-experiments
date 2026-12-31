@@ -1,14 +1,14 @@
 \begin{table}[t]
 \centering
-\caption{Distractor-suppression ablations.}
+\caption{Distractor-suppression ablations (R@2).}
 \begin{tabular}{lrrr}
 \toprule
-Variant & val R@2 & heldout R@2 & 2Wiki R@2 \\
+Variant & HotpotQA val & HotpotQA heldout & 2Wiki dev \\
 \midrule
 Seed-weighted & 0.8280 & 0.8320 & 0.8215 \\
 Margin-gated & 0.8270 & 0.8260 & 0.8185 \\
 Corroborated bridge & 0.8120 & 0.8090 & 0.8000 \\
-Degree-capped & 0.8270 & 0.8220 & 0.8165 \\
+Degree-capped bridge & 0.8270 & 0.8220 & 0.8165 \\
 \bottomrule
 \end{tabular}
 \end{table}
