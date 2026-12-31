@@ -153,6 +153,15 @@ def main():
     for tex in tex_files:
         issues.extend(audit_latex(tex))
 
+    source_text = "\n".join(
+        (PAPER / name).read_text(encoding="utf-8")
+        for name in ("main.tex", "appendix.tex")
+    )
+    label_names = set(re.findall(r"\\label\{([^}]+)\}", source_text))
+    ref_names = set(re.findall(r"\\(?:ref|pageref)\{([^}]+)\}", source_text))
+    for ref_name in sorted(ref_names - label_names):
+        issues.append(f"paper source: unresolved \\\\ref {{{ref_name}}}")
+
     manifest_path = PAPER / "paper_metrics_manifest.json"
     manifest = json.loads(manifest_path.read_text(encoding="utf-8")) if manifest_path.exists() else {}
     macros_text = (PAPER / "macros.tex").read_text(encoding="utf-8") if (PAPER / "macros.tex").exists() else ""
@@ -171,7 +180,9 @@ def main():
         "label", "Require", "Ensure", "State", "For", "EndFor", "Return",
         "centering", "small", "endhead", "endfirsthead", "gets", "in",
         "land", "notin", "cdot", "ldots", "linewidth", "mathrm",
-        "gamma", "scriptsize",
+        "gamma", "scriptsize", "subsection", "bibliographystyle", "date",
+        "item", "mathbf", "vee", "lor", "bar", "log", "ref",
+        "alpha",
     }
     undefined = sorted(
         macro for macro in used_macros

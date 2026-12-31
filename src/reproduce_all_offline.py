@@ -59,10 +59,15 @@ def main():
         "src/generate_paper_figures.py",
         "src/build_paper_assets.py",
         "src/build_diagnostic_explorer.py",
+        "src/eval_stratification_and_hybrid_seeds.py",
+        "src/integrate_hpc_results.py",
         "src/audit_svgs_and_latex.py",
     ]
     for script in scripts:
-        run(["uv", "run", "python", script])
+        command = ["uv", "run", "python", script]
+        if script.endswith("integrate_hpc_results.py"):
+            command += ["--mode", "check"]
+        run(command)
 
     key_outputs = [
         ROOT/"results"/"graph_baselines.json",

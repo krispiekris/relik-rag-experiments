@@ -1,0 +1,25 @@
+\begin{figure}[t]
+\centering
+    \begin{tikzpicture}
+    \begin{axis}[name=strata,title={2Wiki full support by gold count},ybar,grid=major,
+    xlabel={Gold-count stratum},ylabel={FS@4}]
+\addplot coordinates {(1,0.7694) (2,0.1782)};
+\addplot coordinates {(1,0.9373) (2,0.5644)};
+\addplot coordinates {(1,0.9348) (2,0.3366)};
+\legend{BGE,Two-hop,Seed-weighted}
+    \end{axis}
+    \begin{axis}[name=adaptive,at={(strata.east)},anchor=west,title={Cross-pool R@2},
+    xlabel={Pool context},ylabel={R@2},ybar,grid=major,
+    xtick={1,2,3,4,5,6},
+    xticklabels={HotpotQA heldout,2Wiki dev,HotpotQA K20,HotpotQA K100,2Wiki K20,2Wiki K100}]
+\addplot coordinates {(1,0.8230) (2,0.8165) (3,0.6055) (4,0.6180) (5,0.5805) (6,0.5845)};
+\addplot coordinates {(1,0.8260) (2,0.8240) (3,0.6440) (4,0.6625) (5,0.6145) (6,0.6310)};
+\addplot coordinates {(1,0.8250) (2,0.8230) (3,0.6940) (4,0.6975) (5,0.6550) (6,0.6500)};
+\addplot coordinates {(1,0.8280) (2,0.8170) (3,0.6930) (4,0.7065) (5,0.6500) (6,0.6740)};
+\addplot coordinates {(1,0.8260) (2,0.8230) (3,0.6910) (4,0.6870) (5,0.6445) (6,0.6385)};
+\legend{Fixed beta=.15,Fixed beta=.30,Adaptive std,Adaptive range,Adaptive IQR}
+    \end{axis}
+    \end{tikzpicture}
+\caption{2Wiki gold-count full-support (FS@4) results and cross-pool R@2 for fixed beta controls and validation-locked adaptive beta.}
+\label{fig:stratification-adaptive}
+\end{figure}

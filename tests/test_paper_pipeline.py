@@ -54,7 +54,9 @@ class PaperPipelineTests(unittest.TestCase):
                    "EndFor", "Return", "toprule", "midrule", "bottomrule",
                    "centering", "small", "endhead", "endfirsthead", "gets", "in",
                    "land", "notin", "cdot", "ldots", "linewidth", "mathrm"}
-        ignored.update({"gamma", "scriptsize"})
+        ignored.update({"gamma", "scriptsize", "subsection", "bibliographystyle",
+                        "date", "item", "mathbf", "vee", "lor", "bar", "log",
+                        "ref", "includegraphics", "alpha"})
         undefined = sorted(refs - defs - ignored)
         self.assertEqual([], undefined)
         manifest = json.loads((ROOT / "paper" / "paper_metrics_manifest.json").read_text(encoding="utf-8"))

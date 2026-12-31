@@ -1,0 +1,42 @@
+\begin{table}[t]
+\centering
+\small
+\caption{Stratification and hybrid-seed diagnostics.}
+\label{tab:stratification}
+\begin{tabular}{llrrrr}
+\toprule
+Gold stratum & Method & R@2 & R@5 & FS@2 & FS@4 \\
+\midrule
+2-gold & first_stage & 0.7632 & 0.9223 & 0.5313 & 0.7694 \\
+2-gold & one_hop_title & 0.7794 & 0.9248 & 0.5589 & 0.7769 \\
+2-gold & rm3_lexical_prf & 0.7694 & 0.9248 & 0.5414 & 0.7769 \\
+2-gold & ppr_directed_hybrid & 0.7644 & 0.9411 & 0.5363 & 0.8471 \\
+2-gold & two_hop_combined & 0.9048 & 0.9799 & 0.8120 & 0.9373 \\
+2-gold & seed_weighted & 0.9098 & 0.9774 & 0.8221 & 0.9348 \\
+>2-gold & first_stage & 0.4579 & 0.7599 & 0.0000 & 0.1782 \\
+>2-gold & one_hop_title & 0.4851 & 0.7599 & 0.0000 & 0.1782 \\
+>2-gold & rm3_lexical_prf & 0.4629 & 0.7673 & 0.0000 & 0.1485 \\
+>2-gold & ppr_directed_hybrid & 0.4579 & 0.8267 & 0.0000 & 0.2574 \\
+>2-gold & two_hop_combined & 0.4678 & 0.9134 & 0.0000 & 0.5644 \\
+>2-gold & seed_weighted & 0.4728 & 0.8515 & 0.0000 & 0.3366 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{table}[t]
+\centering
+\small
+\caption{Cross-pool adaptive-beta R@2 with fixed-beta controls.}
+\label{tab:adaptive-beta-cross-pool}
+\begin{tabular}{lrrrrr}
+\toprule
+Target & Fixed $\beta=0.15$ & Fixed $\beta=0.30$ & Adaptive std & Adaptive range & Adaptive IQR \\
+\midrule
+hotpotqa heldout 500 & 0.8230 & 0.8260 & 0.8250 & 0.8280 & 0.8260 \\
+2wiki dev 500 & 0.8165 & 0.8240 & 0.8230 & 0.8170 & 0.8230 \\
+hotpotqa shared pool K20 & 0.6055 & 0.6440 & 0.6940 & 0.6930 & 0.6910 \\
+hotpotqa shared pool K100 & 0.6180 & 0.6625 & 0.6975 & 0.7065 & 0.6870 \\
+2wiki shared pool K20 & 0.5805 & 0.6145 & 0.6550 & 0.6500 & 0.6445 \\
+2wiki shared pool K100 & 0.5845 & 0.6310 & 0.6500 & 0.6740 & 0.6385 \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -433,6 +433,136 @@ xlabel={$\beta$},ylabel={seed $k$},view={0}{90},colormap/viridis]
 \end{figure}""")
 
 
+def fig9():
+    strat = load("stratification_and_hybrid.json")
+    lines = svg_header(width=1100, height=620)
+    lines.append('<text class="title" x="550" y="35" text-anchor="middle">2Wiki Stratification and Cross-Pool Adaptive Beta</text>')
+    strata = strat["2wiki_gold_count_strata"]
+    left_x, top_y, pw, ph = 75, 120, 330, 300
+    for i in range(5):
+        y = top_y + ph - i * ph / 4
+        lines.append(f'<line class="grid" x1="{left_x}" y1="{y:.1f}" x2="{left_x+pw}" y2="{y:.1f}"/>')
+        lines.append(f'<text class="tick" x="{left_x-10}" y="{y+4:.1f}" text-anchor="end">{i/4:.2f}</text>')
+    lines.append(f'<line class="axis" x1="{left_x}" y1="{top_y+ph}" x2="{left_x+pw}" y2="{top_y+ph}"/>')
+    lines.append(f'<line class="axis" x1="{left_x}" y1="{top_y}" x2="{left_x}" y2="{top_y+ph}"/>')
+    lines.append('<text class="label" x="240" y="82" text-anchor="middle">2Wiki full support by gold count (FS@4)</text>')
+    methods = ("first_stage", "two_hop_combined", "seed_weighted")
+    colors = ("#0072B2", "#D55E00", "#009E73")
+    names = ("2-gold", ">2-gold")
+    for si, name in enumerate(names):
+        center = left_x + (si + 0.5) * pw / 2
+        for mi, method in enumerate(methods):
+            value = strata[name][method]["FS@4"]
+            x = center - 30 + mi * 21
+            y = top_y + ph - value * ph
+            lines.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="16" height="{top_y+ph-y:.1f}" fill="{colors[mi]}"/>')
+        lines.append(f'<text class="tick" x="{center:.1f}" y="{top_y+ph+22}" text-anchor="middle">{esc(name)}</text>')
+    for mi, (method, color) in enumerate(zip(methods, colors)):
+        x = 70 + mi * 118
+        lines.append(f'<rect x="{x}" y="475" width="12" height="12" fill="{color}"/>')
+        label = {"first_stage": "BGE", "two_hop_combined": "Two-hop", "seed_weighted": "Seed-weighted"}[method]
+        lines.append(f'<text class="legend" x="{x+17}" y="486">{label}</text>')
+    lines.append('<text class="label" x="250" y="535" text-anchor="middle">Gold-count stratum</text>')
+
+    rx, ry, rw, rh = 520, 120, 530, 300
+    for i in range(5):
+        y = ry+i*rh/4
+        lines.append(f'<line class="grid" x1="{rx}" y1="{y:.1f}" x2="{rx+rw}" y2="{y:.1f}"/>')
+        lines.append(f'<text class="tick" x="{rx-10}" y="{y+4:.1f}" text-anchor="end">{i/4:.2f}</text>')
+    lines.append(f'<line class="axis" x1="{rx}" y1="{ry+rh}" x2="{rx+rw}" y2="{ry+rh}"/>')
+    lines.append(f'<line class="axis" x1="{rx}" y1="{ry}" x2="{rx}" y2="{ry+rh}"/>')
+    lines.append('<text class="label" x="785" y="82" text-anchor="middle">Cross-pool R@2: fixed controls vs adaptive</text>')
+    target_labels = {
+        "hotpotqa_heldout_500": "HP heldout",
+        "2wiki_dev_500": "2Wiki dev",
+        "hotpotqa_shared_pool_K20": "HP K20",
+        "hotpotqa_shared_pool_K100": "HP K100",
+        "2wiki_shared_pool_K20": "2W K20",
+        "2wiki_shared_pool_K100": "2W K100",
+    }
+    target_names = tuple(target_labels)
+    series = (
+        ("fixed_beta_0.15", "#0072B2"),
+        ("fixed_beta_0.30", "#56B4E9"),
+        ("std", "#D55E00"),
+        ("range", "#CC79A7"),
+        ("iqr", "#009E73"),
+    )
+    group_width = rw / len(target_names)
+    bar_width = 8
+    gap = 3
+    total_bar_width = len(series) * bar_width + (len(series) - 1) * gap
+    for target_i, target_name in enumerate(target_names):
+        center = rx + (target_i + 0.5) * group_width
+        for series_i, (method, color) in enumerate(series):
+            if method.startswith("fixed"):
+                row = strat["fixed_beta_controls"]["targets"][target_name][method]
+            else:
+                row = strat["adaptive_beta"][method]["targets"][target_name]["adaptive"]
+            value = row["R@2"]
+            x = center - total_bar_width / 2 + series_i * (bar_width + gap)
+            y = ry + rh - value * rh
+            lines.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="{bar_width}" height="{ry+rh-y:.1f}" fill="{color}"/>')
+        lines.append(f'<text class="tick" x="{center:.1f}" y="{ry+rh+22}" text-anchor="middle">{target_labels[target_name]}</text>')
+    legend_specs = (
+        ("Fixed .15", "#0072B2"),
+        ("Fixed .30", "#56B4E9"),
+        ("Adaptive std", "#D55E00"),
+        ("Adaptive range", "#CC79A7"),
+        ("Adaptive IQR", "#009E73"),
+    )
+    for i, (label, color) in enumerate(legend_specs):
+        x = 495 + i * 120
+        lines.append(f'<rect x="{x}" y="475" width="12" height="12" fill="{color}"/>')
+        lines.append(f'<text class="legend" x="{x+16}" y="486">{label}</text>')
+    lines.append('<text class="label" x="785" y="535" text-anchor="middle">Adaptive c tuned on HotpotQA val_500</text>')
+    lines.append("</svg>")
+    (OUT/"fig9_stratification_and_adaptive.svg").write_text("\n".join(lines), encoding="utf-8")
+    fs4_series = [
+        " ".join(
+            f"({si+1},{strata[name][method]['FS@4']:.4f})"
+            for si, name in enumerate(names)
+        )
+        for method in methods
+    ]
+    r2_series = []
+    for method, _ in series:
+        values = []
+        for i, target_name in enumerate(target_names):
+            if method.startswith("fixed"):
+                value = strat["fixed_beta_controls"]["targets"][target_name][method]["R@2"]
+            else:
+                value = strat["adaptive_beta"][method]["targets"][target_name]["adaptive"]["R@2"]
+            values.append(f"({i+1},{value:.4f})")
+        r2_series.append(" ".join(values))
+    tikz = rf"""\begin{{figure}}[t]
+\centering
+    \begin{{tikzpicture}}
+    \begin{{axis}}[name=strata,title={{2Wiki full support by gold count}},ybar,grid=major,
+    xlabel={{Gold-count stratum}},ylabel={{FS@4}}]
+\addplot coordinates {{{fs4_series[0]}}};
+\addplot coordinates {{{fs4_series[1]}}};
+\addplot coordinates {{{fs4_series[2]}}};
+\legend{{BGE,Two-hop,Seed-weighted}}
+    \end{{axis}}
+    \begin{{axis}}[name=adaptive,at={{(strata.east)}},anchor=west,title={{Cross-pool R@2}},
+    xlabel={{Pool context}},ylabel={{R@2}},ybar,grid=major,
+    xtick={{1,2,3,4,5,6}},
+    xticklabels={{HotpotQA heldout,2Wiki dev,HotpotQA K20,HotpotQA K100,2Wiki K20,2Wiki K100}}]
+\addplot coordinates {{{r2_series[0]}}};
+\addplot coordinates {{{r2_series[1]}}};
+\addplot coordinates {{{r2_series[2]}}};
+\addplot coordinates {{{r2_series[3]}}};
+\addplot coordinates {{{r2_series[4]}}};
+\legend{{Fixed beta=.15,Fixed beta=.30,Adaptive std,Adaptive range,Adaptive IQR}}
+    \end{{axis}}
+    \end{{tikzpicture}}
+\caption{{2Wiki gold-count full-support (FS@4) results and cross-pool R@2 for fixed beta controls and validation-locked adaptive beta.}}
+\label{{fig:stratification-adaptive}}
+\end{{figure}}"""
+    write_tex("fig9_stratification_and_adaptive", tikz)
+
+
 def main():
     fig1()
     fig2()
@@ -442,7 +572,8 @@ def main():
     fig6()
     fig7()
     fig8()
-    print(f"Generated 8 .svg/.tex figure pairs in {OUT.relative_to(ROOT)}")
+    fig9()
+    print(f"Generated 9 .svg/.tex figure pairs in {OUT.relative_to(ROOT)}")
 
 
 if __name__ == "__main__":

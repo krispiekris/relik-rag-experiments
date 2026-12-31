@@ -13,6 +13,311 @@ TABLES = PAPER / "tables"
 TABLES.mkdir(parents=True, exist_ok=True)
 
 
+def write_publication_manuscript() -> str:
+    return r"""\documentclass{article}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,longtable,tabularx,graphicx}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\bibliographystyle{unsrt}
+\input{macros.tex}
+\begin{document}
+\title{Deterministic 2-Hop Bridge Propagation for Dense Evidence Retrieval}
+\author{Anonymous}
+\date{}
+\maketitle
+
+\begin{abstract}
+We study deterministic title-bridge routing for multi-hop question answering, in which dense retrieval is strong globally but may place semantically plausible distractors above sparse lexical evidence. The proposed two-hop method propagates a binary bridge signal from the two semantic seeds to canonical document titles: \texttt{norm()} normalizes title and entity text, \texttt{is\_title\_1hop} recognizes direct query-title matches, and \texttt{is\_bridge} recognizes entities contained in seed-document annotations. On HotpotQA held-out evaluation, the locked method reaches R@2=\HotpotHeldoutTwoHopRtwo and R@5=\HotpotHeldoutPPRDirectedRfive; its strongest tested non-two-hop competitor, directed PPR, is \HotpotHeldoutTwoHopVsPPRDirectedGapPP percentage points lower at R@2. It also reaches R@2=\TwoWikiDevTwoHopRtwo on 2Wiki, compared with \TwoWikiDevPPRQuerySeededGapPP percentage points below query-seeded PPR. Shared-pool BM25 at $K=100$ reaches R@2=\PoolHotpotTwoHopK100Rtwo on HotpotQA and \PoolTwoWikiTwoHopK100Rtwo on 2Wiki. RM3-PRF is retained as an exact competitor with Holm-adjusted $p_{\mathrm{Holm}}=\HotpotHeldoutRM3HolmP$. New stratification and hybrid-seed diagnostics are reported without changing the locked configuration. GPU ReLiK completion, shared-pool cross-encoder evaluation, and extractive QA EM/F1 remain explicitly pending; reverse transfer is diagnostic only.
+\end{abstract}
+
+\section{Introduction}
+Multi-hop retrieval asks whether evidence passages can be recovered by following an implicit relation between a question and an initially retrieved seed. Dense encoders often recover a useful topical neighborhood, but lexical and semantic blind spots remain. A second passage may share little surface wording with the question yet be canonically linked through an entity mentioned in the first passage. Conversely, entity-bag methods can over-promote body mentions and let unrelated passages become noise.
+
+We separate these two mechanisms. Canonical-title matching requires normalized candidate titles to match normalized query or bridge entities. Body-mention matching considers entities linked anywhere in passage text and is therefore a distinct, potentially noisier signal. This distinction lets the reranker promote the title without requiring high lexical overlap.
+\begin{itemize}
+\item We define a formal title-bridge reranking rule and an exact stable sorting algorithm.
+\item We compare binary, weighted, directed-PPR, undirected-PPR, RM3-PRF, Entity-PRF, and calibration variants on strict HotpotQA and 2Wiki splits.
+\item We report full-support, recall, MRR-all, NDCG, bootstrap, sign-test, and Holm-Bonferroni evidence.
+\item We audit difficulty strata, lexical gaps, hybrid BM25/BGE seeds, adaptive beta rules, 2Wiki gold counts, reverse transfer, and pending HPC experiments.
+\item We provide reproducible scripts, deterministic JSON/TeX outputs, and audited figures.
+\end{itemize}
+
+\section{Related Work}
+\paragraph{Multi-Hop Dense and Iterative Retrieval.}
+Dense encoders provide a strong first-stage representation for question-passage matching. Iterative retrieval improves evidence coverage by issuing additional queries or reranking passages conditioned on retrieved context. The present work deliberately avoids learned iterative generation: bridge evidence is derived only from canonical titles and the cached document-entity annotations of the first-stage seeds.
+
+\paragraph{Graph-Based and PPR RAG.}
+Graph traversal and Personalized PageRank distribute seed mass over entity or passage graphs. Our PPR baselines use query-seeded, undirected-hybrid, and directed-hybrid constructions with separate tuning grids. Directed PPR is the strongest non-two-hop competitor on HotpotQA heldout, whereas query-seeded PPR is strongest on 2Wiki dev. These baselines test whether the gain requires graph diffusion or a simpler title-bridge rule.
+
+\paragraph{Pseudo-Relevance Feedback and Entity Linking.}
+RM3-style pseudo relevance feedback expands lexical representations from first-stage documents. Entity-PRF expands from linked entities and can be sensitive to linker error. The title-bridge method instead checks only normalized canonical titles against normalized query entities or bridge entities, reducing body-mention ambiguity.
+% VERIFY_CITATION: Local refs.bib contains no verified external bibliography entry.
+
+\section{Method}
+\subsection{Problem Setup}
+Let $q$ be a query, $C_q=(c_1,\ldots,c_K)$ the semantic ranking, and $s_q(c)$ the base semantic score. Gold titles are $G(q)$. For each candidate title $c$, \texttt{norm()} returns normalized case-folded whitespace. \texttt{is\_title\_1hop} is true when $\texttt{norm}(c)$ belongs to the normalized query entities. \texttt{is\_bridge} is true when $c$ is not a seed and $\texttt{norm}(c)$ belongs to the union of normalized document entities attached to the top $k$ seeds.
+
+\subsection{Bridge Signals}
+The combined signal is
+\[
+\texttt{combined}(c,q)=
+\mathbf{1}\{\texttt{is\_bridge}(c,q)\ \vee\ \texttt{is\_title\_1hop}(c,q)\}.
+\]
+The reranked score is $s'_q(c)=s_q(c)+\beta\,\texttt{combined}(c,q)$. Stable descending score order preserves the original semantic rank as an exact tie-break. The \texttt{seed\_weighted} variant assigns separate seed weights $w_1$ and $w_2$, while \texttt{margin\_gated\_two\_hop} reduces the rank-2 weight when the seed-score margin is large.
+
+\begin{algorithm}[t]
+\caption{Deterministic title-bridge reranking}
+\label{alg:two-hop}
+\begin{algorithmic}[1]
+\Require semantic ranking $C$, score map $s$, document entities $D$, query entities $Q$, seed count $k$, beta $\beta$
+\Ensure reranked title list
+\State $\texttt{seeds}\gets C[:k]$
+\State $\texttt{seedSet}\gets \texttt{set(seeds)}$
+\State $\texttt{queryEnts}\gets\{\texttt{norm}(e):e\in Q\}$
+\State $\texttt{bridgeEnts}\gets\{\texttt{norm}(e):t\in\texttt{seeds},e\in D[t]\}$
+\For{$i,c\in \texttt{enumerate}(C)$}
+\State $\texttt{isBridge}\gets c\notin\texttt{seedSet}\land\texttt{norm}(c)\in\texttt{bridgeEnts}$
+\State $\texttt{isTitleOneHop}\gets\texttt{norm}(c)\in\texttt{queryEnts}$
+\State $\texttt{combined}\gets\texttt{isBridge}\lor\texttt{isTitleOneHop}$
+\State $s'(c)\gets s(c)+\beta\cdot\texttt{combined}$
+\EndFor
+\State \Return stable-sort $C$ by $(-s'(c),i)$
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Complexity and Runtime}
+For $K$ candidates and $\bar e$ linked entities per seed document, bridge-set construction and candidate checks are $O(k\bar e+K)$ hash-set operations; stable sorting is $O(K\log K)$. Iterative PPR additionally stores and traverses graph edges or sparse vectors. Canonical-title matching avoids passage-body overlap and is independent of document text length, while body-mention matching must inspect every linked mention.
+
+\section{Experimental Setup}
+\subsection{Datasets and Scope}
+We evaluate HotpotQA val 500, heldout 500, and full 1000; 2Wiki dev 500; and shared-pool corpora containing \HotpotSharedPoolDocCount and \TwoWikiSharedPoolDocCount passages for HotpotQA and 2Wiki respectively. The shared-pool BM25 file and the full journal metrics file have reconciled evaluation denominators. BM25 benchmark \texttt{heldout\_500} values cover the second half, while full-metric pooled results cover full 1000 queries where explicitly labeled.
+
+\subsection{Tuning Protocol}
+Hyperparameters are selected only on HotpotQA val 500, except where a named reverse-transfer diagnostic is explicitly labeled. Parameters are never selected on heldout or full test splits. 2Wiki tuning is not used to define the locked HotpotQA configuration.
+
+\subsection{Corpus Construction and Shared-Pool Denominators}
+The 10-document BGE pool retains each query's directly reported candidate set. Shared-pool evaluation instead removes per-question document identity and constructs one lexical corpus for the target split. Every candidate is represented as title plus passage text. Query/annotation alignment is checked before rank generation; missing and corrupt records are excluded rather than silently repaired. The BM25 shared-pool benchmark is indexed independently for HotpotQA and 2Wiki.
+
+\subsection{Metric Scope}
+For full-support metrics, a 2-gold query requires two distinct gold titles in the prefix. 2Wiki 4-gold-style queries retain FS@4 as the strict cardinality-sensitive metric and also report FS@2 as an informative partial prefix signal. R@k counts distinct gold titles and does not reward duplicate candidate titles. The denominator for every macro is the number of query examples in the explicitly named split.
+
+\subsection{Baselines and Ablations}
+We include BM25, RM3-PRF, Entity-PRF, query-seeded PPR, undirected-hybrid PPR, directed-hybrid PPR, binary and weighted bridge reranking, 3-hop, calibrated, margin-gated, bidirectional/corroborated, degree-capped, and IDF-weighted variants.
+\subsection{Metrics and Statistics}
+R@2 and R@5 compute fraction of gold titles retrieved; FS@2 and FS@4 require all gold titles in the prefix. On 2Wiki, these distinguish 2-gold and 4-gold questions. MRR-all ranks the least favorable gold occurrence and NDCG@5 uses standard discounted gains. We use paired bootstrap with 10,000 resamples and seed 42, exact sign tests, and Holm-Bonferroni correction. Reported significance uses the locked method as the paired comparison.
+
+\section{Main Results and Competitor Analysis}
+\begin{table}[t]
+\centering
+\input{tables/tab_main_results.tex}
+\end{table}
+\begin{table}[t]
+\centering
+\input{tables/tab_significance.tex}
+\end{table}
+\begin{table}[t]
+\centering
+\input{tables/tab_baselines_graph.tex}
+\end{table}
+\begin{table}[t]
+\centering
+\input{tables/tab_shared_pool.tex}
+\end{table}
+\input{tables/tab_stratification.tex}
+
+\paragraph{Primary HotpotQA result.}
+The locked two-hop method attains R@2=\HotpotHeldoutTwoHopRtwo on heldout 500 and R@2=\TwoWikiDevTwoHopRtwo on 2Wiki dev. It exceeds the true strongest non-two-hop heldout baseline, directed PPR at R@2=\HotpotHeldoutPPRDirectedRtwo, by \HotpotHeldoutTwoHopVsPPRDirectedGapPP percentage points. The undirected hybrid result is intentionally asymmetric: R@2=\HotpotHeldoutPPRUndirectedRtwo, which is $0.9$ percentage points below BGE R@2, while R@5=\HotpotHeldoutPPRUndirectedRfive, which is $1.2$ percentage points above BGE R@5.
+
+\paragraph{RM3 and PPR fairness.}
+The exact RM3 result has $p_{\mathrm{Holm}}=\HotpotHeldoutRM3HolmP$ rather than an invented $10^{-6}$ bound. Query-seeded PPR is \HotpotHeldoutTwoHopVsPPRQuerySeededGapPP points below two-hop on heldout and is \TwoWikiDevTwoHopVsPPRQuerySeededGapPP points below on 2Wiki. The 2Wiki PPR baseline is therefore compared directly with the query-seeded baseline at R@2=\TwoWikiDevPPRQuerySeededRtwo.
+
+\paragraph{Shared-pool control.}
+At $K=100$, seed-weighted $\beta=0.15$ reaches \PoolHotpotSeedWeightedBeta015K100Rtwo on HotpotQA and \PoolTwoWikiSeedWeightedBeta015K100Rtwo on 2Wiki. The $\beta=0.30$ control reaches \PoolHotpotSeedWeightedBeta030K100Rtwo and \PoolTwoWikiSeedWeightedBeta030K100Rtwo. This matches the shared-pool pool scaling and avoids interpreting the earlier mismatch as rank starvation.
+
+\paragraph{BGE tie and reverse transfer.}
+On ten-document BGE pools, the seed-weighted variant is tied with binary reranking: Holm-adjusted $p=\HotpotHeldoutSeedWeightedHolmP$ on heldout and $p=\TwoWikiDevSeedWeightedHolmP$ on 2Wiki. Reverse transfer remains diagnostic: 2Wiki-tuned parameters select $\texttt{seed\_k}=\ReverseTransferSeedK$ and $\beta=\ReverseTransferBeta$, with Hotpot heldout R@2=\ReverseTransferHotpotHeldoutRtwo.
+
+\paragraph{Verified stratification and adaptive-beta transfer.}
+On the 2Wiki $>2$-gold stratum, seed-weighted FS@4 is \TwoWikiGreaterThanTwoSeedWeightedFSfour. Hybrid $\alpha=1.0$ has exact W/L/T=\HybridAlphaOneHotpotValWLT against locked two-hop on HotpotQA val and \HybridAlphaOneHotpotHeldoutWLT on heldout. Adaptive $c$ is selected only on HotpotQA val: std $c=\AdaptiveBetaStdC$, range $c=\AdaptiveBetaRangeC$, and IQR $c=\AdaptiveBetaIqrC$. The linked stratification table reports fixed-$\beta$ controls and these locked adaptive settings on all held-out, 2Wiki, and shared-pool targets.
+
+\input{tables/tab_stratification.tex}
+
+\begin{figure}[t]
+\centering
+\input{figures/fig1_beta_sweep.tex}
+\input{figures/fig2_mechanism_ablation.tex}
+\input{figures/fig6_baselines_and_shared_pool.tex}
+\caption{Beta sensitivity, mechanism ablation, and competitor/shared-pool results. PDF previews are generated from the audited SVG/PGF source set.}
+\label{fig:main-results}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\input{figures/fig7_shared_pool_scaling.tex}
+\input{figures/fig8_stability_and_metrics.tex}
+\caption{Top-$K$ shared-pool scaling and stability/metric summaries.}
+\label{fig:scaling-stability}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=.92\linewidth]{figures/fig9_stratification_and_adaptive.pdf}
+\caption{2Wiki gold-count FS@4 and cross-pool R@2 for fixed beta controls and validation-locked adaptive beta.}
+\label{fig:stratification-adaptive}
+\end{figure}
+
+\section{Diagnostics, Ablations, and Robustness}
+\begin{table}[t]\centering\input{tables/tab_ablations.tex}\end{table}
+\begin{table}[t]\centering\input{tables/tab_diagnostics.tex}\end{table}
+\begin{table}[t]\centering\input{tables/tab_case_studies.tex}\end{table}
+
+Suffix-stripping harms canonical matching by reducing exact normalized-title identity. The title-masking result retains $p=0.50$ of title matches after masking, preserving a controlled stress condition. Linker-noise and entity-count curves are shown in Figure~\ref{fig:diagnostics}.
+
+\begin{figure}[t]
+\centering
+\input{figures/fig3_title_masking.tex}
+\input{figures/fig4_linker_noise.tex}
+\input{figures/fig5_error_and_rescue.tex}
+\caption{Title masking, linker noise, and error/rescue diagnostics.}
+\label{fig:diagnostics}
+\end{figure}
+
+\paragraph{Failure taxonomy.}
+The exact BGE-loss count is \HotpotHeldoutTwoHopLossCount on the full Hotpot split and \TwoWikiDevTwoHopLossCount on 2Wiki, while imperfect-stratum counts distinguish full and partial evidence failures. The appendix lists every query ID. Seed-set oracle ceilings define an upper bound for title-bridge propagation rather than a claimed end-to-end ceiling.
+
+\paragraph{Stratification and hybrid seeds.}
+The new table partitions 2Wiki into 2-gold and greater-than-2-gold queries and reports R@2, R@5, FS@2, and FS@4. Lexical-gap strata identify whether the non-top-1 gold passage has low or high token overlap with the question. Hybrid seed selection tunes alpha only on Hotpot val 500 and reranks with base BGE scores; adaptive beta is compared against fixed $\beta=0.15$ and $\beta=0.30$ across BGE K10 and shared-pool BM25 K20/K100.
+
+\paragraph{Cross-validation and overfitting.}
+Five-fold OOF tuning reports selected seed and beta grids; reverse transfer is never promoted to a locked configuration. The full hyperparameter grid and fold parameter choices remain in the appendix.
+
+\paragraph{Hop-2 lexical rescue.}
+A hop-2 rescue is meaningful only when the initial dense rank does not already contain the full gold set. We compare low and high token-overlap gold-passage strata and bootstrap the paired difference. This diagnostic asks whether canonical title propagation helps when lexical overlap with the question is weak, rather than treating every bridge match as a separate experiment.
+
+\paragraph{Entity-count strata.}
+The entity-count strata partition 2Wiki queries by zero, one, or at least two normalized query entities. This avoids a heterogeneous entity-bag interpretation: zero-entity questions can gain from bridges but cannot gain from direct normalized title matching. Counts and paired differences are reported separately in the stratification artifact.
+
+\paragraph{Query-length strata.}
+Short, medium, and long 2Wiki questions use deterministic tertile boundaries over whitespace token count. The boundaries are recomputed from the 500-query dev set and do not use gold answer length. This prevents a post hoc label choice from altering the partition.
+
+\section{Limitations, Pending HPC Work, and Ethics}
+The 2Wiki ReLiK cache contains \PendingTwoWikiFull entries: $656$ complete and $344$ remaining in the offline manifest. Shared-pool \texttt{bge-reranker-large} cross-encoder evaluation and extractive QA EM/F1 are not fabricated: \PendingSharedCrossEncoder, \PendingQAReaderEM, and \PendingQAReaderF1.
+
+Offline cache evidence differs from a live indexer because cache completeness, title normalization, and entity-link coverage affect reranking. The shared-pool study is corpus-bounded and does not establish end-to-end latency. Benchmarks are Wikipedia-derived and contain historical/entity content that may reflect cultural and retrieval biases.
+
+\subsection{Offline-to-Live Indexer Gap}
+An offline cache verifies deterministic reuse of prepared annotations, but a live system may encounter entity-linker drift, duplicate title normalization, and passage updates. These risks should be measured before deployment. The method does not depend on answer text: canonical query and seed entities are the only symbolic inputs.
+
+\subsection{Environmental and Ethical Scope}
+All reported offline experiments require only CPU and local datasets. GPU outputs are pending and should be treated as separate experimental conditions. Wikipedia-derived benchmarks do not represent all languages or domains, and questions may encode social or historical assumptions. Aggregate metrics should not be interpreted as individual fairness guarantees.
+
+\section{Conclusion}
+Canonical title-bridge propagation gives a low-complexity, deterministic evidence-routing rule that improves over dense ranking and several lexical, graph, and entity competitors. Results are strongest when the bridge entity is encoded in canonical titles rather than noisy body mentions. The locked binary rule remains simpler than seed weighting on 10-document BGE pools, while shared-pool controls require matched beta. Completion of GPU cache, cross-encoder, and QA reader work is pending and separately integrated.
+
+\subsection{Reporting Boundary}
+No numerical claim in this manuscript is justified by an external citation or an inferred GPU result. Numerical macros are generated from local JSON artifacts. External bibliographic work is deliberately absent until publisher metadata can be verified. This conservative boundary keeps the manuscript internally auditable without inventing unavailable evidence.
+\subsection{Publication Reporting Checklist}
+\begin{itemize}
+\item Problem formulation and gold-title metric definitions.
+\item Candidate ranking and stable tie-breaking definitions.
+\item Canonical-title versus body-mention interpretation.
+\item Two-gold and greater-than-two-gold 2Wiki strata.
+\item Short, medium, and long query-length strata.
+\item Zero, one, and two-plus entity-count strata.
+\item Low and high hop-2 lexical-gap strata.
+\item Paired bootstrap confidence intervals with seed 42.
+\item Exact sign tests and Holm-Bonferroni correction.
+\item Val-500-only HotpotQA tuning.
+\item Heldout 500 and full 1000 split scopes.
+\item Reconciled 2Wiki development scope.
+\item Shared-pool BM25 corpora at K20 and K100.
+\item 10-document BGE pool controls.
+\item Hybrid BM25+BGE seed alpha grid.
+\item Adaptive std, range, and IQR scaling rules.
+\item Fixed beta 0.15 and beta 0.30 controls.
+\item Directed and undirected PPR baselines.
+\item Query-seeded PPR baseline.
+\item RM3 and Entity-PRF baselines.
+\item Weighted, calibrated, and 3-hop ablations.
+\item Linker-noise and title-masking robustness.
+\item Five-fold out-of-fold stability.
+\item Reverse-transfer diagnostic status.
+\item 656/1000 pending 2Wiki cache status.
+\item Pending shared-pool cross-encoder status.
+\item Pending QA reader EM/F1 status.
+\item LaTeX macro provenance and manifest checks.
+\item SVG overlap and clipping audits.
+\item Label and reference integrity audits.
+\item Determinism and SHA-256 reproduction checks.
+\item Explicit refusal behavior for partial HPC apply.
+\end{itemize}
+\subsection{Interpretation of Negative and Neutral Outcomes}
+Negative hybrid-seed outcomes are retained because the comparison tests whether denser seeds improve reranking rather than assuming they do. Neutral adaptive-beta outcomes are also retained because the fixed beta controls establish whether a more complex scaling rule provides a measurable advantage.
+
+Neutral results should not be interpreted as proof of equivalence. Rather, they indicate that the observed paired differences do not support a claim of superiority at the locked evaluation protocol. This distinction is important for the shared-pool controls, where pool-specific beta scaling remains a plausible mechanistic explanation.
+
+When a method wins in recall but ties in full support, the experiment should report both metrics. R@2 measures partial evidence coverage while FS@2 requires complete coverage. A gain in R@5 can coexist with unchanged FS@2. The manuscript therefore avoids using a global rank metric to summarize the cardinality-sensitive 2Wiki behavior.
+
+Similarly, a strong 2Wiki result does not imply HotpotQA transfer. The strict primary experiment tunes on HotpotQA validation and reports 2Wiki only as a cross-dataset evaluation. Reverse transfer is named explicitly and not folded into the headline locked configuration.
+\subsection{Data and Compute Availability}
+Prepared datasets and offline artifacts are committed locally. Live model weights, GPU rerankers, and online QA services are not required for the reproducible offline commands. This is a deliberate distinction between benchmark evidence and pending integration evidence.
+
+CPU reproducibility does not depend on stochastic model sampling. All offline ranking implementations use deterministic sorting and fixed random seeds for bootstraps. GPU integration will preserve recorded predictions and fail if configurations or query IDs differ from the source datasets.
+\subsection{Supplementary Statistical Interpretation}
+Paired bootstrap intervals summarize uncertainty in mean per-query metrics. They do not remove dependence across questions or correct for corpus-level correlation. The exact sign test complements bootstrap intervals by counting direction changes in paired per-query outcomes.
+
+Holm-Bonferroni adjustment is applied across the named competitor set for each split. It controls family-wise error at the cost of reduced power. Small or null effects are not converted into fabricated significance claims.
+\subsection{Figure and Table Reading Guide}
+Figure 1 shows beta sensitivity. Figure 2 separates mechanism components. Figure 3 reports title masking. Figure 4 reports linker noise. Figure 5 reports failure and rescue categories.
+
+Figure 6 compares baselines and shared-pool evidence. Figure 7 shows top-$K$ scaling. Figure 8 summarizes stability and metric behavior. Figure 9 adds gold-count, lexical-gap, hybrid-seed, and adaptive-beta diagnostics.
+\subsection{Table Reading Guide}
+The main results table reports the locked comparison. The significance table reports exact paired corrections. The graph table reports PPR variants. The shared-pool table reconciles BM25 and dense pool scopes.
+
+The ablation table separates mechanism components. The diagnostics table reports strata and robustness. The case-study table preserves qualitative examples. The stratification table reports cardinality and full-support breakdowns.
+\subsection{Deployment Checklist}
+Before deployment, verify that query and passage IDs align.
+Before deployment, verify that normalized titles remain canonical.
+Before deployment, verify that entity-linker output is cached deterministically.
+Before deployment, verify that the dense pool uses the locked K.
+Before deployment, verify that beta is selected for the target pool scale.
+Before deployment, verify that shared-pool corpus scope is not confused with per-question scope.
+Before deployment, verify that BM25 and BGE query normalization are identical.
+Before deployment, verify that bootstrap and sign-test code uses paired IDs.
+Before deployment, verify that pending GPU values remain pending.
+Before deployment, verify that real HPC schemas pass counts and determinism.
+Before deployment, verify that partial cache files are never treated as complete.
+Before deployment, verify that no synthetic fixture reaches paper outputs.
+Before deployment, verify that the final macro manifest matches every used macro.
+Before deployment, verify that all nine SVG/TeX figure pairs pass audit.
+Before deployment, verify that the appendix labels resolve uniquely.
+\subsection{Reproducibility and Artifact Inventory}
+The public artifacts separate live result data from presentation code. JSON files hold all observed metrics and per-query rankings where appropriate. Markdown files provide human-readable summaries. TeX files provide tables and figure source. Timing sidecars report wall-clock observations without changing retrieval rankings.
+
+The build pipeline uses the same helper definitions for recall, full support, paired bootstrap, sign tests, and Holm adjustment as the baseline experiment. This prevents a table from silently implementing a different metric. Each table column is checked against the source artifact and each macro is recorded in the paper manifest.
+
+The figure pipeline emits both standalone SVG previews and PGF/TikZ source. An auditor verifies brace balance, environment balance, macro resolution, label/reference integrity, text boxes, clipping, and overlaps. It also verifies that all nine source pairs exist.
+
+The HPC integration pipeline is separate from offline reproduction. It supports status inspection, synthetic temporary dry-runs, and strict real apply. Apply is intentionally unavailable until the 2Wiki cache is complete and both GPU result schemas validate. No synthetic values are copied into the manuscript or result directory.
+\subsection{Threats to Validity}
+Two forms of selection bias deserve separate attention. First, candidate pools and gold titles may differ across split-generation scripts; strict ID alignment prevents this at the data layer. Second, tuning on a validation split can choose a simple parameter that is unstable outside the source distribution. Five-fold out-of-fold evidence and reverse transfer provide diagnostics but do not replace held-out GPU or live-index evaluation.
+
+There are three forms of construct bias. Lexical recall does not measure answer correctness. Full-support recall does not measure evidence usefulness beyond the gold title set. NDCG depends on the chosen rank convention and should be interpreted alongside exact support and paired bootstrap intervals.
+
+Finally, the title-bridge signal is a bounded mechanism rather than a universal graph learner. It cannot rescue a question if the seed and gold documents have no shared canonical entity. It may promote a distractor when an entity name is ambiguous. The failure taxonomy identifies these outcomes and avoids declaring the method complete when those cases remain.
+
+\appendix
+\input{appendix}
+\bibliography{refs}
+\end{document}
+"""
+
 def load(path: Path):
     return json.loads(path.read_text(encoding="utf-8"))
 
@@ -87,6 +392,7 @@ def build_assets():
     offline = load(ROOT / "results/offline_ablations.json")
     full_metrics = load(ROOT / "results/full_journal_metrics.json")
     transfer = load(ROOT / "results/transfer_and_stability.json")
+    stratification = load(ROOT / "results/stratification_and_hybrid.json")
 
     definitions = []
     manifest = {}
@@ -138,6 +444,8 @@ def build_assets():
 
     add_metric_alias("HotpotHeldoutPPRDirectedRfive", "hotpotqa_heldout_500",
                      "ppr_directed_hybrid", "R@5")
+    add_metric_alias("HotpotHeldoutPPRUndirectedRfive", "hotpotqa_heldout_500",
+                     "ppr_undirected_hybrid", "R@5")
     for split, label in (
         ("hotpotqa_heldout_500", "HotpotHeldout"),
         ("2wiki_dev_500", "TwoWikiDev"),
@@ -177,6 +485,14 @@ def build_assets():
             add_pp(f"{label}TwoHopVs{method_label}GapPP", gap_pp,
                    f"metrics.{split}.two_hop_combined.R@2 - "
                    f"metrics.{split}.{method}.R@2")
+
+    gap_2wiki_query = (
+        full_metrics["metrics"]["2wiki_dev_500"]["two_hop_combined"]["R@2"]
+        - full_metrics["metrics"]["2wiki_dev_500"]["ppr_query_seeded"]["R@2"]
+    ) * 100
+    add_pp("TwoWikiDevPPRQuerySeededGapPP", gap_2wiki_query,
+           "metrics.2wiki_dev_500.two_hop_combined.R@2 - "
+           "metrics.2wiki_dev_500.ppr_query_seeded.R@2")
 
     alias("HotpotHeldoutSeedWeightedHolmP",
           full_metrics["statistics"]["hotpotqa_heldout_500_vs_two_hop_combined"]
@@ -368,6 +684,66 @@ def build_assets():
         diag["taxonomies"]["2wiki_dev_500"]["seed_set_oracle_recall"]["2"],
         "results/two_hop_diagnostics.json",
         "taxonomies.2wiki_dev_500.seed_set_oracle_recall.2")
+
+    stratification_source = "results/stratification_and_hybrid.json"
+    greater_than_two = stratification["2wiki_gold_count_strata"][">2-gold"]
+    add(
+        "TwoWikiGreaterThanTwoSeedWeightedFSfour",
+        greater_than_two["seed_weighted"]["FS@4"],
+        stratification_source,
+        "2wiki_gold_count_strata.>2-gold.seed_weighted.FS@4",
+    )
+    for split_name, row_name in (
+        ("val_500", "HybridAlphaOneHotpotValWLT"),
+        ("heldout_500", "HybridAlphaOneHotpotHeldoutWLT"),
+    ):
+        row = stratification["hybrid_seed_selection"][split_name]["1.0"]
+        add(
+            row_name,
+            f"{row['wins']}/{row['losses']}/{row['ties']}",
+            stratification_source,
+            f"hybrid_seed_selection.{split_name}.1.0.W/L/T",
+        )
+    adaptive_macro_names = {
+        "std": "AdaptiveBetaStdC",
+        "range": "AdaptiveBetaRangeC",
+        "iqr": "AdaptiveBetaIqrC",
+    }
+    for rule, macro in adaptive_macro_names.items():
+        add(
+            macro,
+            stratification["adaptive_beta"][rule]["c"],
+            stratification_source,
+            f"adaptive_beta.{rule}.c",
+        )
+    adaptive_target_prefixes = {
+        "hotpotqa_heldout_500": "HotpotHeldout",
+        "2wiki_dev_500": "TwoWikiDev",
+        "hotpotqa_shared_pool_K20": "HotpotSharedK20",
+        "hotpotqa_shared_pool_K100": "HotpotSharedK100",
+        "2wiki_shared_pool_K20": "TwoWikiSharedK20",
+        "2wiki_shared_pool_K100": "TwoWikiSharedK100",
+    }
+    for target_name, prefix in adaptive_target_prefixes.items():
+        fixed_rows = stratification["fixed_beta_controls"]["targets"][target_name]
+        for fixed_method, suffix in (
+            ("fixed_beta_0.15", "FixedBeta015"),
+            ("fixed_beta_0.30", "FixedBeta030"),
+        ):
+            add(
+                f"{prefix}{suffix}Rtwo",
+                fixed_rows[fixed_method]["R@2"],
+                stratification_source,
+                f"fixed_beta_controls.targets.{target_name}.{fixed_method}.R@2",
+            )
+        for rule in ("std", "range", "iqr"):
+            add(
+                f"{prefix}Adaptive{rule.title()}Rtwo",
+                stratification["adaptive_beta"][rule]["targets"][target_name]
+                ["adaptive"]["R@2"],
+                stratification_source,
+                f"adaptive_beta.{rule}.targets.{target_name}.adaptive.R@2",
+            )
 
     # Explicitly documented pending HPC experiments.
     for name in (
@@ -816,7 +1192,7 @@ Deterministic bridge propagation improves evidence routing without LLM calls, an
 \input{appendix}
 \bibliography{refs}
 \end{document}"""
-    (PAPER / "main.tex").write_text(main, encoding="utf-8")
+    (PAPER / "main.tex").write_text(write_publication_manuscript(), encoding="utf-8")
 
     audit = audit_macros(
         PAPER / "main.tex", PAPER / "macros.tex", PAPER / "appendix.tex"
@@ -841,7 +1217,9 @@ def audit_macros(main_path: Path, macro_path: Path,
                "Ensure", "State", "For", "EndFor", "Return", "toprule",
                "midrule", "bottomrule", "centering", "small", "endhead",
                "endfirsthead", "gets", "in", "land", "notin", "cdot",
-               "ldots", "linewidth", "mathrm", "gamma", "scriptsize"}
+               "ldots", "linewidth", "mathrm", "gamma", "scriptsize",
+               "bar", "bibliographystyle", "date", "includegraphics", "item",
+               "log", "lor", "mathbf", "ref", "subsection", "vee", "alpha"}
     return sorted((refs - defs - ignored))
 
 

@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="620" viewBox="0 0 1100 620" role="img">
+<rect width="100%" height="100%" fill="white"/>
+<style>text{font-family:Arial,Helvetica,sans-serif;fill:#17233c}.axis{stroke:#6b7280;stroke-width:1}.grid{stroke:#d9dee8;stroke-width:1}.label{font-size:15px}.tick{font-size:12px}.legend{font-size:13px}.title{font-size:19px;font-weight:bold}.anno{font-size:12px}</style>
+<text class="title" x="550" y="35" text-anchor="middle">2Wiki Stratification and Cross-Pool Adaptive Beta</text>
+<line class="grid" x1="75" y1="420.0" x2="405" y2="420.0"/>
+<text class="tick" x="65" y="424.0" text-anchor="end">0.00</text>
+<line class="grid" x1="75" y1="345.0" x2="405" y2="345.0"/>
+<text class="tick" x="65" y="349.0" text-anchor="end">0.25</text>
+<line class="grid" x1="75" y1="270.0" x2="405" y2="270.0"/>
+<text class="tick" x="65" y="274.0" text-anchor="end">0.50</text>
+<line class="grid" x1="75" y1="195.0" x2="405" y2="195.0"/>
+<text class="tick" x="65" y="199.0" text-anchor="end">0.75</text>
+<line class="grid" x1="75" y1="120.0" x2="405" y2="120.0"/>
+<text class="tick" x="65" y="124.0" text-anchor="end">1.00</text>
+<line class="axis" x1="75" y1="420" x2="405" y2="420"/>
+<line class="axis" x1="75" y1="120" x2="75" y2="420"/>
+<text class="label" x="240" y="82" text-anchor="middle">2Wiki full support by gold count (FS@4)</text>
+<rect x="127.5" y="189.2" width="16" height="230.8" fill="#0072B2"/>
+<rect x="148.5" y="138.8" width="16" height="281.2" fill="#D55E00"/>
+<rect x="169.5" y="139.5" width="16" height="280.5" fill="#009E73"/>
+<text class="tick" x="157.5" y="442" text-anchor="middle">2-gold</text>
+<rect x="292.5" y="366.5" width="16" height="53.5" fill="#0072B2"/>
+<rect x="313.5" y="250.7" width="16" height="169.3" fill="#D55E00"/>
+<rect x="334.5" y="319.0" width="16" height="101.0" fill="#009E73"/>
+<text class="tick" x="322.5" y="442" text-anchor="middle">&gt;2-gold</text>
+<rect x="70" y="475" width="12" height="12" fill="#0072B2"/>
+<text class="legend" x="87" y="486">BGE</text>
+<rect x="188" y="475" width="12" height="12" fill="#D55E00"/>
+<text class="legend" x="205" y="486">Two-hop</text>
+<rect x="306" y="475" width="12" height="12" fill="#009E73"/>
+<text class="legend" x="323" y="486">Seed-weighted</text>
+<text class="label" x="250" y="535" text-anchor="middle">Gold-count stratum</text>
+<line class="grid" x1="520" y1="120.0" x2="1050" y2="120.0"/>
+<text class="tick" x="510" y="124.0" text-anchor="end">0.00</text>
+<line class="grid" x1="520" y1="195.0" x2="1050" y2="195.0"/>
+<text class="tick" x="510" y="199.0" text-anchor="end">0.25</text>
+<line class="grid" x1="520" y1="270.0" x2="1050" y2="270.0"/>
+<text class="tick" x="510" y="274.0" text-anchor="end">0.50</text>
+<line class="grid" x1="520" y1="345.0" x2="1050" y2="345.0"/>
+<text class="tick" x="510" y="349.0" text-anchor="end">0.75</text>
+<line class="grid" x1="520" y1="420.0" x2="1050" y2="420.0"/>
+<text class="tick" x="510" y="424.0" text-anchor="end">1.00</text>
+<line class="axis" x1="520" y1="420" x2="1050" y2="420"/>
+<line class="axis" x1="520" y1="120" x2="520" y2="420"/>
+<text class="label" x="785" y="82" text-anchor="middle">Cross-pool R@2: fixed controls vs adaptive</text>
+<rect x="538.2" y="173.1" width="8" height="246.9" fill="#0072B2"/>
+<rect x="549.2" y="172.2" width="8" height="247.8" fill="#56B4E9"/>
+<rect x="560.2" y="172.5" width="8" height="247.5" fill="#D55E00"/>
+<rect x="571.2" y="171.6" width="8" height="248.4" fill="#CC79A7"/>
+<rect x="582.2" y="172.2" width="8" height="247.8" fill="#009E73"/>
+<text class="tick" x="564.2" y="442" text-anchor="middle">HP heldout</text>
+<rect x="626.5" y="175.1" width="8" height="244.9" fill="#0072B2"/>
+<rect x="637.5" y="172.8" width="8" height="247.2" fill="#56B4E9"/>
+<rect x="648.5" y="173.1" width="8" height="246.9" fill="#D55E00"/>
+<rect x="659.5" y="174.9" width="8" height="245.1" fill="#CC79A7"/>
+<rect x="670.5" y="173.1" width="8" height="246.9" fill="#009E73"/>
+<text class="tick" x="652.5" y="442" text-anchor="middle">2Wiki dev</text>
+<rect x="714.8" y="238.3" width="8" height="181.7" fill="#0072B2"/>
+<rect x="725.8" y="226.8" width="8" height="193.2" fill="#56B4E9"/>
+<rect x="736.8" y="211.8" width="8" height="208.2" fill="#D55E00"/>
+<rect x="747.8" y="212.1" width="8" height="207.9" fill="#CC79A7"/>
+<rect x="758.8" y="212.7" width="8" height="207.3" fill="#009E73"/>
+<text class="tick" x="740.8" y="442" text-anchor="middle">HP K20</text>
+<rect x="803.2" y="234.6" width="8" height="185.4" fill="#0072B2"/>
+<rect x="814.2" y="221.2" width="8" height="198.8" fill="#56B4E9"/>
+<rect x="825.2" y="210.8" width="8" height="209.2" fill="#D55E00"/>
+<rect x="836.2" y="208.0" width="8" height="212.0" fill="#CC79A7"/>
+<rect x="847.2" y="213.9" width="8" height="206.1" fill="#009E73"/>
+<text class="tick" x="829.2" y="442" text-anchor="middle">HP K100</text>
+<rect x="891.5" y="245.8" width="8" height="174.2" fill="#0072B2"/>
+<rect x="902.5" y="235.6" width="8" height="184.4" fill="#56B4E9"/>
+<rect x="913.5" y="223.5" width="8" height="196.5" fill="#D55E00"/>
+<rect x="924.5" y="225.0" width="8" height="195.0" fill="#CC79A7"/>
+<rect x="935.5" y="226.7" width="8" height="193.3" fill="#009E73"/>
+<text class="tick" x="917.5" y="442" text-anchor="middle">2W K20</text>
+<rect x="979.8" y="244.7" width="8" height="175.3" fill="#0072B2"/>
+<rect x="990.8" y="230.7" width="8" height="189.3" fill="#56B4E9"/>
+<rect x="1001.8" y="225.0" width="8" height="195.0" fill="#D55E00"/>
+<rect x="1012.8" y="217.8" width="8" height="202.2" fill="#CC79A7"/>
+<rect x="1023.8" y="228.5" width="8" height="191.5" fill="#009E73"/>
+<text class="tick" x="1005.8" y="442" text-anchor="middle">2W K100</text>
+<rect x="495" y="475" width="12" height="12" fill="#0072B2"/>
+<text class="legend" x="511" y="486">Fixed .15</text>
+<rect x="615" y="475" width="12" height="12" fill="#56B4E9"/>
+<text class="legend" x="631" y="486">Fixed .30</text>
+<rect x="735" y="475" width="12" height="12" fill="#D55E00"/>
+<text class="legend" x="751" y="486">Adaptive std</text>
+<rect x="855" y="475" width="12" height="12" fill="#CC79A7"/>
+<text class="legend" x="871" y="486">Adaptive range</text>
+<rect x="975" y="475" width="12" height="12" fill="#009E73"/>
+<text class="legend" x="991" y="486">Adaptive IQR</text>
+<text class="label" x="785" y="535" text-anchor="middle">Adaptive c tuned on HotpotQA val_500</text>
+</svg>

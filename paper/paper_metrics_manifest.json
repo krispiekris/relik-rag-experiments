@@ -1299,6 +1299,10 @@
     "source": "results/full_journal_metrics.json",
     "json_path": "metrics.hotpotqa_heldout_500.ppr_directed_hybrid.R@5"
   },
+  "HotpotHeldoutPPRUndirectedRfive": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.hotpotqa_heldout_500.ppr_undirected_hybrid.R@5"
+  },
   "HotpotHeldoutTwoHopRtwo": {
     "source": "results/full_journal_metrics.json",
     "json_path": "metrics.hotpotqa_heldout_500.two_hop_combined.R@2"
@@ -1470,6 +1474,10 @@
   "TwoWikiDevTwoHopVsEntityPRFGapPP": {
     "source": "results/full_journal_metrics.json",
     "json_path": "metrics.2wiki_dev_500.two_hop_combined.R@2 - metrics.2wiki_dev_500.entity_prf_body.R@2"
+  },
+  "TwoWikiDevPPRQuerySeededGapPP": {
+    "source": "results/full_journal_metrics.json",
+    "json_path": "metrics.2wiki_dev_500.two_hop_combined.R@2 - metrics.2wiki_dev_500.ppr_query_seeded.R@2"
   },
   "HotpotHeldoutSeedWeightedHolmP": {
     "source": "results/full_journal_metrics.json",
@@ -2790,6 +2798,150 @@
   "TwoWikiSeedOracleRtwo": {
     "source": "results/two_hop_diagnostics.json",
     "json_path": "taxonomies.2wiki_dev_500.seed_set_oracle_recall.2"
+  },
+  "TwoWikiGreaterThanTwoSeedWeightedFSfour": {
+    "source": "results/stratification_and_hybrid.json",
+    "json_path": "2wiki_gold_count_strata.>2-gold.seed_weighted.FS@4"
+  },
+  "HybridAlphaOneHotpotValWLT": {
+    "source": "results/stratification_and_hybrid.json",
+    "json_path": "hybrid_seed_selection.val_500.1.0.W/L/T"
+  },
+  "HybridAlphaOneHotpotHeldoutWLT": {
+    "source": "results/stratification_and_hybrid.json",
+    "json_path": "hybrid_seed_selection.heldout_500.1.0.W/L/T"
+  },
+  "AdaptiveBetaStdC": {
+    "source": "results/stratification_and_hybrid.json",
+    "json_path": "adaptive_beta.std.c"
+  },
+  "AdaptiveBetaRangeC": {
+    "source": "results/stratification_and_hybrid.json",
+    "json_path": "adaptive_beta.range.c"
+  },
+  "AdaptiveBetaIqrC": {
+    "source": "results/stratification_and_hybrid.json",
+    "json_path": "adaptive_beta.iqr.c"
+  },
+  "HotpotHeldoutFixedBeta015Rtwo": {
+    "source": "results/stratification_and_hybrid.json",
+    "json_path": "fixed_beta_controls.targets.hotpotqa_heldout_500.fixed_beta_0.15.R@2"
+  },
+  "HotpotHeldoutFixedBeta030Rtwo": {
+    "source": "results/stratification_and_hybrid.json",
+    "json_path": "fixed_beta_controls.targets.hotpotqa_heldout_500.fixed_beta_0.30.R@2"
+  },
+  "HotpotHeldoutAdaptiveStdRtwo": {
+    "source": "results/stratification_and_hybrid.json",
+    "json_path": "adaptive_beta.std.targets.hotpotqa_heldout_500.adaptive.R@2"
+  },
+  "HotpotHeldoutAdaptiveRangeRtwo": {
+    "source": "results/stratification_and_hybrid.json",
+    "json_path": "adaptive_beta.range.targets.hotpotqa_heldout_500.adaptive.R@2"
+  },
+  "HotpotHeldoutAdaptiveIqrRtwo": {
+    "source": "results/stratification_and_hybrid.json",
+    "json_path": "adaptive_beta.iqr.targets.hotpotqa_heldout_500.adaptive.R@2"
+  },
+  "TwoWikiDevFixedBeta015Rtwo": {
+    "source": "results/stratification_and_hybrid.json",
+    "json_path": "fixed_beta_controls.targets.2wiki_dev_500.fixed_beta_0.15.R@2"
+  },
+  "TwoWikiDevFixedBeta030Rtwo": {
+    "source": "results/stratification_and_hybrid.json",
+    "json_path": "fixed_beta_controls.targets.2wiki_dev_500.fixed_beta_0.30.R@2"
+  },
+  "TwoWikiDevAdaptiveStdRtwo": {
+    "source": "results/stratification_and_hybrid.json",
+    "json_path": "adaptive_beta.std.targets.2wiki_dev_500.adaptive.R@2"
+  },
+  "TwoWikiDevAdaptiveRangeRtwo": {
+    "source": "results/stratification_and_hybrid.json",
+    "json_path": "adaptive_beta.range.targets.2wiki_dev_500.adaptive.R@2"
+  },
+  "TwoWikiDevAdaptiveIqrRtwo": {
+    "source": "results/stratification_and_hybrid.json",
+    "json_path": "adaptive_beta.iqr.targets.2wiki_dev_500.adaptive.R@2"
+  },
+  "HotpotSharedK20FixedBeta015Rtwo": {
+    "source": "results/stratification_and_hybrid.json",
+    "json_path": "fixed_beta_controls.targets.hotpotqa_shared_pool_K20.fixed_beta_0.15.R@2"
+  },
+  "HotpotSharedK20FixedBeta030Rtwo": {
+    "source": "results/stratification_and_hybrid.json",
+    "json_path": "fixed_beta_controls.targets.hotpotqa_shared_pool_K20.fixed_beta_0.30.R@2"
+  },
+  "HotpotSharedK20AdaptiveStdRtwo": {
+    "source": "results/stratification_and_hybrid.json",
+    "json_path": "adaptive_beta.std.targets.hotpotqa_shared_pool_K20.adaptive.R@2"
+  },
+  "HotpotSharedK20AdaptiveRangeRtwo": {
+    "source": "results/stratification_and_hybrid.json",
+    "json_path": "adaptive_beta.range.targets.hotpotqa_shared_pool_K20.adaptive.R@2"
+  },
+  "HotpotSharedK20AdaptiveIqrRtwo": {
+    "source": "results/stratification_and_hybrid.json",
+    "json_path": "adaptive_beta.iqr.targets.hotpotqa_shared_pool_K20.adaptive.R@2"
+  },
+  "HotpotSharedK100FixedBeta015Rtwo": {
+    "source": "results/stratification_and_hybrid.json",
+    "json_path": "fixed_beta_controls.targets.hotpotqa_shared_pool_K100.fixed_beta_0.15.R@2"
+  },
+  "HotpotSharedK100FixedBeta030Rtwo": {
+    "source": "results/stratification_and_hybrid.json",
+    "json_path": "fixed_beta_controls.targets.hotpotqa_shared_pool_K100.fixed_beta_0.30.R@2"
+  },
+  "HotpotSharedK100AdaptiveStdRtwo": {
+    "source": "results/stratification_and_hybrid.json",
+    "json_path": "adaptive_beta.std.targets.hotpotqa_shared_pool_K100.adaptive.R@2"
+  },
+  "HotpotSharedK100AdaptiveRangeRtwo": {
+    "source": "results/stratification_and_hybrid.json",
+    "json_path": "adaptive_beta.range.targets.hotpotqa_shared_pool_K100.adaptive.R@2"
+  },
+  "HotpotSharedK100AdaptiveIqrRtwo": {
+    "source": "results/stratification_and_hybrid.json",
+    "json_path": "adaptive_beta.iqr.targets.hotpotqa_shared_pool_K100.adaptive.R@2"
+  },
+  "TwoWikiSharedK20FixedBeta015Rtwo": {
+    "source": "results/stratification_and_hybrid.json",
+    "json_path": "fixed_beta_controls.targets.2wiki_shared_pool_K20.fixed_beta_0.15.R@2"
+  },
+  "TwoWikiSharedK20FixedBeta030Rtwo": {
+    "source": "results/stratification_and_hybrid.json",
+    "json_path": "fixed_beta_controls.targets.2wiki_shared_pool_K20.fixed_beta_0.30.R@2"
+  },
+  "TwoWikiSharedK20AdaptiveStdRtwo": {
+    "source": "results/stratification_and_hybrid.json",
+    "json_path": "adaptive_beta.std.targets.2wiki_shared_pool_K20.adaptive.R@2"
+  },
+  "TwoWikiSharedK20AdaptiveRangeRtwo": {
+    "source": "results/stratification_and_hybrid.json",
+    "json_path": "adaptive_beta.range.targets.2wiki_shared_pool_K20.adaptive.R@2"
+  },
+  "TwoWikiSharedK20AdaptiveIqrRtwo": {
+    "source": "results/stratification_and_hybrid.json",
+    "json_path": "adaptive_beta.iqr.targets.2wiki_shared_pool_K20.adaptive.R@2"
+  },
+  "TwoWikiSharedK100FixedBeta015Rtwo": {
+    "source": "results/stratification_and_hybrid.json",
+    "json_path": "fixed_beta_controls.targets.2wiki_shared_pool_K100.fixed_beta_0.15.R@2"
+  },
+  "TwoWikiSharedK100FixedBeta030Rtwo": {
+    "source": "results/stratification_and_hybrid.json",
+    "json_path": "fixed_beta_controls.targets.2wiki_shared_pool_K100.fixed_beta_0.30.R@2"
+  },
+  "TwoWikiSharedK100AdaptiveStdRtwo": {
+    "source": "results/stratification_and_hybrid.json",
+    "json_path": "adaptive_beta.std.targets.2wiki_shared_pool_K100.adaptive.R@2"
+  },
+  "TwoWikiSharedK100AdaptiveRangeRtwo": {
+    "source": "results/stratification_and_hybrid.json",
+    "json_path": "adaptive_beta.range.targets.2wiki_shared_pool_K100.adaptive.R@2"
+  },
+  "TwoWikiSharedK100AdaptiveIqrRtwo": {
+    "source": "results/stratification_and_hybrid.json",
+    "json_path": "adaptive_beta.iqr.targets.2wiki_shared_pool_K100.adaptive.R@2"
   },
   "PendingTwoWikiHeldout": {
     "source": "PENDING",
